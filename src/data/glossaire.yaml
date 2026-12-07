@@ -1,0 +1,47 @@
+# Glossaire commun (cahier des charges, « Langues ») : la traduction fixée des termes récurrents.
+# Les traducteurs et relecteurs utilisent ces formes partout sur le site.
+# Les termes religieux sans équivalent restent en translittération, comme en français.
+# Le luxembourgeois suit l'orthographe officielle (à faire valider par le relecteur natif).
+termes:
+  - id: salat
+    fr: salat (prière)
+    ar: الصلاة
+    en: salat (prayer)
+    bs: namaz
+    lb: Salat (Gebiet)
+  - id: jumua
+    fr: Jumu'a (prière du vendredi)
+    ar: صلاة الجمعة
+    en: Jumu'a (Friday prayer)
+    bs: džuma-namaz
+    lb: Jumu'a (Freidesgebiet)
+  - id: maqraa
+    fr: maqraa (cercle de récitation du Coran)
+    ar: المقرأة
+    en: maqraa (Quran recitation circle)
+    bs: maqraa (halka učenja Kur'ana)
+    lb: Maqraa (Koran-Rezitatiounskrees)
+  - id: zakat
+    fr: zakat
+    ar: الزكاة
+    en: zakat
+    bs: zekat
+    lb: Zakat
+  - id: sadaqa
+    fr: sadaqa (aumône volontaire)
+    ar: الصدقة
+    en: sadaqa (voluntary charity)
+    bs: sadaka
+    lb: Sadaqa (fräiwëlleg Almosen)
+  - id: adherent
+    fr: adhérent
+    ar: عضو منخرط
+    en: member
+    bs: član
+    lb: Member
+  - id: asbl
+    fr: ASBL (association sans but lucratif)
+    ar: جمعية غير ربحية (ASBL)
+    en: non-profit association (ASBL)
+    bs: neprofitno udruženje (ASBL)
+    lb: ASBL (Associatioun ouni Gewënnzweck)
