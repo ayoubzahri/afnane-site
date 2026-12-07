@@ -69,6 +69,14 @@ ui:
   allRights: Sva prava zadržana.
   allQuestions: Sva pitanja
   footerTagline: Mjesto namaza, znanja i zajedništva u Differdangeu.
+  topbarDonate: "Podržite svoju džamiju"
+  contactUs: "Kontaktirajte nas"
+  questionTitle: "Imate pitanje?"
+  questionText: "Pišite nam ili pošaljite WhatsApp poruku, brzo ćemo vam odgovoriti."
+  footerVisit: "Posjetite nas"
+  footerInfo: "Informišite se"
+  footerSocial: "Društvene mreže"
+  phone: "Telefon"
   sizeUnit:
     b: B
     kb: KB

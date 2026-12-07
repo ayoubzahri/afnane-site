@@ -69,6 +69,14 @@ ui:
   allRights: All Rechter reservéiert.
   allQuestions: All d'Froen
   footerTagline: Eng Plaz fir ze bieden, ze léieren an ze deelen zu Déifferdeng.
+  topbarDonate: "Ënnerstëtzt Är Moschee"
+  contactUs: "Kontaktéiert eis"
+  questionTitle: "Hutt Dir eng Fro?"
+  questionText: "Schreift eis oder schéckt e WhatsApp-Message, mir äntweren Iech séier."
+  footerVisit: "Besicht eis"
+  footerInfo: "Informéiert Iech"
+  footerSocial: "Sozial Netzwierker"
+  phone: "Telefon"
   sizeUnit:
     b: B
     kb: KB

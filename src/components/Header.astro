@@ -1,12 +1,25 @@
 ---
 import type { Locale } from "../lib/i18n";
-import { menu, type Textes } from "../lib/data";
+import { menu, reglages, type Textes } from "../lib/data";
+import Icon from "./Icon.astro";
+import { mapLinks } from "../lib/links";
 import { asset, pageHref } from "../lib/links";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 interface Props { locale: Locale; t: Textes; current: string }
 const { locale, t, current } = Astro.props;
+const r = reglages();
+const tel = r.telephone.replace(/\s/g, "");
+const carte = mapLinks(`${r.adresse.rue}, ${r.adresse.ville}, ${r.adresse.pays}`).google;
 const isActive = (p: string) => (p === "" ? current === "" : current === p || current.startsWith(p + "/"));
 ---
+<!-- Bandeau utile, comme sur shoura.lu : le don, le téléphone, l'adresse -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <a href={pageHref(locale, "nous-soutenir/faire-un-don")} class="topbar-don"><Icon name="heart" size={16} /><span>{t.ui.topbarDonate}</span></a>
+    <a href={`tel:${tel}`} class="topbar-tel"><span class="sr-only">{t.ui.phone} </span><bdi dir="ltr">{r.telephone}</bdi></a>
+    <a href={carte} rel="noopener" target="_blank" class="topbar-adresse"><Icon name="pin" size={16} /><bdi>{r.adresse.rue}, {r.adresse.ville}</bdi></a>
+  </div>
+</div>
 <header class="site-header">
   <div class="container header-inner">
     <a href={pageHref(locale, "")} class="brand" aria-label={t.nav.home}>

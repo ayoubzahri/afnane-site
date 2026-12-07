@@ -69,6 +69,14 @@ ui:
   allRights: All rights reserved.
   allQuestions: All questions
   footerTagline: A place of prayer, knowledge and sharing in Differdange.
+  topbarDonate: "Support your mosque"
+  contactUs: "Contact us"
+  questionTitle: "Got a question?"
+  questionText: "Write to us or send a WhatsApp message and we will get back to you quickly."
+  footerVisit: "Visit us"
+  footerInfo: "Get informed"
+  footerSocial: "Social media"
+  phone: "Phone"
   sizeUnit:
     b: B
     kb: KB
