@@ -8,6 +8,7 @@ import { BankDetails } from "@/components/BankDetails";
 import { DocumentLink } from "@/components/DocumentList";
 import { FaqList } from "@/components/FaqList";
 import { Icon } from "@/components/Icon";
+import { Khatam, ZelligeBand, ZelligePattern } from "@/components/Ornament";
 import { MawaqitWidget, mawaqitPage } from "@/components/MawaqitWidget";
 import { Slider } from "@/components/Slider";
 import { Tiles } from "@/components/Tiles";
@@ -34,7 +35,10 @@ function sliderImages(count: number): (string | null)[] {
 function SectionHead({ kicker, title, id }: { kicker: string; title: string; id: string }) {
   return (
     <div className="section-head">
-      <p className="kicker">{kicker}</p>
+      <p className="kicker">
+        <Khatam size={12} />
+        {kicker}
+      </p>
       <h2 id={id} className="accroche">
         {title}
       </h2>
@@ -57,99 +61,117 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <Slider locale={locale} dict={dict} images={sliderImages(h.slides.length)} />
 
       {/* 3. Horaires du jour */}
-      <section className="section section-charbon prayer-band" aria-labelledby="h-prayer">
-        <div className="container">
-          <div className="prayer-band-head">
+      <section className="section section-light prayer" aria-labelledby="h-prayer">
+        <div className="container split split-prayer">
+          <div className="split-aside">
             <SectionHead kicker={h.prayer.kicker} title={h.prayer.title} id="h-prayer" />
-            <a className="btn btn-secondary" href={mawaqitPage(locale)} rel="noopener" target="_blank">
-              {dict.ui.monthTimes}
+            <p className="muted">
+              {site.address.street}, {site.address.city}
+            </p>
+            <a className="text-link" href={mawaqitPage(locale)} rel="noopener" target="_blank">
+              {dict.ui.monthTimes} <Icon name="arrow" size={16} className="flip-rtl" />
             </a>
           </div>
-          <MawaqitWidget locale={locale} title={dict.ui.prayerTitle} />
+          <div className="prayer-frame">
+            <MawaqitWidget locale={locale} title={dict.ui.prayerTitle} />
+          </div>
         </div>
       </section>
 
       {/* 4. Le centre et sa mission */}
-      <section className="section section-light" aria-labelledby="h-mission">
-        <div className="container narrow">
-          <SectionHead kicker={h.mission.kicker} title={h.mission.title} id="h-mission" />
-          <p className="lead">{h.mission.text}</p>
-          <Link className="text-link" href={pageHref(locale, "le-centre/qui-sommes-nous")}>
-            {dict.ui.learnMore} <Icon name="arrow" size={16} className="flip-rtl" />
-          </Link>
-        </div>
-      </section>
-
-      {/* 5. Domaines d'action */}
-      <section className="section section-light pt-0" aria-labelledby="h-domains">
-        <div className="container">
-          <SectionHead kicker={h.domains.kicker} title={h.domains.title} id="h-domains" />
-          <Tiles items={getDomains()} locale={locale} />
-          <p className="section-action">
-            <Link className="btn btn-outline" href={pageHref(locale, "le-centre/domaines-d-action")}>
-              {dict.nav.domains}
+      <section className="section section-white mission" aria-labelledby="h-mission">
+        <div className="container split">
+          <div className="split-aside">
+            <SectionHead kicker={h.mission.kicker} title={h.mission.title} id="h-mission" />
+          </div>
+          <div>
+            <p className="statement">{h.mission.text}</p>
+            <Link className="text-link" href={pageHref(locale, "le-centre/qui-sommes-nous")}>
+              {dict.ui.learnMore} <Icon name="arrow" size={16} className="flip-rtl" />
             </Link>
-          </p>
+          </div>
+        </div>
+
+        {/* 5. Domaines d'action */}
+        <div className="container domains" aria-labelledby="h-domains" role="region">
+          <div className="head-row">
+            <SectionHead kicker={h.domains.kicker} title={h.domains.title} id="h-domains" />
+            <Link className="text-link" href={pageHref(locale, "le-centre/domaines-d-action")}>
+              {dict.nav.domains} <Icon name="arrow" size={16} className="flip-rtl" />
+            </Link>
+          </div>
+          <Tiles items={getDomains()} locale={locale} />
         </div>
       </section>
 
       {/* 6. Nos activités */}
-      <section className="section section-white" aria-labelledby="h-activities">
+      <section className="section section-light" aria-labelledby="h-activities">
         <div className="container">
-          <SectionHead kicker={h.activities.kicker} title={h.activities.title} id="h-activities" />
-          <Tiles items={getActivities()} locale={locale} variant="card" />
-          <p className="section-action">
-            <Link className="btn btn-outline" href={pageHref(locale, "activites/nos-activites")}>
-              {dict.nav.ourActivities}
+          <div className="head-row">
+            <SectionHead kicker={h.activities.kicker} title={h.activities.title} id="h-activities" />
+            <Link className="text-link" href={pageHref(locale, "activites/nos-activites")}>
+              {dict.nav.ourActivities} <Icon name="arrow" size={16} className="flip-rtl" />
             </Link>
-          </p>
+          </div>
+          <Tiles items={getActivities()} locale={locale} variant="card" />
         </div>
       </section>
 
       {/* 7. École coranique et maqraa */}
-      <section className="section section-light" aria-labelledby="h-education">
+      <section className="section section-light pt-0" aria-labelledby="h-education">
         <div className="container">
           <SectionHead kicker={h.education.kicker} title={h.education.title} id="h-education" />
-          <div className="grid grid-2">
-            <article className="card">
-              <h3>{dict.nav.school}</h3>
-              <p>{h.education.schoolText}</p>
-              <Link className="text-link" href={pageHref(locale, "activites/ecole-coranique")}>
-                {h.education.cta} <Icon name="arrow" size={16} className="flip-rtl" />
-              </Link>
-            </article>
-            <article className="card">
-              <h3>{dict.nav.maqraa}</h3>
-              <p>{h.education.maqraaText}</p>
-              <Link className="text-link" href={pageHref(locale, "activites/maqraa")}>
-                {h.education.cta} <Icon name="arrow" size={16} className="flip-rtl" />
-              </Link>
-            </article>
+          <div className="arches">
+            <Link className="arch-card" href={pageHref(locale, "activites/ecole-coranique")}>
+              <span className="arch-top" aria-hidden="true">
+                <ZelligePattern tile={40} />
+              </span>
+              <span className="arch-body">
+                <span className="arch-title">{dict.nav.school}</span>
+                <span className="arch-text">{h.education.schoolText}</span>
+                <span className="text-link">
+                  {h.education.cta} <Icon name="arrow" size={16} className="flip-rtl" />
+                </span>
+              </span>
+            </Link>
+            <Link className="arch-card" href={pageHref(locale, "activites/maqraa")}>
+              <span className="arch-top" aria-hidden="true">
+                <ZelligePattern tile={40} />
+              </span>
+              <span className="arch-body">
+                <span className="arch-title">{dict.nav.maqraa}</span>
+                <span className="arch-text">{h.education.maqraaText}</span>
+                <span className="text-link">
+                  {h.education.cta} <Icon name="arrow" size={16} className="flip-rtl" />
+                </span>
+              </span>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* 8. Nous soutenir */}
-      <section className="section section-noir" aria-labelledby="h-support">
+      <section className="section section-noir support" aria-labelledby="h-support">
+        <ZelligeBand />
         <div className="container">
           <SectionHead kicker={h.support.kicker} title={h.support.title} id="h-support" />
-          <div className="grid grid-2">
-            <article className="card card-dark">
+          <div className="columns">
+            <article>
               <h3>{h.support.memberTitle}</h3>
               <p>{h.support.memberText}</p>
               {bulletin ? <DocumentLink doc={bulletin} locale={locale} dict={dict} /> : null}
-              <p>
+              <p className="column-action">
                 <Link className="btn btn-primary" href={pageHref(locale, "nous-soutenir/devenir-adherent")}>
                   {dict.nav.membership}
                 </Link>
               </p>
             </article>
-            <article className="card card-dark">
+            <article>
               <h3>{h.support.donateTitle}</h3>
               <p>{h.support.donateText}</p>
               <BankDetails dict={dict} />
-              <p>
-                <Link className="btn btn-primary" href={pageHref(locale, "nous-soutenir/faire-un-don")}>
+              <p className="column-action">
+                <Link className="btn btn-secondary" href={pageHref(locale, "nous-soutenir/faire-un-don")}>
                   {dict.nav.donate}
                 </Link>
               </p>
@@ -162,8 +184,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <section className="section section-light" aria-labelledby="h-news">
         <div className="container">
           <SectionHead kicker={h.news.kicker} title={h.news.title} id="h-news" />
-          <div className="grid grid-2">
-            <article className="card social-card">
+          <div className="columns columns-light">
+            <article className="social-card">
               <img src={asset("images/qr/whatsapp.png")} alt={dict.ui.scanQr} width={120} height={120} loading="lazy" />
               <div>
                 <h3>
@@ -175,7 +197,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 </a>
               </div>
             </article>
-            <article className="card social-card">
+            <article className="social-card">
               <div>
                 <h3>
                   <Icon name="facebook" /> {dict.ui.facebook}
@@ -192,14 +214,14 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       {/* 10. FAQ */}
       <section className="section section-white" aria-labelledby="h-faq">
-        <div className="container narrow">
-          <SectionHead kicker={h.faq.kicker} title={h.faq.title} id="h-faq" />
-          <FaqList faq={getFaq()} locale={locale} homeOnly />
-          <p className="section-action">
-            <Link className="btn btn-outline" href={pageHref(locale, "contact/faq")}>
-              {dict.ui.allQuestions}
+        <div className="container split">
+          <div className="split-aside">
+            <SectionHead kicker={h.faq.kicker} title={h.faq.title} id="h-faq" />
+            <Link className="text-link" href={pageHref(locale, "contact/faq")}>
+              {dict.ui.allQuestions} <Icon name="arrow" size={16} className="flip-rtl" />
             </Link>
-          </p>
+          </div>
+          <FaqList faq={getFaq()} locale={locale} homeOnly />
         </div>
       </section>
 
@@ -208,13 +230,14 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <div className="container access">
           <div>
             <SectionHead kicker={h.access.kicker} title={h.access.title} id="h-access" />
+            <p className="address-moment">
+              <a href={links.google} rel="noopener" target="_blank">
+                {site.address.street}
+                <br />
+                {site.address.city}
+              </a>
+            </p>
             <ul className="info-list">
-              <li>
-                <Icon name="pin" />
-                <span>
-                  {site.address.street}, {site.address.postalCode} {site.address.city}
-                </span>
-              </li>
               <li>
                 <Icon name="bus" />
                 <span>{h.access.bus}</span>
@@ -238,17 +261,18 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       </section>
 
       {/* 12. Affiliations (le pied de page suit) */}
-      <section className="section section-charbon affiliations" aria-labelledby="h-affiliations">
+      <section className="section section-white affiliations" aria-labelledby="h-affiliations">
         <div className="container narrow center">
+          <Khatam size={18} className="affiliations-mark" />
           <h2 id="h-affiliations" className="accroche">
             {h.affiliations.title}
           </h2>
           <p>{h.affiliations.text}</p>
           <p className="button-row center">
-            <a className="btn btn-secondary" href={site.affiliations.shoura} rel="noopener" target="_blank">
+            <a className="btn btn-outline" href={site.affiliations.shoura} rel="noopener" target="_blank">
               shoura.lu
             </a>
-            <a className="btn btn-secondary" href={site.affiliations.waqf} rel="noopener" target="_blank">
+            <a className="btn btn-outline" href={site.affiliations.waqf} rel="noopener" target="_blank">
               waqf.lu
             </a>
           </p>

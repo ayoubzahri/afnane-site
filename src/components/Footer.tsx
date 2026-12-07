@@ -5,10 +5,12 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { asset, pageHref } from "@/lib/links";
 import { Icon } from "./Icon";
+import { ZelligeBand } from "./Ornament";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <footer className="site-footer">
+      <ZelligeBand />
       <div className="container footer-grid">
         <div>
           <img src={asset("images/logo-sombre.png")} alt="" width={70} height={84} className="footer-logo" />

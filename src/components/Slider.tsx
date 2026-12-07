@@ -5,13 +5,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { asset, pageHref } from "@/lib/links";
+import { ZelligePattern } from "./Ornament";
 
-const INTERVAL = 6000; // défilement automatique toutes les 6 secondes
+const INTERVAL = 7000; // défilement automatique toutes les 7 secondes
 
 /**
- * Slider de l'accueil, sans bibliothèque : auto-défilement, pause au survol et au focus,
- * flèches, points, glisser sur mobile. En arabe, le sens est inversé (CSS + logique).
- * Images : public/images/slider/slide-1.webp … (générées depuis assets/slider/).
+ * Accueil : texte à gauche, « fenêtre » en arc à droite (la forme du logo et des portes
+ * marocaines). Les diapositives se succèdent en fondu ; les onglets en bas servent de
+ * navigation et montrent le temps restant. Pause au survol, au focus et en mouvement réduit.
+ * Images : public/images/slider/slide-1.webp … ; sans photo, l'arc montre la trame de zellige.
  */
 export function Slider({
   locale,
@@ -25,18 +27,21 @@ export function Slider({
   const slides = dict.home.slides;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [still, setStill] = useState(false);
   const touchX = useRef<number | null>(null);
   const rtl = locale === "ar";
 
   const go = useCallback((i: number) => setIndex((i + slides.length) % slides.length), [slides.length]);
 
   useEffect(() => {
-    if (paused) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (paused || still) return;
     const id = window.setTimeout(() => go(index + 1), INTERVAL);
     return () => window.clearTimeout(id);
-  }, [index, paused, go]);
+  }, [index, paused, still, go]);
 
   const onTouchEnd = (e: React.TouchEvent) => {
     if (touchX.current === null) return;
@@ -49,9 +54,9 @@ export function Slider({
 
   return (
     <section
-      className="slider"
+      className={`hero${paused || still ? " is-paused" : ""}`}
       aria-roledescription="carousel"
-      aria-label={dict.home.slides[0].kicker}
+      aria-label={dict.meta.title}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -59,46 +64,68 @@ export function Slider({
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={onTouchEnd}
     >
-      <div className="slides" style={{ transform: `translateX(${(rtl ? 1 : -1) * index * 100}%)` }}>
-        {slides.map((slide, i) => (
-          <div
-            key={i}
-            className="slide"
-            role="group"
-            aria-roledescription={dict.ui.slide}
-            aria-label={`${i + 1} / ${slides.length}`}
-            aria-hidden={i !== index}
-            style={images[i] ? { backgroundImage: `url(${asset(images[i]!)})` } : undefined}
-          >
-            <div className="slide-veil" />
-            <div className="container slide-content">
-              <p className="kicker">{slide.kicker}</p>
-              <h2 className="slide-title accroche">{slide.title}</h2>
-              <p className="slide-text">{slide.text}</p>
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          {slides.map((slide, i) => (
+            <div
+              key={i}
+              className={`hero-slide${i === index ? " is-active" : ""}`}
+              role="group"
+              aria-roledescription={dict.ui.slide}
+              aria-label={`${i + 1} / ${slides.length}`}
+              aria-hidden={i !== index}
+            >
+              <p className="hero-count">
+                <span dir="ltr">
+                  {String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+                </span>
+                <span className="hero-rule" aria-hidden="true" />
+                <span>{slide.kicker}</span>
+              </p>
+              <h2 className="hero-title accroche">{slide.title}</h2>
+              <p className="hero-text">{slide.text}</p>
               <Link href={pageHref(locale, slide.href)} className="btn btn-primary" tabIndex={i === index ? 0 : -1}>
                 {slide.cta}
               </Link>
             </div>
+          ))}
+        </div>
+
+        <div className="hero-arch" aria-hidden="true">
+          <div className="arch-window">
+            {images.some(Boolean) ? (
+              images.map((src, i) =>
+                src ? (
+                  <img key={i} src={asset(src)} alt="" className={i === index ? "is-active" : undefined} />
+                ) : null,
+              )
+            ) : (
+              <>
+                <ZelligePattern className="arch-pattern" tile={56} />
+                <span className="arch-mark">
+                  <img src={asset("images/logo.png")} alt="" width={376} height={470} />
+                </span>
+              </>
+            )}
           </div>
-        ))}
+        </div>
       </div>
 
-      <button type="button" className="slider-arrow prev" onClick={() => go(index - 1)} aria-label={dict.ui.previous}>
-        <span aria-hidden="true">‹</span>
-      </button>
-      <button type="button" className="slider-arrow next" onClick={() => go(index + 1)} aria-label={dict.ui.next}>
-        <span aria-hidden="true">›</span>
-      </button>
-      <div className="slider-dots">
-        {slides.map((_, i) => (
+      <div className="container hero-tabs">
+        {slides.map((slide, i) => (
           <button
             key={i}
             type="button"
             className={i === index ? "is-active" : undefined}
-            aria-label={`${dict.ui.slide} ${i + 1}`}
+            aria-label={`${dict.ui.slide} ${i + 1} : ${slide.title}`}
             aria-current={i === index ? "true" : undefined}
             onClick={() => go(i)}
-          />
+          >
+            <span className="tab-label">{slide.kicker}</span>
+            <span className="tab-bar">
+              <span style={{ animationDuration: `${INTERVAL}ms` }} />
+            </span>
+          </button>
         ))}
       </div>
     </section>

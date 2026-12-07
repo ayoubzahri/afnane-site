@@ -12,12 +12,14 @@ fs.mkdirSync(outDir, { recursive: true });
 const families = [
   { pkg: "poppins", subsets: ["latin", "latin-ext"] },
   { pkg: "tajawal", subsets: ["arabic", "latin"] },
+  // Titres latins (serif). Seules les graisses utilisées sont copiées.
+  { pkg: "newsreader", subsets: ["latin", "latin-ext"], files: ["400.css", "500.css", "400-italic.css"] },
 ];
 
 let css = "/* Généré par scripts/sync-fonts.mjs — ne pas modifier à la main. */\n";
-for (const { pkg, subsets } of families) {
+for (const { pkg, subsets, files } of families) {
   const dir = path.join(root, "node_modules/@fontsource", pkg);
-  const cssFiles = fs.readdirSync(dir).filter((f) => /^\d{3}(-italic)?\.css$/.test(f)).sort();
+  const cssFiles = fs.readdirSync(dir).filter((f) => /^\d{3}(-italic)?\.css$/.test(f) && (!files || files.includes(f))).sort();
   for (const file of cssFiles) {
     const blocks = fs.readFileSync(path.join(dir, file), "utf8").split("/* ").slice(1);
     for (const block of blocks) {

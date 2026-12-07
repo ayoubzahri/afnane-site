@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { pageHref } from "@/lib/links";
+import { ZelligePattern } from "./Ornament";
 
 /** Gabarit commun : titre, introduction, contenu, bouton d'action en bas. */
 export function PageTemplate({
@@ -27,6 +28,9 @@ export function PageTemplate({
   return (
     <>
       <header className="page-hero">
+        <span className="page-hero-arch" aria-hidden="true">
+          <ZelligePattern tile={48} />
+        </span>
         <div className="container">
           {parent ? (
             <nav aria-label="Fil d'Ariane" className="breadcrumb">
