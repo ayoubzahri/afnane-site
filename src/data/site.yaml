@@ -1,0 +1,49 @@
+# Réglages généraux du site Afnane.lu
+# Modifiable directement depuis l'interface web de GitHub (icône crayon).
+# Les valeurs « À COMPLÉTER » attendent les informations du centre.
+
+nom: Centre islamique et culturel Afnane
+domaine: https://afnane.lu
+email: contact@afnane.lu
+telephone: "+352 691 477 000"
+
+adresse:
+  rue: 41, rue J.F. Kennedy
+  code_postal: L-4599 # à vérifier
+  ville: Differdange
+  pays: Luxembourg
+  # Position du repère sur la carte (à vérifier)
+  latitude: 49.5242
+  longitude: 5.8914
+  bus: "" # ex. « Arrêt Differdange Gare, lignes 1 et 2 » ; vide = texte par défaut
+  parking: ""
+
+liens:
+  whatsapp_chaine: https://whatsapp.com/channel/A-COMPLETER # À COMPLÉTER
+  whatsapp_contact: https://wa.me/352691477000
+  facebook: https://www.facebook.com/AfnaneDifferdange/
+  shoura: https://shoura.lu
+  waqf: https://waqf.lu
+
+mawaqit: afnane-differdange
+
+banque:
+  titulaire: Centre islamique et culturel Afnane ASBL
+  iban: LU00 0000 0000 0000 0000 # À COMPLÉTER
+  bic: XXXXLULL # À COMPLÉTER
+  reference: Don Afnane
+
+legal:
+  rcs: F00000 # À COMPLÉTER
+  siege: Differdange
+  responsable: Le président de l'ASBL
+  hebergeur: LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris, France
+
+# Langues affichées dans le sélecteur (false = masquée tant que la traduction n'est pas prête)
+langues:
+  fr: true
+  ar: true
+  en: true
+  bs: true
+  lb: true
+

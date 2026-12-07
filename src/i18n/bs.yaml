@@ -1,0 +1,140 @@
+meta:
+  title: Islamski i kulturni centar Afnane · Differdange
+  description: "Džamija Afnane u Differdangeu (Luksemburg): vaktija, mekteb, maqraa, aktivnosti, članstvo i donacije."
+nav:
+  home: Početna
+  centre: Centar
+  about: O nama
+  mission: Ciljevi i misija
+  domains: Područja djelovanja
+  board: Upravni odbor
+  affiliations: Naše članstvo
+  documents: Dokumenti
+  mosque: Džamija
+  prayer: Vaktija
+  jumua: Džuma-namaz
+  services: Usluge
+  activities: Aktivnosti i obrazovanje
+  ourActivities: Naše aktivnosti
+  school: Mekteb
+  maqraa: Maqraa Kur'ana
+  support: Podržite nas
+  membership: Postanite član
+  donate: Donirajte
+  contact: Kontakt
+  faq: Česta pitanja
+  legal: Pravne informacije
+  privacy: Privatnost
+  cookies: Kolačići
+ui:
+  skipToContent: Idi na sadržaj
+  menu: Meni
+  closeMenu: Zatvori meni
+  language: Jezik
+  donate: Donirajte
+  learnMore: Saznajte više
+  previous: Prethodno
+  next: Sljedeće
+  slide: Slajd
+  copy: Kopiraj
+  copyIban: Kopiraj IBAN
+  copied: Kopirano!
+  download: Preuzmi
+  inFrench: na francuskom
+  notTranslated: Ovaj sadržaj još nije preveden; prikazan je na francuskom.
+  suggestLanguage: Ova stranica postoji na bosanskom.
+  suggestSwitch: Prebaci na bosanski
+  dismiss: Zatvori
+  prayerTitle: Vaktija – Džamija Afnane
+  monthTimes: Mjesečna vaktija (Mawaqit)
+  seeOnMawaqit: Pogledaj na Mawaqitu
+  openInGoogleMaps: Otvori u Google Maps
+  openInWaze: Upute putem Waze
+  mapTitle: Karta do džamije
+  address: Adresa
+  email: E-mail
+  writeUs: Pišite nam
+  whatsapp: WhatsApp
+  facebook: Facebook
+  join: Pridružite se
+  follow: Pratite
+  scanQr: Skenirajte QR kod
+  iban: IBAN
+  bic: BIC
+  holder: Vlasnik računa
+  reference: Svrha uplate
+  sepaQr: QR kod za SEPA uplatu
+  memberOf: Član Šure i Fondacije Waqf
+  allRights: Sva prava zadržana.
+  allQuestions: Sva pitanja
+  footerTagline: Mjesto namaza, znanja i zajedništva u Differdangeu.
+  sizeUnit:
+    b: B
+    kb: KB
+    mb: MB
+  pageNotFound: Stranica nije pronađena
+  backHome: Nazad na početnu
+home:
+  slides:
+    - kicker: Dobro došli
+      title: Mjesto namaza, znanja i zajedništva
+      text: Pridružite se zajednici centra Afnane u Differdangeu.
+      cta: Postanite član
+      href: nous-soutenir/devenir-adherent
+    - kicker: Sadaka
+      title: Podržite svoju džamiju
+      text: Svaka donacija, ma koliko mala, održava centar i njegove aktivnosti.
+      cta: Donirajte
+      href: nous-soutenir/faire-un-don
+    - kicker: Za sve
+      title: Aktivnosti za cijelu porodicu
+      text: Predavanja, mladi, sestre i solidarnost.
+      cta: Naše aktivnosti
+      href: activites/nos-activites
+    - kicker: Kur'an
+      title: Naučite čitati i učiti Kur'an
+      text: Grupe za muškarce, žene i djecu, svi nivoi.
+      cta: "Maqraa: prijava"
+      href: activites/maqraa
+  prayer:
+    kicker: Današnja vaktija
+    title: Današnji namazi
+  mission:
+    kicker: Naša misija
+    title: Centar i njegova misija
+    text: Centar Afnane okuplja vjernike na namazu, podučava Kur'an i arapski jezik djecu i odrasle, te radi na solidarnosti i dijalogu u Differdangeu.
+  domains:
+    kicker: Šta radimo
+    title: Područja djelovanja
+  activities:
+    kicker: Tokom cijele godine
+    title: Naše aktivnosti
+  education:
+    kicker: Obrazovanje
+    title: Mekteb i maqraa
+    schoolText: "Za djecu: čitanje i hifz Kur'ana, arapski jezik i islamski odgoj, po nivoima."
+    maqraaText: "Za odrasle i djecu: učenje i tedžvid u malim grupama (muškarci, žene, djeca)."
+    cta: Kako se prijaviti
+  support:
+    kicker: Podržite nas
+    title: Članstvo i donacije
+    memberTitle: Postanite član
+    memberText: Članovi održavaju udruženje i glasaju na skupštini. Preuzmite pristupnicu i pošaljite je e-mailom ili je predajte u džamiji.
+    donateTitle: Donirajte
+    donateText: Donacije finansiraju održavanje džamije, nastavu i humanitarne aktivnosti. Samo bankovnom uplatom.
+  news:
+    kicker: Budite informisani
+    title: Pratite život centra
+    whatsappText: Praktične informacije (nastava, događaji, ramazan, bajram) objavljujemo na našem WhatsApp kanalu.
+    facebookText: Centar možete pratiti i na Facebooku.
+  faq:
+    kicker: Česta pitanja
+    title: Česta pitanja
+  access:
+    kicker: Pristup
+    title: Kako doći do džamije
+    bus: "Autobus: stanica i linije bit će dopunjeni."
+    parking: "Parking: informacije bit će dopunjene."
+  affiliations:
+    title: Naše članstvo
+    text: Centar Afnane je član Šure (Skupštine muslimanske zajednice Velikog Vojvodstva Luksemburg) i povezan je s Fondacijom Waqf.

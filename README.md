@@ -1,77 +1,100 @@
-# Afnane.lu — site du Centre islamique et culturel Afnane (Differdange)
+# Afnane.lu : site du Centre islamique et culturel Afnane (Differdange)
 
-Site vitrine de la mosquée Afnane, en cinq langues (français, arabe, anglais, bosniaque, luxembourgeois), construit avec **Next.js** et exporté en **pages statiques** : aucune base de données, aucun formulaire, aucun serveur à maintenir. Il est conforme au cahier des charges de décembre 2026.
+Site vitrine de la mosquée Afnane, en cinq langues (français, arabe, anglais, bosniaque, luxembourgeois), conforme au cahier des charges de décembre 2026 :
 
-## Démarrer
+- **site statique** généré par **Astro** à partir de fichiers Markdown, sans base de données ni formulaire ;
+- contenus **modifiables depuis l'interface web de GitHub** ;
+- **recette** sur GitHub Pages, **production** chez LWS (formule gratuite, 1 Go).
 
-```bash
-npm install
-npm run dev        # http://localhost:3000/fr/
-npm run build      # génère le site statique dans out/ et affiche sa taille
-```
+Recette : https://ayoubzahri.github.io/afnane-site/
 
-Node.js 22.6 ou plus récent est nécessaire.
+## Modifier le site (sans rien installer)
 
-## Où modifier quoi
+1. Ouvrez le fichier sur github.com, puis cliquez sur l'icône **crayon** (Edit).
+2. Modifiez le texte, puis cliquez sur **Commit changes**.
+3. Environ deux minutes plus tard, la recette est à jour.
 
 | Je veux changer… | Fichier |
 |---|---|
-| E-mail, adresse, téléphone, liens WhatsApp / Facebook, IBAN, infos légales | `src/config/site.ts` |
-| Le texte d'une page (français) | `content/fr/<page>.md` |
-| Une traduction de page | `content/<langue>/<page>.md` (même nom que la version française) |
-| Les textes de l'accueil, du menu, des boutons | `src/i18n/dictionaries/<langue>.ts` |
-| Domaines d'action, activités | `src/data/domaines.yaml`, `src/data/activites.yaml` |
+| E-mail, téléphone, adresse, position sur la carte, bus, parking | `src/data/site.yaml` |
+| Liens WhatsApp, Facebook, Shoura, Waqf | `src/data/site.yaml` (rubrique `liens`) |
+| IBAN, BIC, référence de virement | `src/data/site.yaml` (rubrique `banque`), puis régénérer le QR code (voir plus bas) |
+| Mentions légales (RCS, responsable) | `src/data/site.yaml` (rubrique `legal`) et `src/content/pages/<langue>/mentions-legales.md` |
+| Le texte d'une page | `src/content/pages/<langue>/<page>.md` |
+| Les textes de l'accueil, du menu, des boutons | `src/i18n/<langue>.yaml` |
+| Domaines d'action | `src/data/domaines.yaml` |
+| Activités | `src/data/activites.yaml` |
 | FAQ | `src/data/faq.yaml` |
-| Liste des documents PDF | `src/data/documents.yaml` + fichier dans `public/documents/<catégorie>/` |
-| Photos du slider | `assets/slider/slide-1.jpg` … (voir `assets/slider/SOURCES.md`) |
-| Menu, pages masquées | `src/config/navigation.ts` |
-| Langues affichées dans le sélecteur | `src/i18n/config.ts` (`enabled`) |
-| Couleurs, mise en page | `src/styles/globals.css` |
+| Documents PDF | `public/documents/<catégorie>/` et `src/data/documents.yaml` |
+| Photos du slider | `src/assets/slider/` (voir plus bas) |
+| Masquer ou afficher une page du menu | `src/data/menu.yaml` (`masquee: true`) |
+| Masquer une langue | `src/data/site.yaml` (rubrique `langues`, `false`) |
 
-Tous ces fichiers se modifient directement depuis l'interface web de GitHub (icône crayon).
+Les valeurs marquées **À COMPLÉTER** attendent les informations du centre.
 
-Les valeurs marquées **À COMPLÉTER** attendent les contenus du centre.
+### Les pages (Markdown)
 
-### Pages et traductions
+Chaque page existe une fois par langue, sous le même nom : `src/content/pages/fr/contact.md`, `src/content/pages/ar/contact.md`… Le nom reprend l'adresse de la page, avec `--` à la place de `/` (la page `/fr/le-centre/qui-sommes-nous/` est le fichier `le-centre--qui-sommes-nous.md`).
 
-- Les adresses sont identiques dans toutes les langues : `/fr/le-centre/`, `/ar/le-centre/`, etc.
-- Une page Markdown absente dans une langue est affichée en français, avec un bandeau « pas encore traduit ».
-- Si une langue n'est pas prête au moment de la mise en ligne, passez `enabled: false` dans `src/i18n/config.ts` : elle disparaît du sélecteur.
-- Les traductions des menus (`src/i18n/dictionaries/`) sont des **brouillons** à faire relire par un bénévole natif.
-- Dans le Markdown, un lien `~/nous-soutenir/faire-un-don` pointe vers la page dans la langue courante ; `{email}` et `{whatsapp}` sont remplacés dans les boutons d'action.
+En haut de chaque fichier, entre les lignes `---` :
 
-### Documents PDF
+```yaml
+---
+title: "Titre de la page"
+intro: "Paragraphe d'introduction, sous le titre."
+action: { label: "Texte du bouton en bas de page", href: "~/nous-soutenir/devenir-adherent" }
+---
+```
 
-- Rangement : `public/documents/association/`, `adhesion/`, `education/`, `dons/`, `mosquee/`, `presentation/`, avec les noms prévus dans `src/data/documents.yaml` (ex. `adhesion/bulletin-adhesion.pdf`).
-- Pour mettre à jour un document, remplacez le fichier **sans changer son nom** : les liens partagés sur WhatsApp restent valides.
-- Un document absent n'apparaît pas sur le site. La page Documents et la taille de chaque fichier sont générées automatiquement.
+Puis le texte en Markdown : `## Sous-titre`, `**gras**`, `- liste`, `[lien](~/contact)`.
+
+- `~/contact` renvoie vers la page Contact dans la langue de la page.
+- `{email}` et `{whatsapp}` sont remplacés par l'adresse e-mail et le lien WhatsApp de `site.yaml`.
+- Le français est la langue de référence : on écrit d'abord en français, puis un bénévole natif traduit et relit (pas de traduction automatique). Si un fichier manque dans une langue, la version française s'affiche avec un bandeau « pas encore traduit ».
+- Si une langue n'est pas prête pour la mise en ligne, passez-la à `false` dans `site.yaml` : elle disparaît du sélecteur.
+
+### Les documents PDF
+
+- Rangement : `public/documents/association/`, `adhesion/`, `education/`, `dons/`, `mosquee/`, `presentation/`, avec les noms prévus dans `src/data/documents.yaml` (par exemple `adhesion/bulletin-adhesion.pdf`).
+- Pour mettre à jour un document, remplacez le fichier **sans changer son nom** (Add file → Upload files, même nom) : les liens partagés sur WhatsApp restent valides.
+- Un document absent n'apparaît pas sur le site. La page Documents et la taille de chaque fichier sont générées à la compilation.
+- Les PDF sont en français uniquement ; dans les autres langues, chaque lien porte la mention « en français ».
 - PDF texte (pas de scan), titre renseigné, moins de 1 Mo, jamais de données personnelles.
 
-### Polices
+### Les photos du slider
 
-Poppins et Tajawal sont hébergées dans le dépôt (`src/styles/fonts/`), sans appel à Google Fonts. Pour les régénérer : `npm run fonts`.
+Déposez dans `src/assets/slider/` des photos de La Mecque ou de lieux saints nommées `slide-1.jpg`, `slide-2.jpg`, `slide-3.jpg`, `slide-4.jpg` (au moins 1920 × 800 px, libres de droits ou sous licence). Elles sont converties en WebP de 1600 px à la compilation. Notez leur source dans `src/assets/slider/SOURCES.md`. Tant qu'une photo manque, la diapositive affiche l'arche dorée du logo.
 
-**Arabswell** (titres arabes) n'est pas incluse : sa licence doit être vérifiée. Une fois validée, ajoutez ses fichiers woff2 dans `src/styles/fonts/` et une règle `@font-face` « Arabswell » dans `src/styles/fonts.css` ; le site l'utilisera automatiquement. Sinon, Tajawal sert de remplacement (ou Bouazzi Maghribi, licence MIT).
+### QR codes
+
+Le QR code de virement SEPA et celui de la chaîne WhatsApp sont des images générées une fois (`public/images/qr/`). Après un changement d'IBAN ou de lien WhatsApp, lancez `npm run qr` sur un ordinateur (ou demandez au responsable du site) et validez les nouvelles images.
+
+## Pour les développeurs
+
+```bash
+npm install
+npm run dev      # http://localhost:4321/fr/
+npm run build    # site statique dans dist/, taille affichée à la fin
+npm run check    # vérification des types
+```
+
+Node.js 22.12 ou plus récent.
+
+- **Astro 7**, pages générées depuis `src/pages/[lang]/` ; aucun framework côté navigateur, seulement de petits scripts (slider, menu, langue, carte, copie de l'IBAN).
+- Arabe en miroir complet (`dir="rtl"`, propriétés CSS logiques, slider inversé).
+- Horaires : widget **Mawaqit** (`afnane-differdange`) dans la langue de la page.
+- Carte : **Leaflet + OpenStreetMap**, sans clé d'API ni cookie, chargée à l'approche.
+- Polices **Poppins** et **Tajawal** hébergées dans le dépôt (`src/styles/fonts/`), sans Google Fonts (`npm run fonts` pour les régénérer). **Arabswell** n'est pas incluse tant que sa licence n'est pas vérifiée : ajoutez ses fichiers woff2 et une règle `@font-face` « Arabswell » dans `src/styles/fonts.css`, les titres arabes l'utiliseront automatiquement.
+- Aucun cookie ; seule la langue choisie est mémorisée dans le navigateur.
 
 ## Publication
 
-### Recette sur GitHub Pages
+### Recette (GitHub Pages)
 
-Le workflow `.github/workflows/recette-pages.yml` publie le site à chaque push sur `main`, avec une balise `noindex`.
+`.github/workflows/recette-pages.yml` publie le site à chaque modification de `main`, avec une balise `noindex` et un `robots.txt` qui interdit le référencement.
 
-Avec un compte GitHub gratuit, **GitHub Pages ne publie pas depuis un dépôt privé**. Trois options (point « à trancher » du cahier des charges) : passer en GitHub Pro, rendre le dépôt public (il ne contient aucun secret), ou publier le site compilé dans un second dépôt public. Puis activer Pages : Settings → Pages → Source : **GitHub Actions**.
+### Production (LWS)
 
-### Production chez LWS
+`.github/workflows/production-lws.yml` se lance à la main (onglet **Actions** → « Production LWS » → **Run workflow**) : il compile le site et l'envoie par FTPS. Secrets à créer dans Settings → Secrets and variables → Actions : `LWS_FTP_HOST`, `LWS_FTP_USER`, `LWS_FTP_PASSWORD` et, si besoin, `LWS_FTP_DIR` (par défaut `/htdocs/`). Les identifiants ne sont jamais écrits dans le code.
 
-Le workflow `.github/workflows/production-lws.yml` se lance à la main (onglet Actions → « Production LWS » → Run workflow). Il compile le site et l'envoie par FTPS. Secrets à créer dans Settings → Secrets and variables → Actions : `LWS_FTP_HOST`, `LWS_FTP_USER`, `LWS_FTP_PASSWORD` et, si besoin, `LWS_FTP_DIR` (par défaut `/htdocs/`). Les identifiants ne sont jamais écrits dans le code.
-
-Le fichier `public/.htaccess` force le HTTPS et sert la page 404.
-
-## Choix techniques
-
-- **Next.js 16**, App Router, `output: "export"` : le dossier `out/` contient du HTML pur, hébergeable partout.
-- Arabe en miroir complet (`dir="rtl"`, propriétés CSS logiques, slider inversé).
-- Horaires : widget **Mawaqit** (`afnane-differdange`), dans la langue de la page.
-- Carte : **Leaflet + OpenStreetMap**, sans clé d'API ni cookie.
-- QR codes (virement SEPA au format EPC, chaîne WhatsApp) générés à la compilation depuis `src/config/site.ts`.
-- Aucun cookie ; seule la langue choisie est mémorisée dans le navigateur.
+`public/.htaccess` force le HTTPS et sert la page 404 chez LWS.

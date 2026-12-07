@@ -1,0 +1,48 @@
+---
+// À la première visite, propose la langue du navigateur, sans redirection forcée.
+import { enabledLocales, languages, type Locale } from "../lib/i18n";
+import { textes } from "../lib/data";
+import { pageHref } from "../lib/links";
+interface Props { locale: Locale; current: string }
+const { locale, current } = Astro.props;
+const options = Object.fromEntries(
+  enabledLocales.filter((l) => l !== locale).map((l) => {
+    const ui = textes(l).ui;
+    return [l, { text: ui.suggestLanguage, go: ui.suggestSwitch, close: ui.dismiss, href: pageHref(l, current), dir: languages[l].dir }];
+  }),
+);
+---
+<div class="lang-suggest" hidden data-options={JSON.stringify(options)}>
+  <div class="container lang-suggest-inner">
+    <span data-text></span>
+    <a class="btn btn-primary btn-small" data-go href="#"></a>
+    <button type="button" class="btn-link" data-close></button>
+  </div>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>(".lang-suggest");
+  try {
+    if (box && !localStorage.getItem("afnane-langue") && !localStorage.getItem("afnane-langue-proposee")) {
+      const options = JSON.parse(box.dataset.options || "{}");
+      const wanted = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase());
+      const match = wanted.find((l) => l in options);
+      if (match && wanted.indexOf(document.documentElement.lang) === -1) {
+        const o = options[match];
+        box.lang = match;
+        box.dir = o.dir;
+        box.querySelector("[data-text]")!.textContent = o.text;
+        const go = box.querySelector<HTMLAnchorElement>("[data-go]")!;
+        go.textContent = o.go;
+        go.href = o.href;
+        go.addEventListener("click", () => localStorage.setItem("afnane-langue", match));
+        const close = box.querySelector<HTMLButtonElement>("[data-close]")!;
+        close.textContent = o.close;
+        close.addEventListener("click", () => {
+          localStorage.setItem("afnane-langue-proposee", "1");
+          box.hidden = true;
+        });
+        box.hidden = false;
+      }
+    }
+  } catch {}
+</script>

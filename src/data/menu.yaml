@@ -1,0 +1,40 @@
+# Menu principal. Les libellés sont traduits dans src/i18n/<langue>.yaml (rubrique nav).
+# masquee: true = page non publiée (par exemple tant que son contenu n'est pas confirmé).
+# Chaque page correspond à un fichier src/content/pages/<langue>/<adresse avec -- à la place de />.md
+principal:
+  - cle: home
+    adresse: ""
+  - cle: centre
+    adresse: le-centre
+    sous_pages:
+      - { cle: about, adresse: le-centre/qui-sommes-nous }
+      - { cle: mission, adresse: le-centre/buts-et-missions }
+      - { cle: domains, adresse: le-centre/domaines-d-action }
+      - { cle: board, adresse: le-centre/conseil-d-administration }
+      - { cle: affiliations, adresse: le-centre/affiliations }
+      - { cle: documents, adresse: le-centre/documents }
+  - cle: mosque
+    adresse: mosquee
+    sous_pages:
+      - { cle: prayer, adresse: mosquee/horaires }
+      - { cle: jumua, adresse: mosquee/jumua }
+      - { cle: services, adresse: mosquee/services, masquee: true }
+  - cle: activities
+    adresse: activites
+    sous_pages:
+      - { cle: ourActivities, adresse: activites/nos-activites }
+      - { cle: school, adresse: activites/ecole-coranique }
+      - { cle: maqraa, adresse: activites/maqraa }
+  - cle: support
+    adresse: nous-soutenir
+    sous_pages:
+      - { cle: membership, adresse: nous-soutenir/devenir-adherent }
+      - { cle: donate, adresse: nous-soutenir/faire-un-don }
+  - cle: contact
+    adresse: contact
+    sous_pages:
+      - { cle: faq, adresse: contact/faq }
+pied_de_page:
+  - { cle: legal, adresse: mentions-legales }
+  - { cle: privacy, adresse: confidentialite }
+  - { cle: cookies, adresse: cookies }

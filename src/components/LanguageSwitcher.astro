@@ -1,0 +1,23 @@
+---
+import { enabledLocales, languages, type Locale } from "../lib/i18n";
+import { pageHref } from "../lib/links";
+interface Props { locale: Locale; label: string; current: string }
+const { locale, label, current } = Astro.props;
+---
+<nav class="lang-switcher" aria-label={label}>
+  <ul>
+    {enabledLocales.map((l) => (
+      <li>
+        <a href={pageHref(l, current)} hreflang={l} lang={l} data-lang={l} title={languages[l].label} aria-current={l === locale ? "true" : undefined}>{languages[l].short}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+<script>
+  // La langue choisie est mémorisée dans le navigateur (aucun cookie).
+  document.querySelectorAll<HTMLAnchorElement>(".lang-switcher a").forEach((a) =>
+    a.addEventListener("click", () => {
+      try { localStorage.setItem("afnane-langue", a.dataset.lang!); } catch {}
+    }),
+  );
+</script>

@@ -1,0 +1,140 @@
+meta:
+  title: Islameschen a kulturellen Zenter Afnane · Déifferdeng
+  description: "Moschee Afnane zu Déifferdeng (Lëtzebuerg): Gebietszäiten, Koranschoul, Maqraa, Aktivitéiten, Memberschaft an Donen."
+nav:
+  home: Startsäit
+  centre: Den Zenter
+  about: Wien mir sinn
+  mission: Ziler a Missioun
+  domains: Aktiounsberäicher
+  board: Verwaltungsrot
+  affiliations: Eis Affiliatiounen
+  documents: Dokumenter
+  mosque: Moschee
+  prayer: Gebietszäiten
+  jumua: Freidesgebiet (Jumu'a)
+  services: Servicer
+  activities: Aktivitéiten a Bildung
+  ourActivities: Eis Aktivitéiten
+  school: Koranschoul
+  maqraa: Maqraa vum Koran
+  support: Ënnerstëtzt eis
+  membership: Member ginn
+  donate: En Don maachen
+  contact: Kontakt
+  faq: FAQ
+  legal: Impressum
+  privacy: Dateschutz
+  cookies: Cookien
+ui:
+  skipToContent: Direkt bei den Inhalt
+  menu: Menü
+  closeMenu: Menü zoumaachen
+  language: Sprooch
+  donate: En Don maachen
+  learnMore: Méi gewuer ginn
+  previous: Virdrun
+  next: Duerno
+  slide: Bild
+  copy: Kopéieren
+  copyIban: IBAN kopéieren
+  copied: Kopéiert!
+  download: Eroflueden
+  inFrench: op Franséisch
+  notTranslated: Dësen Inhalt ass nach net iwwersat; en gëtt op Franséisch gewisen.
+  suggestLanguage: Dës Säit gëtt et op Lëtzebuergesch.
+  suggestSwitch: Op Lëtzebuergesch wiesselen
+  dismiss: Zoumaachen
+  prayerTitle: Gebietszäiten – Moschee Afnane
+  monthTimes: Zäite vum Mount (Mawaqit)
+  seeOnMawaqit: Op Mawaqit kucken
+  openInGoogleMaps: A Google Maps opmaachen
+  openInWaze: Wee mat Waze
+  mapTitle: Kaart fir bei d'Moschee
+  address: Adress
+  email: E-Mail
+  writeUs: Schreift eis
+  whatsapp: WhatsApp
+  facebook: Facebook
+  join: Bäitrieden
+  follow: Verfollegen
+  scanQr: Scannt de QR-Code
+  iban: IBAN
+  bic: BIC
+  holder: Kontinhaber
+  reference: Referenz
+  sepaQr: QR-Code fir SEPA-Iwwerweisung
+  memberOf: Member vun der Shoura an der Fondation Waqf
+  allRights: All Rechter reservéiert.
+  allQuestions: All d'Froen
+  footerTagline: Eng Plaz fir ze bieden, ze léieren an ze deelen zu Déifferdeng.
+  sizeUnit:
+    b: B
+    kb: KB
+    mb: MB
+  pageNotFound: Säit net fonnt
+  backHome: Zeréck op d'Startsäit
+home:
+  slides:
+    - kicker: Wëllkomm
+      title: Eng Plaz fir ze bieden, ze léieren an ze deelen
+      text: Gitt Deel vun der Communautéit vum Zenter Afnane zu Déifferdeng.
+      cta: Member ginn
+      href: nous-soutenir/devenir-adherent
+    - kicker: Sadaqa
+      title: Ënnerstëtzt Är Moschee
+      text: All Don, och dee klengsten, hält den Zenter a seng Aktivitéiten um Liewen.
+      cta: En Don maachen
+      href: nous-soutenir/faire-un-don
+    - kicker: Fir jiddereen
+      title: Aktivitéite fir déi ganz Famill
+      text: Coursen, Konferenzen, Jugend, Schwësteren a Solidaritéit.
+      cta: Eis Aktivitéiten
+      href: activites/nos-activites
+    - kicker: Koran
+      title: De Koran léieren a reciteieren
+      text: Gruppe fir Männer, Fraen a Kanner, all Niveauen.
+      cta: "Maqraa: aschreiwen"
+      href: activites/maqraa
+  prayer:
+    kicker: Zäite vum Dag
+    title: D'Gebieder vum Dag
+  mission:
+    kicker: Eis Missioun
+    title: Den Zenter a seng Missioun
+    text: Den Zenter Afnane empfänkt d'Gleeweg fir d'Gebiet, léiert Kanner an Erwuessenen de Koran an d'arabesch Sprooch, a setzt sech fir Solidaritéit an Dialog zu Déifferdeng an.
+  domains:
+    kicker: Wat mir maachen
+    title: Aktiounsberäicher
+  activities:
+    kicker: D'ganzt Joer
+    title: Eis Aktivitéiten
+  education:
+    kicker: Bildung
+    title: Koranschoul a Maqraa
+    schoolText: "Fir Kanner: de Koran liesen a memoriséieren, arabesch Sprooch an islamesch Erzéiung, no Niveau."
+    maqraaText: "Fir Erwuessener a Kanner: Rezitatioun an Tajwid a klenge Gruppen (Männer, Fraen, Kanner)."
+    cta: Wéi ee sech aschreift
+  support:
+    kicker: Ënnerstëtzt eis
+    title: Memberschaft an Donen
+    memberTitle: Member ginn
+    memberText: D'Membere halen d'ASBL um Liewen a stëmmen op der Generalversammlung of. Luet de Formulaire erof a schéckt en per E-Mail oder gitt en an der Moschee of.
+    donateTitle: En Don maachen
+    donateText: D'Donë finanzéieren den Ënnerhalt vun der Moschee, den Unterrecht an d'Solidaritéitsaktiounen. Nëmme per Iwwerweisung.
+  news:
+    kicker: Bleift informéiert
+    title: Verfollegt d'Liewen vum Zenter
+    whatsappText: Praktesch Informatiounen (Coursen, Evenementer, Ramadan, Aïd) ginn op eisem WhatsApp-Kanal publizéiert.
+    facebookText: Dir fannt den Zenter och op Facebook.
+  faq:
+    kicker: Heefeg Froen
+    title: FAQ
+  access:
+    kicker: Zougang
+    title: Bei d'Moschee kommen
+    bus: "Bus: Arrêt a Linne ginn nach ergänzt."
+    parking: "Parking: Informatioune ginn nach ergänzt."
+  affiliations:
+    title: Eis Affiliatiounen
+    text: Den Zenter Afnane ass Member vun der Shoura (Assemblée vun der muslimescher Communautéit vum Groussherzogtum Lëtzebuerg) an der Fondation Waqf ugeschloss.

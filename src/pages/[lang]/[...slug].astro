@@ -1,0 +1,114 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageTemplate from "../../components/PageTemplate.astro";
+import Mawaqit from "../../components/Mawaqit.astro";
+import Tiles from "../../components/Tiles.astro";
+import FaqList from "../../components/FaqList.astro";
+import AccessMap from "../../components/AccessMap.astro";
+import BankDetails from "../../components/BankDetails.astro";
+import DocumentList from "../../components/DocumentList.astro";
+import Icon from "../../components/Icon.astro";
+import { activites, allPages, domaines, menu, page, parentOf, reglages, textes } from "../../lib/data";
+import { enabledLocales, languages, type Locale } from "../../lib/i18n";
+import { mapLinks, pageHref } from "../../lib/links";
+
+export function getStaticPaths() {
+  return enabledLocales.flatMap((lang) => allPages().map((p) => ({ params: { lang, slug: p.adresse }, props: { cle: p.cle } })));
+}
+const locale = Astro.params.lang as Locale;
+const adresse = Astro.params.slug as string;
+const { cle } = Astro.props as { cle: string };
+const t = textes(locale);
+const r = reglages();
+const p = page(locale, adresse);
+const parent = parentOf(adresse);
+const section = ["centre", "mosque", "activities", "support"].includes(cle) ? menu().principal.find((s) => s.adresse === adresse) : undefined;
+const a = r.adresse;
+const links = mapLinks(`${a.rue}, ${a.ville}, ${a.pays}`);
+const mail = (subject: string) => `mailto:${r.email}?subject=${encodeURIComponent(subject)}`;
+const mawaqitPage = `https://mawaqit.net/${languages[locale].mawaqit}/${r.mawaqit}`;
+// Documents liés à chaque page (src/data/documents.yaml)
+const docsFor: Record<string, string[]> = {
+  about: ["statuts", "reglement-interieur", "plaquette"],
+  mission: ["statuts"],
+  services: ["regles-mosquee"],
+  school: ["inscription-ecole", "reglement-ecole"],
+  maqraa: ["inscription-maqraa"],
+  membership: ["bulletin-adhesion"],
+  donate: ["coordonnees-bancaires"],
+};
+---
+<Base locale={locale} current={adresse} title={p?.title || t.nav[cle]} description={p?.intro}>
+  <PageTemplate
+    locale={locale}
+    t={t}
+    title={p?.title || t.nav[cle]}
+    intro={p?.intro}
+    parent={parent ? { label: t.nav[parent.cle], adresse: parent.adresse } : undefined}
+    fallback={p?.fallback}
+    action={p?.action}
+  >
+    {p?.html && <div class="prose" set:html={p.html} />}
+
+    {section && (
+      <ul class="grid grid-3 section-index">
+        {section.sous_pages!.filter((c) => !c.masquee).map((c) => (
+          <li><a class="card card-link" href={pageHref(locale, c.adresse)}><span>{t.nav[c.cle]}</span><Icon name="arrow" size={18} class="flip-rtl" /></a></li>
+        ))}
+      </ul>
+    )}
+
+    {cle === "domains" && <Tiles items={domaines()} locale={locale} />}
+    {cle === "ourActivities" && <Tiles items={activites()} locale={locale} variant="card" />}
+    {cle === "documents" && <DocumentList locale={locale} t={t} />}
+    {cle === "faq" && <FaqList locale={locale} />}
+    {docsFor[cle] && <DocumentList locale={locale} t={t} ids={docsFor[cle]} />}
+
+    {cle === "affiliations" && (
+      <div class="grid grid-2">
+        <a class="card card-link" href={r.liens.shoura} rel="noopener" target="_blank"><span>Shoura · shoura.lu</span><Icon name="arrow" size={18} class="flip-rtl" /></a>
+        <a class="card card-link" href={r.liens.waqf} rel="noopener" target="_blank"><span>Fondation Waqf · waqf.lu</span><Icon name="arrow" size={18} class="flip-rtl" /></a>
+      </div>
+    )}
+
+    {(cle === "prayer" || cle === "jumua") && (
+      <div class="prayer-full">
+        <Mawaqit locale={locale} title={t.ui.prayerTitle} />
+        <p><a class="text-link" href={mawaqitPage} rel="noopener" target="_blank">{t.ui.seeOnMawaqit} <Icon name="arrow" size={16} class="flip-rtl" /></a></p>
+      </div>
+    )}
+
+    {cle === "school" && (
+      <p class="button-row"><a class="btn btn-outline" href={mail(t.nav.school)}><Icon name="mail" size={18} /> {r.email}</a></p>
+    )}
+    {cle === "maqraa" && (
+      <p class="button-row">
+        <a class="btn btn-outline" href={mail(t.nav.maqraa)}><Icon name="mail" size={18} /> {r.email}</a>
+        <a class="btn btn-outline" href={r.liens.whatsapp_contact} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /> {t.ui.whatsapp}</a>
+      </p>
+    )}
+
+    {cle === "donate" && <BankDetails t={t} />}
+
+    {cle === "contact" && (
+      <>
+        <div class="grid grid-3">
+          <a class="card card-link contact-card" href={`mailto:${r.email}`}><Icon name="mail" /><span><strong>{t.ui.email}</strong><br />{r.email}</span></a>
+          <a class="card card-link contact-card" href={r.liens.whatsapp_contact} rel="noopener" target="_blank"><Icon name="whatsapp" /><span><strong>{t.ui.whatsapp}</strong></span></a>
+          <div class="card contact-card"><Icon name="pin" /><address><strong>{t.ui.address}</strong><br />{a.rue}<br />{a.code_postal} {a.ville}</address></div>
+        </div>
+        <h2>{t.home.access.title}</h2>
+        <ul class="info-list">
+          <li><Icon name="bus" /> <span>{a.bus || t.home.access.bus}</span></li>
+          <li><Icon name="parking" /> <span>{a.parking || t.home.access.parking}</span></li>
+        </ul>
+        <AccessMap title={t.ui.mapTitle} />
+        <p class="button-row">
+          <a class="btn btn-primary" href={links.google} rel="noopener" target="_blank">{t.ui.openInGoogleMaps}</a>
+          <a class="btn btn-outline" href={links.waze} rel="noopener" target="_blank">{t.ui.openInWaze}</a>
+          <a class="btn btn-outline" href={pageHref(locale, "contact/faq")}>{t.nav.faq}</a>
+        </p>
+      </>
+    )}
+  </PageTemplate>
+</Base>

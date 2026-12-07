@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import { textes } from "../lib/data";
+import { pageHref } from "../lib/links";
+const t = textes("fr");
+---
+<Base locale="fr" current="" title={t.ui.pageNotFound}>
+  <header class="page-hero"><div class="container"><h1>{t.ui.pageNotFound}</h1></div></header>
+  <div class="section section-light"><div class="container"><a class="btn btn-primary" href={pageHref("fr", "")}>{t.ui.backHome}</a></div></div>
+</Base>

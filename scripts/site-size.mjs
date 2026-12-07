@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const out = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../out");
+const out = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../dist");
 if (!fs.existsSync(out)) process.exit(0);
 let total = 0;
 let files = 0;
