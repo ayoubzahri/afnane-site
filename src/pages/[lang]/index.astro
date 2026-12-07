@@ -8,6 +8,9 @@ import AccessMap from "../../components/AccessMap.astro";
 import BankDetails from "../../components/BankDetails.astro";
 import DocumentList from "../../components/DocumentList.astro";
 import Icon from "../../components/Icon.astro";
+import Khatam from "../../components/ornament/Khatam.astro";
+import Zellige from "../../components/ornament/Zellige.astro";
+import ZelligeBand from "../../components/ornament/ZelligeBand.astro";
 import { activites, domaines, reglages, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { asset, mapLinks, pageHref } from "../../lib/links";
@@ -53,81 +56,87 @@ const quick = [
   </nav>
 
   <!-- 3. Horaires du jour -->
-  <section class="section section-charbon prayer-band" aria-labelledby="h-prayer">
-    <div class="container">
-      <div class="prayer-band-head">
-        <div class="section-head"><p class="kicker">{h.prayer.kicker}</p><h2 id="h-prayer" class="accroche">{h.prayer.title}</h2></div>
-        <a class="btn btn-secondary" href={mawaqitPage} rel="noopener" target="_blank">{t.ui.monthTimes}</a>
+  <section class="section section-light prayer" aria-labelledby="h-prayer">
+    <div class="container split">
+      <div class="split-aside">
+        <div class="section-head"><p class="kicker"><Khatam size={12} />{h.prayer.kicker}</p><h2 id="h-prayer" class="accroche">{h.prayer.title}</h2></div>
+        <p class="muted">{a.rue}, {a.ville}</p>
+        <a class="text-link" href={mawaqitPage} rel="noopener" target="_blank">{t.ui.monthTimes} <Icon name="arrow" size={16} class="flip-rtl" /></a>
       </div>
-      <Mawaqit locale={locale} title={t.ui.prayerTitle} />
+      <div class="prayer-frame"><Mawaqit locale={locale} title={t.ui.prayerTitle} /></div>
     </div>
   </section>
 
-  <!-- 4. Le centre et sa mission -->
-  <section class="section section-light" aria-labelledby="h-mission">
-    <div class="container mission">
+  <!-- 4. Le centre et sa mission, 5. Domaines d'action -->
+  <section class="section section-white" aria-labelledby="h-mission">
+    <div class="container split">
+      <div class="split-aside">
+        <div class="section-head"><p class="kicker"><Khatam size={12} />{h.mission.kicker}</p><h2 id="h-mission" class="accroche">{h.mission.title}</h2></div>
+      </div>
       <div>
-        <div class="section-head"><p class="kicker">{h.mission.kicker}</p><h2 id="h-mission" class="accroche">{h.mission.title}</h2></div>
-        <p class="lead">{h.mission.text}</p>
+        <p class="statement">{h.mission.text}</p>
         <a class="text-link" href={pageHref(locale, "le-centre/qui-sommes-nous")}>{t.ui.learnMore} <Icon name="arrow" size={16} class="flip-rtl" /></a>
       </div>
-      <p class="mission-word" lang="ar" dir="rtl" aria-hidden="true">أفنان</p>
     </div>
-  </section>
-
-  <!-- 5. Domaines d'action -->
-  <section class="section section-light pt-0" aria-labelledby="h-domains">
-    <div class="container">
-      <div class="section-head"><p class="kicker">{h.domains.kicker}</p><h2 id="h-domains" class="accroche">{h.domains.title}</h2></div>
+    <div class="container domains" role="region" aria-labelledby="h-domains">
+      <div class="head-row">
+        <div class="section-head"><p class="kicker"><Khatam size={12} />{h.domains.kicker}</p><h2 id="h-domains" class="accroche">{h.domains.title}</h2></div>
+        <a class="text-link" href={pageHref(locale, "le-centre/domaines-d-action")}>{t.nav.domains} <Icon name="arrow" size={16} class="flip-rtl" /></a>
+      </div>
       <Tiles items={domaines()} locale={locale} />
-      <p class="section-action"><a class="btn btn-outline" href={pageHref(locale, "le-centre/domaines-d-action")}>{t.nav.domains}</a></p>
     </div>
   </section>
 
   <!-- 6. Nos activités -->
-  <section class="section section-white" aria-labelledby="h-activities">
+  <section class="section section-light" aria-labelledby="h-activities">
     <div class="container">
-      <div class="section-head"><p class="kicker">{h.activities.kicker}</p><h2 id="h-activities" class="accroche">{h.activities.title}</h2></div>
+      <div class="head-row">
+        <div class="section-head"><p class="kicker"><Khatam size={12} />{h.activities.kicker}</p><h2 id="h-activities" class="accroche">{h.activities.title}</h2></div>
+        <a class="text-link" href={pageHref(locale, "activites/nos-activites")}>{t.nav.ourActivities} <Icon name="arrow" size={16} class="flip-rtl" /></a>
+      </div>
       <Tiles items={activites()} locale={locale} variant="card" />
-      <p class="section-action"><a class="btn btn-outline" href={pageHref(locale, "activites/nos-activites")}>{t.nav.ourActivities}</a></p>
     </div>
   </section>
 
-  <!-- 7. École coranique et maqraa -->
-  <section class="section section-light" aria-labelledby="h-education">
+  <!-- 7. École coranique et maqraa : deux niches en arc -->
+  <section class="section section-light pt-0" aria-labelledby="h-education">
     <div class="container">
-      <div class="section-head"><p class="kicker">{h.education.kicker}</p><h2 id="h-education" class="accroche">{h.education.title}</h2></div>
-      <div class="grid grid-2">
-        <article class="card">
-          <h3>{t.nav.school}</h3>
-          <p>{h.education.schoolText}</p>
-          <a class="text-link" href={pageHref(locale, "activites/ecole-coranique")}>{h.education.cta} <Icon name="arrow" size={16} class="flip-rtl" /></a>
-        </article>
-        <article class="card">
-          <h3>{t.nav.maqraa}</h3>
-          <p>{h.education.maqraaText}</p>
-          <a class="text-link" href={pageHref(locale, "activites/maqraa")}>{h.education.cta} <Icon name="arrow" size={16} class="flip-rtl" /></a>
-        </article>
+      <div class="section-head"><p class="kicker"><Khatam size={12} />{h.education.kicker}</p><h2 id="h-education" class="accroche">{h.education.title}</h2></div>
+      <div class="arches">
+        {[
+          [t.nav.school, h.education.schoolText, "activites/ecole-coranique"],
+          [t.nav.maqraa, h.education.maqraaText, "activites/maqraa"],
+        ].map(([title, text, href]) => (
+          <a class="arch-card" href={pageHref(locale, href)}>
+            <span class="arch-top" aria-hidden="true"><Zellige tile={40} /></span>
+            <span class="arch-body">
+              <span class="arch-title">{title}</span>
+              <span class="arch-text">{text}</span>
+              <span class="text-link">{h.education.cta} <Icon name="arrow" size={16} class="flip-rtl" /></span>
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- 8. Nous soutenir -->
-  <section class="section section-noir" aria-labelledby="h-support">
+  <section class="section section-noir support" aria-labelledby="h-support">
+    <ZelligeBand />
     <div class="container">
-      <div class="section-head"><p class="kicker">{h.support.kicker}</p><h2 id="h-support" class="accroche">{h.support.title}</h2></div>
-      <div class="grid grid-2">
-        <article class="card card-dark">
+      <div class="section-head"><p class="kicker"><Khatam size={12} />{h.support.kicker}</p><h2 id="h-support" class="accroche">{h.support.title}</h2></div>
+      <div class="columns">
+        <article>
           <h3>{h.support.memberTitle}</h3>
           <p>{h.support.memberText}</p>
           <DocumentList locale={locale} t={t} ids={["bulletin-adhesion"]} />
-          <p><a class="btn btn-primary" href={pageHref(locale, "nous-soutenir/devenir-adherent")}>{t.nav.membership}</a></p>
+          <p class="column-action"><a class="btn btn-primary" href={pageHref(locale, "nous-soutenir/devenir-adherent")}>{t.nav.membership}</a></p>
         </article>
-        <article class="card card-dark">
+        <article>
           <h3>{h.support.donateTitle}</h3>
           <p>{h.support.donateText}</p>
           <BankDetails t={t} />
-          <p><a class="btn btn-primary" href={pageHref(locale, "nous-soutenir/faire-un-don")}>{t.nav.donate}</a></p>
+          <p class="column-action"><a class="btn btn-secondary" href={pageHref(locale, "nous-soutenir/faire-un-don")}>{t.nav.donate}</a></p>
         </article>
       </div>
     </div>
@@ -136,9 +145,9 @@ const quick = [
   <!-- 9. Restez informés -->
   <section class="section section-light" aria-labelledby="h-news">
     <div class="container">
-      <div class="section-head"><p class="kicker">{h.news.kicker}</p><h2 id="h-news" class="accroche">{h.news.title}</h2></div>
-      <div class="grid grid-2">
-        <article class="card social-card">
+      <div class="section-head"><p class="kicker"><Khatam size={12} />{h.news.kicker}</p><h2 id="h-news" class="accroche">{h.news.title}</h2></div>
+      <div class="columns columns-light">
+        <article class="social-card">
           <img src={asset("images/qr/whatsapp.png")} alt={t.ui.scanQr} width="120" height="120" loading="lazy" />
           <div>
             <h3><Icon name="whatsapp" /> {t.ui.whatsapp}</h3>
@@ -146,7 +155,7 @@ const quick = [
             <a class="btn btn-primary" href={r.liens.whatsapp_chaine} rel="noopener" target="_blank">{t.ui.join}</a>
           </div>
         </article>
-        <article class="card social-card">
+        <article class="social-card">
           <div>
             <h3><Icon name="facebook" /> {t.ui.facebook}</h3>
             <p>{h.news.facebookText}</p>
@@ -159,10 +168,12 @@ const quick = [
 
   <!-- 10. FAQ -->
   <section class="section section-white" aria-labelledby="h-faq">
-    <div class="container narrow">
-      <div class="section-head"><p class="kicker">{h.faq.kicker}</p><h2 id="h-faq" class="accroche">{h.faq.title}</h2></div>
+    <div class="container split">
+      <div class="split-aside">
+        <div class="section-head"><p class="kicker"><Khatam size={12} />{h.faq.kicker}</p><h2 id="h-faq" class="accroche">{h.faq.title}</h2></div>
+        <a class="text-link" href={pageHref(locale, "contact/faq")}>{t.ui.allQuestions} <Icon name="arrow" size={16} class="flip-rtl" /></a>
+      </div>
       <FaqList locale={locale} homeOnly />
-      <p class="section-action"><a class="btn btn-outline" href={pageHref(locale, "contact/faq")}>{t.ui.allQuestions}</a></p>
     </div>
   </section>
 
@@ -170,9 +181,9 @@ const quick = [
   <section class="section section-light" aria-labelledby="h-access">
     <div class="container access">
       <div>
-        <div class="section-head"><p class="kicker">{h.access.kicker}</p><h2 id="h-access" class="accroche">{h.access.title}</h2></div>
+        <div class="section-head"><p class="kicker"><Khatam size={12} />{h.access.kicker}</p><h2 id="h-access" class="accroche">{h.access.title}</h2></div>
+        <p class="address-moment"><a href={links.google} rel="noopener" target="_blank">{a.rue}<br />{a.ville}</a></p>
         <ul class="info-list">
-          <li><Icon name="pin" /><span>{a.rue}, {a.code_postal} {a.ville}</span></li>
           <li><Icon name="bus" /><span>{a.bus || h.access.bus}</span></li>
           <li><Icon name="parking" /><span>{a.parking || h.access.parking}</span></li>
         </ul>
@@ -186,13 +197,14 @@ const quick = [
   </section>
 
   <!-- 12. Affiliations (le pied de page suit) -->
-  <section class="section section-charbon affiliations" aria-labelledby="h-affiliations">
+  <section class="section section-white affiliations" aria-labelledby="h-affiliations">
     <div class="container narrow center">
+      <Khatam size={18} class="affiliations-mark" />
       <h2 id="h-affiliations" class="accroche">{h.affiliations.title}</h2>
       <p>{h.affiliations.text}</p>
       <p class="button-row center">
-        <a class="btn btn-secondary" href={r.liens.shoura} rel="noopener" target="_blank">shoura.lu</a>
-        <a class="btn btn-secondary" href={r.liens.waqf} rel="noopener" target="_blank">waqf.lu</a>
+        <a class="btn btn-outline" href={r.liens.shoura} rel="noopener" target="_blank">shoura.lu</a>
+        <a class="btn btn-outline" href={r.liens.waqf} rel="noopener" target="_blank">waqf.lu</a>
       </p>
     </div>
   </section>
