@@ -62,7 +62,11 @@ const quick = [
   <section class="section section-light prayer" aria-labelledby="h-prayer">
     <div class="container split">
       <div class="split-aside">
+        <p class="date-line" data-dates={languages[locale].intl} hidden>
+          <span data-date="greg"></span><Khatam size={11} /><span data-date="hijri"></span>
+        </p>
         <SectionHead id="h-prayer" locale={locale} kicker={h.prayer.kicker} arabic={ar.prayer.kicker} title={h.prayer.title} />
+        <a class="jumua-link" href={pageHref(locale, "mosquee/jumua")}><Icon name="clock" size={18} />{t.nav.jumua}<Icon name="arrow" size={16} class="flip-rtl" /></a>
         <p class="muted">{a.rue}, {a.ville}</p>
         <a class="text-link" href={mawaqitPage} rel="noopener" target="_blank">{t.ui.monthTimes} <Icon name="arrow" size={16} class="flip-rtl" /></a>
       </div>
@@ -217,3 +221,22 @@ const quick = [
     </div>
   </section>
 </Base>
+
+<script>
+  // Date du jour, grégorienne et hégirienne (calendrier Umm al-Qura), dans la langue de la page.
+  // Calculée par le navigateur : rien à mettre à jour à la main. Cachée si le navigateur ne sait pas faire.
+  const line = document.querySelector<HTMLElement>("[data-dates]");
+  if (line) {
+    try {
+      const loc = line.dataset.dates || "fr-FR";
+      const now = new Date();
+      const greg = new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+      const hijri = new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { day: "numeric", month: "long", year: "numeric" }).format(now);
+      line.querySelector('[data-date="greg"]')!.textContent = greg;
+      line.querySelector('[data-date="hijri"]')!.textContent = hijri;
+      line.hidden = false;
+    } catch {
+      /* navigateur trop ancien : la ligne reste cachée */
+    }
+  }
+</script>
