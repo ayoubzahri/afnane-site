@@ -35,6 +35,92 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* ---------- Thème nuit ----------
+   Le thème jour reste celui par défaut. La nuit, les fonds clairs (chaux, sable, blanc)
+   passent en brun nuit, le texte en ivoire et les liens en or ; l'en-tête, le diaporama
+   et les sections noires gardent leur noir, un ton plus profond pour rester distincts. */
+:root {
+  color-scheme: light;
+}
+:root[data-theme="nuit"] {
+  color-scheme: dark;
+  --noir: #0b0a08;
+  --charbon: #191612;
+  --chaux: #151310;
+  --sable: #1b1814;
+  --blanc: #201c17;
+  --encre: #ede5d4;
+  --gris-chaud: #b4aa9b;
+  --bronze: #d2ae70;
+  --filet: rgba(237, 229, 212, 0.13);
+  --filet-or: rgba(201, 164, 101, 0.3);
+}
+[data-theme="nuit"] .btn-outline {
+  border-color: rgba(237, 229, 212, 0.35);
+}
+[data-theme="nuit"] :is(.arch-card:hover, .doc-link) {
+  border-color: rgba(210, 174, 112, 0.4);
+}
+[data-theme="nuit"] .doc-link {
+  color: var(--encre);
+}
+[data-theme="nuit"] :is(.btn-outline, .btn-secondary):hover,
+[data-theme="nuit"] :is(.section-light, .section-white, .page-body) .btn-secondary:hover {
+  color: var(--noir);
+}
+[data-theme="nuit"] .lang-suggest .btn-primary {
+  background: var(--noir);
+}
+
+/* Bouton jour / nuit dans l'en-tête */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--or-clair);
+  background: transparent;
+  border: 1px solid rgba(179, 139, 81, 0.45);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s var(--ease);
+}
+.theme-toggle:hover {
+  color: var(--champagne);
+  border-color: var(--or);
+}
+.theme-toggle:active {
+  transform: translateY(1px);
+}
+.theme-toggle .icon-soleil,
+[data-theme="nuit"] .theme-toggle .icon-lune {
+  display: none;
+}
+[data-theme="nuit"] .theme-toggle .icon-soleil {
+  display: block;
+}
+@media (max-width: 420px) {
+  .theme-toggle {
+    width: 36px;
+  }
+}
+/* Très petits écrans (320 px) : on resserre l'en-tête pour que tout tienne sur une ligne */
+@media (max-width: 360px) {
+  .site-header .header-actions {
+    gap: 0.3rem;
+  }
+  .site-header .btn-donate {
+    padding-inline: 0.45rem;
+  }
+  .site-header .lang-switcher a {
+    min-width: 20px;
+  }
+}
+
 *,
 *::before,
 *::after {

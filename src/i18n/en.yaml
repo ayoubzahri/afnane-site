@@ -30,6 +30,7 @@ ui:
   skipToContent: Skip to content
   menu: Menu
   closeMenu: Close menu
+  nightTheme: Night theme
   language: Language
   donate: Donate
   learnMore: Learn more
