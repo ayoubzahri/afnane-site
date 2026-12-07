@@ -3,11 +3,13 @@ import type { Locale } from "../lib/i18n";
 import { menu, reglages, type Textes } from "../lib/data";
 import { asset, pageHref } from "../lib/links";
 import Icon from "./Icon.astro";
+import ZelligeBand from "./ornament/ZelligeBand.astro";
 interface Props { locale: Locale; t: Textes }
 const { locale, t } = Astro.props;
 const r = reglages();
 ---
 <footer class="site-footer">
+  <ZelligeBand />
   <div class="container footer-grid">
     <div>
       <img src={asset("images/logo-sombre.png")} alt="" width="70" height="84" class="footer-logo" />

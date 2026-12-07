@@ -3,6 +3,7 @@
 import type { Locale } from "../lib/i18n";
 import type { Textes } from "../lib/data";
 import { actionHref, pageHref } from "../lib/links";
+import Zellige from "./ornament/Zellige.astro";
 interface Props {
   locale: Locale;
   t: Textes;
@@ -15,6 +16,7 @@ interface Props {
 const { locale, t, title, intro, parent, fallback, action } = Astro.props;
 ---
 <header class="page-hero">
+  <span class="page-hero-arch" aria-hidden="true"><Zellige tile={48} /></span>
   <div class="container">
     {parent && (
       <nav class="breadcrumb" aria-label="Breadcrumb">
