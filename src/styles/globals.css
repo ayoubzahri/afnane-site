@@ -774,6 +774,21 @@ a:hover .text-link svg {
 .hero-nav button[aria-current="true"]:hover span {
   background: var(--or-texte);
 }
+/* Flèches précédent / suivant (cahier des charges) ; pointes inversées en arabe */
+.hero-nav .hero-arrow {
+  color: var(--or-texte);
+  border-radius: 50%;
+}
+.hero-nav .hero-arrow:hover {
+  background: var(--or-pale);
+}
+.hero-arrow .flip,
+[dir="rtl"] .hero-arrow:not(:has(.flip)) svg {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .hero-arrow .flip {
+  transform: none;
+}
 /* La photo d'accueil prend la forme de l'arc du logo */
 .hero-picture {
   position: relative;

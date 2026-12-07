@@ -1,6 +1,6 @@
 ---
 // Accueil : texte à gauche, photo en forme d'arc à droite (la forme du logo).
-// Les diapositives se succèdent en fondu toutes les 7 s ; les points servent de navigation. Pause au survol, au focus, glisser sur
+// Les diapositives se succèdent en fondu toutes les 6 s (cahier des charges) ; flèches et points servent de navigation. Pause au survol, au focus, glisser sur
 // mobile, sens inversé en arabe, rien ne bouge en mouvement réduit.
 // Photos : src/assets/slider/slide-1.jpg, slide-2.jpg… converties en WebP (1600 px) à la compilation.
 // Sans photo, l'arc montre la trame de zellige et le monogramme du logo.
@@ -42,9 +42,11 @@ const r = reglages();
         ))}
       </div>
       <div class="hero-nav">
+        <button type="button" class="hero-arrow" data-step="-1" aria-label={t.ui.previous}><Icon name="arrow" size={18} class="flip" /></button>
         {slides.map((slide, i) => (
           <button type="button" aria-label={`${t.ui.slide} ${i + 1} : ${slide.title}`} aria-current={i === 0 ? "true" : undefined} data-index={i}><span></span></button>
         ))}
+        <button type="button" class="hero-arrow" data-step="1" aria-label={t.ui.next}><Icon name="arrow" size={18} /></button>
       </div>
     </div>
     <div class="hero-picture" aria-hidden="true">
@@ -62,9 +64,9 @@ const r = reglages();
 <script>
   const root = document.querySelector<HTMLElement>(".hero");
   if (root) {
-    const DELAY = 7000;
+    const DELAY = 6000;
     const slides = [...root.querySelectorAll<HTMLElement>(".hero-slide")];
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".hero-nav button")];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".hero-nav button[data-index]")];
     const photos = [...root.querySelectorAll<HTMLImageElement>(".hero-picture img[data-index]")];
     const rtl = document.documentElement.dir === "rtl";
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -92,6 +94,7 @@ const r = reglages();
       schedule();
     };
     tabs.forEach((d) => d.addEventListener("click", () => go(Number(d.dataset.index))));
+    root.querySelectorAll<HTMLButtonElement>(".hero-arrow").forEach((b) => b.addEventListener("click", () => go(index + Number(b.dataset.step))));
     const pause = (p: boolean) => { paused = p || reduce; schedule(); };
     root.addEventListener("mouseenter", () => pause(true));
     root.addEventListener("mouseleave", () => pause(false));

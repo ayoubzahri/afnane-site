@@ -51,6 +51,7 @@ Puis le texte en Markdown : `## Sous-titre`, `**gras**`, `- liste`, `[lien](~/co
 - `~/contact` renvoie vers la page Contact dans la langue de la page.
 - `{email}` et `{whatsapp}` sont remplacés par l'adresse e-mail et le lien WhatsApp de `site.yaml`.
 - Le français est la langue de référence : on écrit d'abord en français, puis un bénévole natif traduit et relit (pas de traduction automatique). Si un fichier manque dans une langue, la version française s'affiche avec un bandeau « pas encore traduit ».
+- Les termes récurrents (salat, Jumu'a, maqraa, zakat, sadaqa, adhérent, ASBL) ont une traduction fixée dans `src/data/glossaire.yaml` : utilisez toujours ces formes.
 - Si une langue n'est pas prête pour la mise en ligne, passez-la à `false` dans `site.yaml` : elle disparaît du sélecteur.
 
 ### Les documents PDF
