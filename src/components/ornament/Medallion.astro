@@ -1,0 +1,18 @@
+---
+// Médaillon en étoile à huit branches (khatam) en filet d'or, une icône au centre.
+// Comme les rosaces des portes et des plafonds de mosquée. Toujours décoratif.
+import Icon from "../Icon.astro";
+interface Props { icon: string; size?: number; class?: string }
+const { icon, size = 76, class: className } = Astro.props;
+---
+<span class:list={["medallion", className]} style={`--m:${size}px`} aria-hidden="true">
+  <svg viewBox="0 0 64 64" width={size} height={size} focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <rect class="medallion-fill" x="13" y="13" width="38" height="38" />
+      <rect class="medallion-fill" x="13" y="13" width="38" height="38" transform="rotate(45 32 32)" />
+      <rect x="17" y="17" width="30" height="30" opacity=".55" />
+      <rect x="17" y="17" width="30" height="30" transform="rotate(45 32 32)" opacity=".55" />
+    </g>
+  </svg>
+  <Icon name={icon} size={Math.round(size * 0.3)} />
+</span>

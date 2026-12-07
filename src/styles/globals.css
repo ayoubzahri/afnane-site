@@ -1198,68 +1198,6 @@ html[lang="ar"] .statement {
   margin-top: clamp(5rem, 10vw, 8rem);
 }
 
-/* ---------- Listes réglées (domaines, activités) ---------- */
-.ruled {
-  display: grid;
-  gap: 0 clamp(1.5rem, 3vw, 2.75rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ruled-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.ruled-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.ruled li {
-  padding-block: 1.5rem 2.25rem;
-  border-top: 1px solid var(--filet);
-}
-.ruled-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.6rem;
-  color: var(--bronze);
-}
-.ruled-num {
-  font-size: 0.78rem;
-  color: var(--gris-chaud);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-}
-.ruled h3 {
-  margin-bottom: 0.45rem;
-}
-.ruled p {
-  margin: 0;
-  color: var(--gris-chaud);
-  font-size: 0.95rem;
-}
-@media (max-width: 1000px) {
-  .ruled-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 800px) {
-  .ruled-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 560px) {
-  .ruled-3,
-  .ruled-4 {
-    grid-template-columns: 1fr;
-  }
-  .ruled li {
-    padding-block: 1.25rem 1.5rem;
-  }
-  .ruled-top {
-    margin-bottom: 0.9rem;
-  }
-}
-
 /* ---------- École coranique et maqraa : deux niches ---------- */
 .arches {
   display: grid;
@@ -2008,4 +1946,504 @@ html[lang="ar"] .footer-title {
 .lang-suggest .btn-primary:hover {
   background: var(--noir);
   color: var(--blanc);
+}
+
+/* ===================================================================
+   Identité « mosquée » des blocs : inscription arabe en or, rosaces en
+   étoile à huit branches, niches en arc (mihrab), créneaux à gradins,
+   cadres à double filet. Les motifs restent en filet, jamais en aplat.
+   =================================================================== */
+:root {
+  --etoile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='5.5' y='5.5' width='13' height='13'/%3E%3Crect x='5.5' y='5.5' width='13' height='13' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E");
+  --etoile-pleine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E");
+  --etoile-or: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23b38b51' stroke-width='1.4'%3E%3Crect x='5.5' y='5.5' width='13' height='13'/%3E%3Crect x='5.5' y='5.5' width='13' height='13' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E");
+  --arc: 50% 50% var(--radius) var(--radius) / var(--arc-h, 140px) var(--arc-h, 140px) var(--radius) var(--radius);
+}
+
+/* ---------- En-tête de section : inscription arabe + filet à l'étoile ---------- */
+.section-head .kicker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin-bottom: 0.9rem;
+}
+.kicker-ar {
+  font-family: var(--police-arabe);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  line-height: 1.35;
+  color: var(--or);
+}
+.kicker-local {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.section-noir .kicker-local,
+.section-charbon .kicker-local {
+  color: var(--gris-pierre);
+}
+.rosette {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(220px, 70%);
+  margin-top: 1.25rem;
+  color: var(--or);
+}
+.rosette::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--or);
+}
+.rosette::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--or), transparent);
+}
+[dir="rtl"] .rosette::after {
+  background: linear-gradient(to left, var(--or), transparent);
+}
+.rosette svg {
+  flex-shrink: 0;
+}
+.section-head.is-center {
+  text-align: center;
+}
+.section-head.is-center .kicker {
+  align-items: center;
+}
+.section-head.is-center .rosette {
+  margin-inline: auto;
+}
+.section-head.is-center .rosette::after {
+  background: var(--or);
+  flex: 0 0 28px;
+}
+
+/* ---------- Médaillon (rosace khatam + icône) ---------- */
+.medallion {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--m);
+  height: var(--m);
+  color: var(--or);
+  flex-shrink: 0;
+}
+.medallion > * {
+  grid-area: 1 / 1;
+}
+.medallion .medallion-fill {
+  fill: var(--blanc);
+}
+.medallion > svg:last-child {
+  color: var(--bronze);
+}
+.medallion > svg:first-child {
+  transition: transform 0.6s var(--ease);
+}
+
+/* ---------- Domaines d'action : niches en arc à double filet ---------- */
+.niches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.niche {
+  --arc-h: 120px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.75rem clamp(1.25rem, 2.5vw, 2rem) 2.25rem;
+  background: var(--blanc);
+  border: 1px solid var(--filet-or);
+  border-radius: var(--arc);
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s;
+}
+.niche::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--filet-or);
+  border-radius: 50% 50% 2px 2px / calc(var(--arc-h) - 7px) calc(var(--arc-h) - 7px) 2px 2px;
+  pointer-events: none;
+}
+.niche:hover {
+  border-color: var(--or);
+}
+.niche:hover .medallion > svg:first-child {
+  transform: rotate(45deg);
+}
+.niche .medallion {
+  margin-bottom: 1.1rem;
+}
+.niche h3 {
+  margin-bottom: 0.45rem;
+}
+.niche p {
+  margin: 0;
+  color: var(--gris-chaud);
+  font-size: 0.95rem;
+  max-width: 32ch;
+}
+.section-white .niche {
+  background: var(--chaux);
+}
+.section-white .niche .medallion-fill {
+  fill: var(--chaux);
+}
+@media (max-width: 900px) {
+  .niches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .niches {
+    grid-template-columns: 1fr;
+  }
+  .niche {
+    --arc-h: 70px;
+    padding-top: 2.25rem;
+  }
+}
+
+/* ---------- Activités : chaîne d'étoiles reliées ---------- */
+.star-chain {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.star-chain::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 46px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--or) 8%, var(--or) 92%, transparent);
+  opacity: 0.6;
+}
+.star-chain li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.star-chain .medallion {
+  margin-bottom: 1.4rem;
+}
+.star-chain .medallion-fill {
+  fill: var(--chaux);
+}
+.section-white .star-chain .medallion-fill {
+  fill: var(--blanc);
+}
+.star-chain li:hover .medallion > svg:first-child {
+  transform: rotate(45deg);
+}
+.star-chain h3 {
+  margin-bottom: 0.45rem;
+}
+.star-chain p {
+  margin: 0;
+  color: var(--gris-chaud);
+  font-size: 0.95rem;
+  max-width: 28ch;
+}
+@media (max-width: 1000px) {
+  .star-chain {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 3rem;
+  }
+  .star-chain::before {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .star-chain {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  /* En colonne, les étoiles restent reliées par un filet vertical */
+  .star-chain li {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: start;
+    gap: 1.1rem;
+    padding-bottom: 2rem;
+  }
+  .star-chain li > :not(.medallion) {
+    grid-column: 2;
+  }
+  .star-chain li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    column-gap: 1.1rem;
+  }
+  .star-chain .medallion {
+    --m: 64px !important;
+    grid-row: span 2;
+    margin: 0;
+  }
+  .star-chain .medallion svg:first-child {
+    width: 64px;
+    height: 64px;
+  }
+  .star-chain li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 32px;
+    top: 64px;
+    bottom: 0;
+    width: 1px;
+    background: var(--filet-or);
+  }
+  .star-chain h3 {
+    margin-top: 0.9rem;
+  }
+}
+
+/* ---------- Horaires : le widget dans un mihrab ---------- */
+.mihrab {
+  --arc-h: 150px;
+  position: relative;
+  padding: 10px;
+  border: 1px solid var(--filet-or);
+  border-radius: var(--arc);
+  background: var(--blanc);
+}
+.mihrab-crown {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 150px;
+  margin-bottom: 10px;
+  border-radius: 50% 50% 0 0 / 140px 140px 0 0;
+  overflow: hidden;
+  background: var(--noir);
+  color: var(--or);
+}
+.mihrab-crown > svg:first-child {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+}
+.mihrab-star {
+  position: relative;
+  margin-top: 40px;
+  padding: 6px;
+  box-sizing: content-box;
+  background: var(--noir);
+}
+.mihrab .prayer-frame {
+  outline: 0;
+}
+@media (max-width: 560px) {
+  .mihrab {
+    --arc-h: 100px;
+    padding: 6px;
+  }
+  .mihrab-crown {
+    height: 100px;
+    border-radius: 50% 50% 0 0 / 94px 94px 0 0;
+  }
+  .mihrab-star {
+    margin-top: 24px;
+  }
+}
+
+/* ---------- Nous soutenir : deux portes en arc, sous les créneaux ---------- */
+.merlons {
+  position: absolute;
+  inset-inline: 0;
+  top: -25px;
+  height: 26px;
+  color: var(--noir);
+  pointer-events: none;
+}
+.merlons svg {
+  display: block;
+}
+.support {
+  padding-top: clamp(4.5rem, 9vw, 8rem);
+}
+.doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+.door {
+  --arc-h: 110px;
+  position: relative;
+  padding: 5.5rem clamp(1.5rem, 4vw, 3rem) clamp(2rem, 3vw, 2.75rem);
+  border: 1px solid var(--filet-or);
+  border-radius: var(--arc);
+  background: linear-gradient(to bottom, rgba(179, 139, 81, 0.06), transparent 40%);
+}
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(179, 139, 81, 0.18);
+  border-radius: 50% 50% 2px 2px / 103px 103px 2px 2px;
+  pointer-events: none;
+}
+.door-star {
+  position: absolute;
+  top: 2.4rem;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  color: var(--or);
+}
+[dir="rtl"] .door-star {
+  translate: 50% 0;
+}
+.door h3 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+html[lang="ar"] .door h3 {
+  font-family: var(--police-arabe-titre);
+  font-weight: 700;
+}
+.door > p:not(.column-action) {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 46ch;
+}
+.door {
+  display: flex;
+  flex-direction: column;
+}
+.door .column-action {
+  margin-top: auto;
+  padding-top: 2rem;
+  text-align: center;
+}
+/* Niches de l'école et de la maqraa : même double filet d'or */
+.arch-card {
+  position: relative;
+  border-color: var(--filet-or);
+}
+.arch-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--filet-or);
+  border-radius: 2px;
+  pointer-events: none;
+}
+@media (max-width: 860px) {
+  .doors {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Cadres à double filet, étoiles aux coins ---------- */
+.frames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+.cadre {
+  position: relative;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background:
+    var(--etoile-or) top 3px left 3px / 14px no-repeat,
+    var(--etoile-or) top 3px right 3px / 14px no-repeat,
+    var(--etoile-or) bottom 3px left 3px / 14px no-repeat,
+    var(--etoile-or) bottom 3px right 3px / 14px no-repeat,
+    var(--blanc);
+  border: 1px solid var(--filet-or);
+}
+.cadre::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--filet-or);
+  pointer-events: none;
+}
+.cadre > * {
+  position: relative;
+}
+@media (max-width: 860px) {
+  .frames {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- FAQ : une étoile qui se remplit à l'ouverture ---------- */
+.accordion summary::after {
+  width: 16px;
+  height: 16px;
+  background: var(--bronze);
+  -webkit-mask: var(--etoile) center / contain no-repeat;
+  mask: var(--etoile) center / contain no-repeat;
+}
+.accordion details[open] summary::after {
+  transform: rotate(22.5deg);
+  -webkit-mask-image: var(--etoile-pleine);
+  mask-image: var(--etoile-pleine);
+}
+
+/* ---------- Pages intérieures : titres et puces en étoile ---------- */
+.prose h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.prose h2::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--or);
+  -webkit-mask: var(--etoile-pleine) center / contain no-repeat;
+  mask: var(--etoile-pleine) center / contain no-repeat;
+}
+.prose ul {
+  list-style: none;
+  padding-inline-start: 1.6rem;
+}
+.prose ul > li {
+  position: relative;
+}
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.45rem;
+  top: 0.5em;
+  width: 0.7em;
+  height: 0.7em;
+  background: var(--or);
+  -webkit-mask: var(--etoile) center / contain no-repeat;
+  mask: var(--etoile) center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .niche,
+  .medallion > svg:first-child {
+    transition: none;
+  }
 }

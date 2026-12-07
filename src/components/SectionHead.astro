@@ -1,0 +1,18 @@
+---
+// En-tête de section propre à la mosquée : le mot arabe en or (comme une inscription),
+// le sur-titre dans la langue de la page, le titre, puis un filet ponctué d'une étoile.
+// En arabe, le sur-titre est déjà arabe : il prend seul la place de l'inscription.
+import type { Locale } from "../lib/i18n";
+import Khatam from "./ornament/Khatam.astro";
+interface Props { id: string; locale: Locale; kicker: string; arabic: string; title: string; align?: "start" | "center" }
+const { id, locale, kicker, arabic, title, align = "start" } = Astro.props;
+const isAr = locale === "ar";
+---
+<div class:list={["section-head", { "is-center": align === "center" }]}>
+  <p class="kicker">
+    <span class="kicker-ar" lang="ar" dir="rtl">{isAr ? kicker : arabic}</span>
+    {!isAr && <span class="kicker-local">{kicker}</span>}
+  </p>
+  <h2 id={id} class="accroche">{title}</h2>
+  <span class="rosette" aria-hidden="true"><Khatam size={13} /></span>
+</div>
