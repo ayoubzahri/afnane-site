@@ -22,9 +22,9 @@ const noindex = process.env.NOINDEX === "1";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description || t.meta.description} />
-    <meta name="theme-color" content="#0F0E0C" />
+    <meta name="theme-color" content="#FFFDF8" />
     <!-- Thème jour par défaut ; le thème nuit choisi par le visiteur est retenu (avant l'affichage, sans flash). -->
-    <script is:inline>try{if(localStorage.getItem("afnane-theme")==="nuit")document.documentElement.dataset.theme="nuit"}catch(e){}</script>
+    <script is:inline>try{if(localStorage.getItem("afnane-theme")==="nuit"){document.documentElement.dataset.theme="nuit";document.querySelector('meta[name="theme-color"]').content="#0B0A08"}}catch(e){}</script>
     <link rel="icon" href={asset("images/logo.png")} />
     <link rel="canonical" href={`${r.domaine}/${locale}/${suffix}`} />
     {enabledLocales.map((l) => <link rel="alternate" hreflang={l} href={`${r.domaine}/${l}/${suffix}`} />)}
