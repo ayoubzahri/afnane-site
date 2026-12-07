@@ -1682,3 +1682,97 @@ a:hover .text-link svg {
   margin: 0;
   font-size: 0.9rem;
 }
+
+/* ---------- Animations (inspirées de shoura.lu) ----------
+   La classe « anim » n'est posée que par le script, et jamais en mouvement réduit :
+   sans elle, tout reste visible. */
+.anim .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s var(--ease) var(--delai, 0ms),
+    transform 0.7s var(--ease) var(--delai, 0ms);
+}
+.anim .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.split-mot {
+  display: inline-block;
+  white-space: nowrap;
+}
+.anim .reveal-title .split {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease);
+  transition-delay: calc(var(--i) * 28ms);
+}
+.anim .reveal-title.is-visible .split {
+  opacity: 1;
+  transform: none;
+}
+/* Le titre d'accueil monte mot à mot au chargement, le bandeau du haut descend */
+@media (prefers-reduced-motion: no-preference) {
+  .topbar-inner {
+    animation: descente 0.6s var(--ease) both;
+  }
+  .hero-slide.is-active .hero-title,
+  .hero-slide.is-active .hero-text,
+  .hero-slide.is-active .button-row {
+    animation: entree 0.7s var(--ease) both;
+  }
+  .hero-slide.is-active .hero-text {
+    animation-delay: 0.15s;
+  }
+  .hero-slide.is-active .button-row {
+    animation-delay: 0.3s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn {
+    transition-duration: 0.3s;
+  }
+}
+@keyframes descente {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+/* Bouton « haut de page » */
+.back-to-top {
+  position: fixed;
+  inset-inline-end: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: var(--carte);
+  color: var(--texte);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-btn);
+  box-shadow: 0 6px 18px rgba(29, 26, 22, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s,
+    visibility 0.3s,
+    transform 0.3s var(--ease),
+    border-color 0.2s;
+}
+.back-to-top.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.back-to-top:hover {
+  color: var(--or-texte);
+  border-color: var(--or);
+}

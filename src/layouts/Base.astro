@@ -41,5 +41,7 @@ const noindex = process.env.NOINDEX === "1";
     <Header locale={locale} t={t} current={current} />
     <main id="contenu" tabindex="-1"><slot /></main>
     <Footer locale={locale} t={t} />
+    <a href="#contenu" class="back-to-top" aria-label={t.ui.backToTop}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <script>import "../scripts/animations";</script>
   </body>
 </html>
