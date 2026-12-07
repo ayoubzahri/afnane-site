@@ -24,7 +24,7 @@ const infos: [string, string][] = [
     </div>
     <div>
       <h2 class="footer-title">{t.ui.footerVisit}</h2>
-      <address>{r.adresse.rue}<br />{r.adresse.code_postal} {r.adresse.ville}</address>
+      <address><bdi>{r.adresse.rue}</bdi><br />{r.adresse.code_postal} {r.adresse.ville}</address>
       <ul class="footer-links">
         <li><a href={`tel:${tel}`}><bdi dir="ltr">{r.telephone}</bdi></a></li>
         <li><a href={`mailto:${r.email}`}>{r.email}</a></li>
