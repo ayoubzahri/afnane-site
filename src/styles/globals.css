@@ -76,7 +76,7 @@
    Le jour, les blocs noirs (en-tête, accueil, sections noires, pied de page) passent
    en tons de chaux et de sable : on y redéfinit les couleurs « sombres », et tout ce
    qu'ils contiennent suit. Le thème nuit garde le noir et or d'origine. */
-:root:not([data-theme="nuit"]) :is(.site-header, .hero, .section-noir, .section-charbon, .quick-links, .page-hero, .site-footer, .prayer-frame, .arch-card) {
+:root:not([data-theme="nuit"]) :is(.site-header, .hero, .section-noir, .section-charbon, .quick-links, .page-hero, .site-footer, .prayer-frame, .arch-card, .mihrab-crown) {
   --noir: #f1ebdf;
   --charbon: #e8dfcd;
   --or-clair: #1a1712;
