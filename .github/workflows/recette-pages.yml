@@ -1,0 +1,51 @@
+# Recette : publie le site sur GitHub Pages à chaque push sur main.
+# Avec un compte GitHub gratuit, Pages ne publie que depuis un dépôt public
+# (voir README, « Recette sur GitHub Pages »). La recette est marquée noindex.
+name: Recette GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compiler le site (recette, non référencée)
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+          NOINDEX: "1"
+      - name: Interdire l'indexation
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

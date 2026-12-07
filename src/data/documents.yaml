@@ -1,0 +1,53 @@
+# Dépôt documentaire : tous les PDF sont en français, dans public/documents/<catégorie>/.
+# Pour mettre à jour un document : remplacer le fichier, sans changer son nom.
+# Un document dont le fichier est absent n'est pas affiché.
+categories:
+  - id: association
+    title: { fr: Association, ar: الجمعية, en: Association, bs: Udruženje, lb: Associatioun }
+  - id: adhesion
+    title: { fr: Adhésion, ar: العضوية, en: Membership, bs: Članstvo, lb: Memberschaft }
+  - id: education
+    title: { fr: Éducation, ar: التعليم, en: Education, bs: Obrazovanje, lb: Bildung }
+  - id: dons
+    title: { fr: Dons, ar: التبرعات, en: Donations, bs: Donacije, lb: Donen }
+  - id: mosquee
+    title: { fr: Mosquée, ar: المسجد, en: Mosque, bs: Džamija, lb: Moschee }
+  - id: presentation
+    title: { fr: Présentation, ar: التعريف, en: Presentation, bs: Prezentacija, lb: Presentatioun }
+documents:
+  - id: statuts
+    category: association
+    file: association/statuts.pdf
+    title: { fr: Statuts de l'ASBL, ar: النظام الأساسي للجمعية, en: Articles of association, bs: Statut udruženja, lb: Statute vun der ASBL }
+  - id: reglement-interieur
+    category: association
+    file: association/reglement-interieur.pdf
+    title: { fr: Règlement intérieur, ar: النظام الداخلي, en: Internal rules, bs: Interni pravilnik, lb: Internt Reglement }
+  - id: bulletin-adhesion
+    category: adhesion
+    file: adhesion/bulletin-adhesion.pdf
+    title: { fr: Bulletin d'adhésion, ar: استمارة العضوية, en: Membership form, bs: Pristupnica, lb: Memberschaftsformulaire }
+  - id: inscription-ecole
+    category: education
+    file: education/inscription-ecole.pdf
+    title: { fr: Fiche d'inscription à l'école coranique, ar: استمارة التسجيل في المدرسة القرآنية, en: Quran school registration form, bs: Prijava za mekteb, lb: Aschreiwungsformulaire Koranschoul }
+  - id: reglement-ecole
+    category: education
+    file: education/reglement-ecole.pdf
+    title: { fr: Règlement de l'école coranique, ar: نظام المدرسة القرآنية, en: Quran school rules, bs: Pravilnik mekteba, lb: Reglement vun der Koranschoul }
+  - id: inscription-maqraa
+    category: education
+    file: education/inscription-maqraa.pdf
+    title: { fr: Fiche d'inscription à la maqraa, ar: استمارة التسجيل في المقرأة, en: Maqraa registration form, bs: Prijava za maqraa, lb: Aschreiwungsformulaire Maqraa }
+  - id: coordonnees-bancaires
+    category: dons
+    file: dons/coordonnees-bancaires.pdf
+    title: { fr: Coordonnées bancaires et QR code de virement, ar: المعلومات البنكية ورمز QR للتحويل, en: Bank details and transfer QR code, bs: Bankovni podaci i QR kod za uplatu, lb: Bankdaten a QR-Code fir d'Iwwerweisung }
+  - id: regles-mosquee
+    category: mosquee
+    file: mosquee/regles-mosquee.pdf
+    title: { fr: Règles de la mosquée, ar: آداب المسجد, en: Mosque rules, bs: Pravila džamije, lb: Reegele vun der Moschee }
+  - id: plaquette
+    category: presentation
+    file: presentation/plaquette.pdf
+    title: { fr: Plaquette de présentation du centre, ar: كتيّب تعريفي بالمركز, en: Centre brochure, bs: Brošura centra, lb: Broschür vum Zenter }

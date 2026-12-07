@@ -1,0 +1,34 @@
+# Production : déploie le site compilé chez LWS par FTP(S).
+# Lancement manuel uniquement (onglet Actions → « Production LWS » → Run workflow).
+# Secrets à créer dans Settings → Secrets and variables → Actions :
+#   LWS_FTP_HOST, LWS_FTP_USER, LWS_FTP_PASSWORD (et éventuellement LWS_FTP_DIR, ex. "/htdocs/")
+name: Production LWS
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Envoyer sur LWS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.LWS_FTP_HOST }}
+          username: ${{ secrets.LWS_FTP_USER }}
+          password: ${{ secrets.LWS_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./out/
+          server-dir: ${{ secrets.LWS_FTP_DIR || '/htdocs/' }}

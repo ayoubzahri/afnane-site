@@ -1,0 +1,57 @@
+# Domaines d'action (liste à confirmer par le centre).
+# icon : nom d'une icône de src/components/Icon.tsx
+# Champs traduits : title, text. Une langue absente reprend le français.
+- id: culte
+  icon: star
+  title: { fr: Culte, ar: العبادة, en: Worship, bs: Ibadet, lb: Gottesdéngscht }
+  text:
+    fr: Les cinq prières quotidiennes, la prière du vendredi et les nuits de Ramadan.
+    ar: الصلوات الخمس وصلاة الجمعة وليالي رمضان.
+    en: The five daily prayers, Friday prayer and the nights of Ramadan.
+    bs: Pet dnevnih namaza, džuma-namaz i ramazanske noći.
+    lb: Déi fënnef deeglech Gebieder, d'Freidesgebiet an d'Nuechte vum Ramadan.
+- id: enseignement
+  icon: book
+  title: { fr: Enseignement, ar: التعليم, en: Education, bs: Obrazovanje, lb: Bildung }
+  text:
+    fr: École coranique et maqraa pour tous les âges, langue arabe et éducation islamique.
+    ar: المدرسة القرآنية والمقرأة لجميع الأعمار، واللغة العربية والتربية الإسلامية.
+    en: Quran school and maqraa for all ages, Arabic and Islamic education.
+    bs: Mekteb i maqraa za sve uzraste, arapski jezik i islamski odgoj.
+    lb: Koranschoul a Maqraa fir all Alter, arabesch Sprooch an islamesch Erzéiung.
+- id: jeunesse
+  icon: users
+  title: { fr: Jeunesse et famille, ar: الشباب والأسرة, en: Youth and family, bs: Mladi i porodica, lb: Jugend a Famill }
+  text:
+    fr: Activités éducatives et sportives pour les jeunes, soutien aux parents.
+    ar: أنشطة تربوية ورياضية للشباب ودعم الأولياء.
+    en: Educational and sports activities for young people, support for parents.
+    bs: Obrazovne i sportske aktivnosti za mlade, podrška roditeljima.
+    lb: Pädagogesch a sportlech Aktivitéite fir Jugendlecher, Ënnerstëtzung fir d'Elteren.
+- id: solidarite
+  icon: heart
+  title: { fr: Solidarité, ar: التضامن, en: Solidarity, bs: Solidarnost, lb: Solidaritéit }
+  text:
+    fr: Entraide, visites aux malades et soutien aux personnes dans le besoin.
+    ar: التكافل وزيارة المرضى ومساعدة المحتاجين.
+    en: Mutual aid, visiting the sick and supporting people in need.
+    bs: Međusobna pomoć, posjete bolesnima i podrška potrebitima.
+    lb: Géigesäiteg Hëllef, Visitte bei Kranken an Ënnerstëtzung fir Leit an Nout.
+- id: integration
+  icon: home
+  title: { fr: Intégration, ar: الاندماج, en: Integration, bs: Integracija, lb: Integratioun }
+  text:
+    fr: Accueil des nouveaux arrivants et orientation dans la vie au Luxembourg.
+    ar: استقبال القادمين الجدد وتوجيههم في الحياة بلوكسمبورغ.
+    en: Welcoming newcomers and helping them find their way in Luxembourg.
+    bs: Doček pridošlica i orijentacija u životu u Luksemburgu.
+    lb: Empfang vun Nei-Ukommenen an Orientéierung am Liewen zu Lëtzebuerg.
+- id: dialogue
+  icon: chat
+  title: { fr: Dialogue, ar: الحوار, en: Dialogue, bs: Dijalog, lb: Dialog }
+  text:
+    fr: Portes ouvertes, visites de groupes et échanges avec les autres communautés.
+    ar: الأبواب المفتوحة وزيارات المجموعات والتبادل مع الطوائف الأخرى.
+    en: Open days, group visits and exchanges with other communities.
+    bs: Dani otvorenih vrata, posjete grupa i razmjena s drugim zajednicama.
+    lb: Dieer vun der oppener Dier, Gruppevisitten an Austausch mat anere Communautéiten.

@@ -1,0 +1,57 @@
+# FAQ par thème. home: true = affichée sur la page d'accueil (5 questions).
+# Réponses provisoires : à valider par le centre (voir « Contenus à réunir »).
+themes:
+  - id: priere
+    title: { fr: Prière, ar: الصلاة, en: Prayer, bs: Namaz, lb: Gebiet }
+  - id: visites
+    title: { fr: Visites, ar: الزيارات, en: Visits, bs: Posjete, lb: Visitten }
+  - id: conversion
+    title: { fr: Conversion, ar: اعتناق الإسلام, en: Embracing Islam, bs: Prelazak na islam, lb: Konversioun }
+  - id: ecole
+    title: { fr: École, ar: المدرسة, en: School, bs: Mekteb, lb: Schoul }
+  - id: dons
+    title: { fr: Dons, ar: التبرعات, en: Donations, bs: Donacije, lb: Donen }
+  - id: adhesion
+    title: { fr: Adhésion, ar: العضوية, en: Membership, bs: Članstvo, lb: Memberschaft }
+questions:
+  - theme: priere
+    home: true
+    q: { fr: Où trouver les horaires de prière ? }
+    a: { fr: "Les horaires du jour et du mois, la Jumu'a, le Ramadan et l'Aïd sont affichés en temps réel par le widget Mawaqit, sur la page Horaires de prière et sur l'application Mawaqit." }
+  - theme: priere
+    home: true
+    q: { fr: À quelle heure a lieu la prière du vendredi ? }
+    a: { fr: "L'heure de la Jumu'a est indiquée dans le widget Mawaqit. Nous vous conseillons d'arriver quelques minutes avant le sermon." }
+  - theme: priere
+    q: { fr: Y a-t-il un espace de prière pour les femmes ? }
+    a: { fr: "Réponse à compléter par le centre." }
+  - theme: visites
+    home: true
+    q: { fr: Les personnes non musulmanes peuvent-elles visiter la mosquée ? }
+    a: { fr: "Oui, la mosquée est ouverte à tous dans le respect des lieux. Pour une visite de groupe (école, association), écrivez-nous à contact@afnane.lu." }
+  - theme: visites
+    q: { fr: Quelle tenue faut-il porter ? }
+    a: { fr: "Une tenue correcte et couvrante est demandée ; on retire ses chaussures à l'entrée de la salle de prière." }
+  - theme: conversion
+    q: { fr: Comment se passe la shahada ? }
+    a: { fr: "Contactez-nous par e-mail ou WhatsApp : un responsable vous accompagnera et répondra à vos questions en toute discrétion." }
+  - theme: ecole
+    home: true
+    q: { fr: Comment inscrire mon enfant à l'école coranique ? }
+    a: { fr: "Téléchargez la fiche d'inscription sur la page École coranique, remplissez-la et renvoyez-la à contact@afnane.lu. Les horaires et tarifs sont indiqués dans la fiche." }
+  - theme: ecole
+    q: { fr: À partir de quel âge ? }
+    a: { fr: "Réponse à compléter par le centre (âges et niveaux)." }
+  - theme: dons
+    home: true
+    q: { fr: Comment faire un don ? }
+    a: { fr: "Par virement bancaire uniquement : l'IBAN, le BIC et un QR code de virement sont sur la page Faire un don. Indiquez la référence demandée." }
+  - theme: dons
+    q: { fr: Mon don est-il déductible des impôts ? }
+    a: { fr: "Réponse à compléter par le centre." }
+  - theme: adhesion
+    q: { fr: Pourquoi devenir adhérent ? }
+    a: { fr: "Les adhérents soutiennent l'ASBL dans la durée et votent à l'assemblée générale. Le bulletin d'adhésion indique le montant de la cotisation." }
+  - theme: adhesion
+    q: { fr: Comment renvoyer le bulletin d'adhésion ? }
+    a: { fr: "Par e-mail à contact@afnane.lu ou en le déposant à la mosquée." }

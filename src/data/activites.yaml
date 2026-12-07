@@ -1,0 +1,37 @@
+# Activités régulières, décrites sans dates ni horaires (ceux-ci passent par WhatsApp).
+- id: cours-adultes
+  icon: book
+  title: { fr: Cours pour adultes, ar: دروس للكبار, en: Classes for adults, bs: Predavanja za odrasle, lb: Coursen fir Erwuessener }
+  text:
+    fr: Cours réguliers de sciences islamiques, de tajwid et de langue arabe.
+    ar: دروس منتظمة في العلوم الشرعية والتجويد واللغة العربية.
+    en: Regular classes in Islamic sciences, tajwid and Arabic.
+    bs: Redovna predavanja iz islamskih nauka, tedžvida i arapskog jezika.
+    lb: Regelméisseg Coursen an islamesche Wëssenschaften, Tajwid an arabescher Sprooch.
+- id: conferences
+  icon: chat
+  title: { fr: Conférences, ar: محاضرات, en: Talks, bs: Predavanja i tribine, lb: Konferenzen }
+  text:
+    fr: Conférences et rencontres avec des intervenants invités, ouvertes à tous.
+    ar: محاضرات ولقاءات مع ضيوف، مفتوحة للجميع.
+    en: Talks and meetings with guest speakers, open to all.
+    bs: Tribine i susreti s gostujućim predavačima, otvoreni za sve.
+    lb: Konferenzen a Begéinunge mat Gaascht-Rieder, op fir jiddereen.
+- id: jeunesse
+  icon: users
+  title: { fr: Jeunesse, ar: الشباب, en: Youth, bs: Mladi, lb: Jugend }
+  text:
+    fr: Rencontres, sorties et activités sportives pour les jeunes.
+    ar: لقاءات ورحلات وأنشطة رياضية للشباب.
+    en: Meetups, outings and sports activities for young people.
+    bs: Druženja, izleti i sportske aktivnosti za mlade.
+    lb: Treffen, Ausflich a Sportaktivitéite fir Jugendlecher.
+- id: soeurs
+  icon: heart
+  title: { fr: Sœurs et solidarité, ar: الأخوات والتضامن, en: Sisters and solidarity, bs: Sestre i solidarnost, lb: Schwësteren a Solidaritéit }
+  text:
+    fr: Cercles pour les sœurs et actions de solidarité tout au long de l'année.
+    ar: حلقات للأخوات وأعمال تضامنية طوال السنة.
+    en: Circles for sisters and solidarity actions throughout the year.
+    bs: Halke za sestre i humanitarne akcije tokom cijele godine.
+    lb: Krees fir Schwësteren a Solidaritéitsaktiounen d'ganzt Joer iwwer.
