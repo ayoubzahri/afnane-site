@@ -57,6 +57,7 @@ const quick = [
     <div class="container two-col">
       <div>
         <h2 id="h-prayer">{h.prayer.title}</h2>
+        <p class="date-line" data-dates={languages[locale].intl} hidden><span data-date="greg"></span><span data-date="hijri"></span></p>
         <div class="prayer-links">
           <a class="text-link" href={pageHref(locale, "mosquee/jumua")}>{t.nav.jumua} <Icon name="arrow" size={16} class="flip-rtl" /></a>
           <a class="text-link" href={mawaqitPage} rel="noopener" target="_blank">{t.ui.monthTimes} <Icon name="arrow" size={16} class="flip-rtl" /></a>
@@ -196,3 +197,20 @@ const quick = [
     </div>
   </section>
 </Base>
+
+<script>
+  // Date du jour et date de l'Hégire (calendrier Umm al-Qura), dans la langue de la page.
+  // Calculée par le navigateur : rien à mettre à jour. Reste cachée si le navigateur ne sait pas faire.
+  const line = document.querySelector<HTMLElement>("[data-dates]");
+  if (line) {
+    try {
+      const loc = line.dataset.dates || "fr-FR";
+      const now = new Date();
+      line.querySelector('[data-date="greg"]')!.textContent = new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+      line.querySelector('[data-date="hijri"]')!.textContent = new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { day: "numeric", month: "long", year: "numeric" }).format(now);
+      line.hidden = false;
+    } catch {
+      /* navigateur trop ancien */
+    }
+  }
+</script>

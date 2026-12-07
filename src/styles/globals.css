@@ -882,6 +882,20 @@ a:hover .text-link svg {
 }
 
 /* ---------- Horaires (Mawaqit) ---------- */
+.date-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0 0;
+  color: var(--texte-2);
+}
+.date-line[hidden] {
+  display: none;
+}
+.date-line [data-date="hijri"] {
+  color: var(--or-texte);
+  font-weight: 500;
+}
 .prayer-links {
   display: grid;
   justify-items: start;
