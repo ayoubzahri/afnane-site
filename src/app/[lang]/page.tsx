@@ -56,6 +56,32 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* 2. Slider */}
       <Slider locale={locale} dict={dict} images={sliderImages(h.slides.length)} />
 
+      {/* Accès rapides */}
+      <nav className="quick-links" aria-label={dict.ui.menu}>
+        <div className="container">
+          <ul>
+            {(
+              [
+                ["clock", dict.nav.prayer, "mosquee/horaires"],
+                ["heart", dict.nav.donate, "nous-soutenir/faire-un-don"],
+                ["book", dict.nav.school, "activites/ecole-coranique"],
+                ["pin", dict.home.access.title, "contact"],
+              ] as const
+            ).map(([icon, label, href]) => (
+              <li key={href}>
+                <Link href={pageHref(locale, href)}>
+                  <span className="quick-icon">
+                    <Icon name={icon} />
+                  </span>
+                  <span>{label}</span>
+                  <Icon name="arrow" size={16} className="flip-rtl quick-arrow" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+
       {/* 3. Horaires du jour */}
       <section className="section section-charbon prayer-band" aria-labelledby="h-prayer">
         <div className="container">
@@ -71,12 +97,17 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       {/* 4. Le centre et sa mission */}
       <section className="section section-light" aria-labelledby="h-mission">
-        <div className="container narrow">
-          <SectionHead kicker={h.mission.kicker} title={h.mission.title} id="h-mission" />
-          <p className="lead">{h.mission.text}</p>
-          <Link className="text-link" href={pageHref(locale, "le-centre/qui-sommes-nous")}>
-            {dict.ui.learnMore} <Icon name="arrow" size={16} className="flip-rtl" />
-          </Link>
+        <div className="container mission">
+          <div>
+            <SectionHead kicker={h.mission.kicker} title={h.mission.title} id="h-mission" />
+            <p className="lead">{h.mission.text}</p>
+            <Link className="text-link" href={pageHref(locale, "le-centre/qui-sommes-nous")}>
+              {dict.ui.learnMore} <Icon name="arrow" size={16} className="flip-rtl" />
+            </Link>
+          </div>
+          <p className="mission-word" lang="ar" dir="rtl" aria-hidden="true">
+            أفنان
+          </p>
         </div>
       </section>
 

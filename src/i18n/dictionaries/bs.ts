@@ -84,7 +84,7 @@ const bs: Dictionary = {
       { kicker: "Dobro došli", title: "Mjesto namaza, znanja i zajedništva", text: "Pridružite se zajednici centra Afnane u Differdangeu.", cta: "Postanite član", href: "nous-soutenir/devenir-adherent" },
       { kicker: "Sadaka", title: "Podržite svoju džamiju", text: "Svaka donacija, ma koliko mala, održava centar i njegove aktivnosti.", cta: "Donirajte", href: "nous-soutenir/faire-un-don" },
       { kicker: "Za sve", title: "Aktivnosti za cijelu porodicu", text: "Predavanja, mladi, sestre i solidarnost.", cta: "Naše aktivnosti", href: "activites/nos-activites" },
-      { kicker: "Kur'an", title: "Učite i proučite Kur'an", text: "Grupe za muškarce, žene i djecu, svi nivoi.", cta: "Maqraa: prijava", href: "activites/maqraa" },
+      { kicker: "Kur'an", title: "Naučite čitati i učiti Kur'an", text: "Grupe za muškarce, žene i djecu, svi nivoi.", cta: "Maqraa: prijava", href: "activites/maqraa" },
     ],
     prayer: { kicker: "Današnja vaktija", title: "Današnji namazi" },
     mission: {

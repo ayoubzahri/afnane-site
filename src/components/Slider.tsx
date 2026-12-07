@@ -50,6 +50,7 @@ export function Slider({
   return (
     <section
       className="slider"
+      data-enter
       aria-roledescription="carousel"
       aria-label={dict.home.slides[0].kicker}
       onMouseEnter={() => setPaused(true)}
@@ -72,12 +73,24 @@ export function Slider({
           >
             <div className="slide-veil" />
             <div className="container slide-content">
-              <p className="kicker">{slide.kicker}</p>
-              <h2 className="slide-title accroche">{slide.title}</h2>
-              <p className="slide-text">{slide.text}</p>
-              <Link href={pageHref(locale, slide.href)} className="btn btn-primary" tabIndex={i === index ? 0 : -1}>
-                {slide.cta}
-              </Link>
+              <div className="slide-text-col">
+                <p className="kicker">{slide.kicker}</p>
+                <h2 className="slide-title accroche">{slide.title}</h2>
+                <p className="slide-text">{slide.text}</p>
+                <div className="button-row">
+                  <Link href={pageHref(locale, slide.href)} className="btn btn-primary" tabIndex={i === index ? 0 : -1}>
+                    {slide.cta}
+                  </Link>
+                  <Link href={pageHref(locale, "mosquee/horaires")} className="btn btn-secondary" tabIndex={i === index ? 0 : -1}>
+                    {dict.nav.prayer}
+                  </Link>
+                </div>
+              </div>
+              {images[i] ? null : (
+                <div className="slide-arch" aria-hidden="true">
+                  <img src={asset("images/logo-sombre.png")} alt="" width={377} height={452} />
+                </div>
+              )}
             </div>
           </div>
         ))}

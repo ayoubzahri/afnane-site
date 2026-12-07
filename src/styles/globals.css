@@ -667,23 +667,6 @@ html[lang="ar"] .kicker {
   position: relative;
   padding-block: 4rem 5rem;
 }
-/* Cadre doré à angles en retrait, inspiré de la bannière Facebook de la mosquée */
-.slide-content > * {
-  max-width: 640px;
-}
-.slide-content::before {
-  content: "";
-  position: absolute;
-  inset-block: 2rem 3rem;
-  inset-inline-start: -1.75rem;
-  width: min(720px, 100% + 1.75rem);
-  /* Double filet doré, comme le cadre de la bannière Facebook de la mosquée */
-  border: 1.5px solid rgba(179, 139, 81, 0.6);
-  outline: 1px solid rgba(179, 139, 81, 0.3);
-  outline-offset: 6px;
-  border-radius: 2px;
-  pointer-events: none;
-}
 .slide-title {
   font-size: clamp(2rem, 5.2vw, 3.4rem);
   color: var(--champagne);
@@ -762,12 +745,7 @@ html[lang="ar"] .kicker {
   .slide-content {
     padding-block: 2rem 4rem;
   }
-  .slide-content::before {
-    inset-inline-start: -0.6rem;
-    inset-block: 1rem 2.5rem;
-    width: calc(100% + 1.2rem);
-    outline-offset: 4px;
-  }
+
 }
 
 /* ---------- Horaires (Mawaqit) ---------- */
@@ -1176,4 +1154,319 @@ html[lang="ar"] .footer-title {
 /* ---------- Leaflet : contrôles en RTL ---------- */
 [dir="rtl"] .leaflet-container {
   direction: ltr;
+}
+
+/* =====================================================================
+   Finitions : arche du logo, entrées, survols, accès rapides
+   ===================================================================== */
+
+/* Boutons : léger pas au survol, enfoncement au clic */
+.btn {
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 22px rgba(179, 139, 81, 0.28);
+}
+
+/* Liens texte : le soulignement se dessine */
+.text-link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px;
+  transition: background-size 0.25s, color 0.2s;
+}
+[dir="rtl"] .text-link {
+  background-position: 100% 100%;
+}
+.text-link:hover {
+  background-size: 100% 1.5px;
+}
+.text-link svg {
+  transition: transform 0.2s;
+}
+.text-link:hover svg {
+  transform: translateX(3px);
+}
+[dir="rtl"] .text-link:hover svg {
+  transform: scaleX(-1) translateX(3px);
+}
+
+/* Ornement des surtitres : petit losange doré */
+.kicker::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 0.7rem;
+  vertical-align: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+/* Icônes en forme d'arche, comme le logo */
+.tile-icon {
+  border-radius: 999px 999px 6px 6px;
+  width: 48px;
+  height: 54px;
+}
+.tile,
+.card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* ---------- Slider : texte + arche dorée ---------- */
+.slide-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 3rem;
+}
+.slide-content > .slide-text-col {
+  max-width: 640px;
+}
+.slide-content .button-row {
+  margin-top: 1.75rem;
+}
+.slide-arch {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 380px);
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  border-radius: 999px 999px 10px 10px;
+  border: 1.5px solid rgba(179, 139, 81, 0.75);
+  outline: 1px solid rgba(179, 139, 81, 0.35);
+  outline-offset: 10px;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(212, 176, 111, 0.22), transparent 62%),
+    linear-gradient(180deg, #24201b 0%, #141210 100%);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+}
+.slide-arch img {
+  width: 52%;
+  height: auto;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+}
+@media (max-width: 900px) {
+  .slide-content {
+    grid-template-columns: 1fr;
+  }
+  .slide-arch {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .slide-content .button-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Entrée du slider, une seule fois au chargement */
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes apparait {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.slider[data-enter] .slide:first-child .slide-text-col > * {
+  animation: monte 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.slider[data-enter] .slide:first-child .slide-text-col > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.slider[data-enter] .slide:first-child .slide-text-col > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.slider[data-enter] .slide:first-child .slide-text-col > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.slider[data-enter] .slide:first-child .slide-arch {
+  animation: apparait 0.9s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- Accès rapides ---------- */
+.quick-links {
+  background: var(--charbon);
+  border-top: 1px solid rgba(179, 139, 81, 0.35);
+}
+.quick-links ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quick-links li + li {
+  border-inline-start: 1px solid rgba(179, 139, 81, 0.18);
+}
+.quick-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 84px;
+  padding: 1rem 1.25rem;
+  color: var(--or-clair);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+.quick-links a:hover {
+  background: rgba(179, 139, 81, 0.1);
+  color: var(--champagne);
+}
+.quick-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 46px;
+  border-radius: 999px 999px 5px 5px;
+  border: 1px solid rgba(179, 139, 81, 0.6);
+  color: var(--or);
+}
+.quick-arrow {
+  margin-inline-start: auto;
+  color: var(--or);
+  opacity: 0.6;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.quick-links a:hover .quick-arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+[dir="rtl"] .quick-links a:hover .quick-arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+@media (max-width: 900px) {
+  .quick-links ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .quick-links li:nth-child(3) {
+    border-inline-start: 0;
+  }
+  .quick-links li:nth-child(n + 3) {
+    border-top: 1px solid rgba(179, 139, 81, 0.18);
+  }
+  .quick-links a {
+    min-height: 72px;
+    padding-inline: 0.75rem;
+    font-size: 0.92rem;
+  }
+  .quick-arrow {
+    display: none;
+  }
+}
+
+/* ---------- Mission : le nom en grand ---------- */
+.mission {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+.mission-word {
+  margin: 0;
+  justify-self: center;
+  font-family: var(--police-arabe);
+  font-weight: 800;
+  font-size: clamp(6rem, 15vw, 12rem);
+  line-height: 1;
+  color: var(--or);
+  opacity: 0.85;
+}
+@media (max-width: 860px) {
+  .mission {
+    grid-template-columns: 1fr;
+  }
+  .mission-word {
+    font-size: 6rem;
+    justify-self: start;
+    order: -1;
+  }
+}
+
+/* ---------- Pages intérieures : arche en filigrane ---------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: max(2rem, calc((100% - var(--container)) / 2));
+  bottom: -30%;
+  width: 260px;
+  height: 340px;
+  border: 1.5px solid rgba(179, 139, 81, 0.4);
+  outline: 1px solid rgba(179, 139, 81, 0.18);
+  outline-offset: 10px;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+}
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  .page-hero::after {
+    width: 150px;
+    height: 200px;
+    opacity: 0.6;
+  }
+}
+
+/* Bandeau de langue plus discret */
+.lang-suggest {
+  font-size: 0.88rem;
+}
+.lang-suggest-inner {
+  padding-block: 0.4rem;
+}
+
+/* Pages intérieures : mêmes bords que l'en-tête, texte limité à une largeur lisible */
+.container.page-body {
+  max-width: none;
+}
+.page-body > * {
+  max-width: 860px;
+}
+.page-body > .grid,
+.page-body > .access-map,
+.page-body > .prayer-full,
+.page-body > .doc-categories,
+.page-body > .faq-themes {
+  max-width: none;
+}
+
+/* Slider sur téléphone : hauteur selon le contenu, sans vide au-dessus du texte */
+@media (max-width: 700px) {
+  .slide {
+    height: auto;
+    max-height: none;
+    align-items: center;
+  }
+  .slide-content {
+    padding-block: 3.5rem 4.5rem;
+  }
 }

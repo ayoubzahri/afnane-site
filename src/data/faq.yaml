@@ -16,42 +16,162 @@ themes:
 questions:
   - theme: priere
     home: true
-    q: { fr: Où trouver les horaires de prière ? }
-    a: { fr: "Les horaires du jour et du mois, la Jumu'a, le Ramadan et l'Aïd sont affichés en temps réel par le widget Mawaqit, sur la page Horaires de prière et sur l'application Mawaqit." }
+    q:
+      fr: Où trouver les horaires de prière ?
+      ar: أين أجد مواقيت الصلاة؟
+      en: Where can I find the prayer times?
+      bs: Gdje mogu pronaći vaktiju?
+      lb: Wou fannen ech d'Gebietszäiten?
+    a:
+      fr: "Les horaires du jour et du mois, la Jumu'a, le Ramadan et l'Aïd sont affichés en temps réel par le widget Mawaqit, sur la page Horaires de prière et dans l'application Mawaqit."
+      ar: "تُعرض مواقيت اليوم والشهر والجمعة ورمضان والعيد مباشرة عبر أداة مواقيت، في صفحة مواقيت الصلاة وفي تطبيق مواقيت."
+      en: "Daily and monthly times, Jumu'a, Ramadan and Eid are shown in real time by the Mawaqit widget, on the Prayer times page and in the Mawaqit app."
+      bs: "Dnevna i mjesečna vaktija, džuma, ramazan i bajram prikazuju se u stvarnom vremenu putem Mawaqita, na stranici Vaktija i u aplikaciji Mawaqit."
+      lb: "D'Zäite vum Dag a vum Mount, d'Jumu'a, de Ramadan an den Aïd ginn a Rietzäit vum Mawaqit-Widget gewisen, op der Säit Gebietszäiten an an der App Mawaqit."
   - theme: priere
     home: true
-    q: { fr: À quelle heure a lieu la prière du vendredi ? }
-    a: { fr: "L'heure de la Jumu'a est indiquée dans le widget Mawaqit. Nous vous conseillons d'arriver quelques minutes avant le sermon." }
+    q:
+      fr: À quelle heure a lieu la prière du vendredi ?
+      ar: في أي ساعة تُقام صلاة الجمعة؟
+      en: What time is the Friday prayer?
+      bs: U koliko sati je džuma-namaz?
+      lb: Wéini ass d'Freidesgebiet?
+    a:
+      fr: "L'heure de la Jumu'a est indiquée dans le widget Mawaqit. Nous vous conseillons d'arriver quelques minutes avant le sermon."
+      ar: "يظهر موعد صلاة الجمعة في أداة مواقيت. ننصحكم بالحضور قبل الخطبة ببضع دقائق."
+      en: "The time of Jumu'a is shown in the Mawaqit widget. We recommend arriving a few minutes before the sermon."
+      bs: "Vrijeme džume prikazano je u Mawaqitu. Preporučujemo da dođete nekoliko minuta prije hutbe."
+      lb: "D'Zäit vun der Jumu'a steet am Mawaqit-Widget. Mir roden Iech, e puer Minutte virun der Priedegt do ze sinn."
   - theme: priere
-    q: { fr: Y a-t-il un espace de prière pour les femmes ? }
-    a: { fr: "Réponse à compléter par le centre." }
+    q:
+      fr: Y a-t-il un espace de prière pour les femmes ?
+      ar: هل يوجد مصلّى للنساء؟
+      en: Is there a prayer space for women?
+      bs: Postoji li prostor za namaz za žene?
+      lb: Gëtt et e Gebietsraum fir Fraen?
+    a:
+      fr: "Réponse à compléter par le centre."
+      ar: "إجابة يستكملها المركز لاحقًا."
+      en: "Answer to be completed by the centre."
+      bs: "Odgovor će dopuniti centar."
+      lb: "Äntwert gëtt nach vum Zenter ergänzt."
   - theme: visites
     home: true
-    q: { fr: Les personnes non musulmanes peuvent-elles visiter la mosquée ? }
-    a: { fr: "Oui, la mosquée est ouverte à tous dans le respect des lieux. Pour une visite de groupe (école, association), écrivez-nous à contact@afnane.lu." }
+    q:
+      fr: Les personnes non musulmanes peuvent-elles visiter la mosquée ?
+      ar: هل يمكن لغير المسلمين زيارة المسجد؟
+      en: Can non-Muslims visit the mosque?
+      bs: Mogu li nemuslimani posjetiti džamiju?
+      lb: Kënnen Net-Muslimen d'Moschee besichen?
+    a:
+      fr: "Oui, la mosquée est ouverte à tous dans le respect des lieux. Pour une visite de groupe (école, association), écrivez-nous à contact@afnane.lu."
+      ar: "نعم، المسجد مفتوح للجميع مع احترام حرمة المكان. لزيارة جماعية (مدرسة، جمعية)، راسلونا على contact@afnane.lu."
+      en: "Yes, the mosque is open to everyone, with respect for the place. For a group visit (school, association), write to us at contact@afnane.lu."
+      bs: "Da, džamija je otvorena za sve, uz poštivanje mjesta. Za grupnu posjetu (škola, udruženje) pišite nam na contact@afnane.lu."
+      lb: "Jo, d'Moschee ass op fir jiddereen, mat Respekt fir d'Plaz. Fir e Gruppebesuch (Schoul, Associatioun) schreift eis op contact@afnane.lu."
   - theme: visites
-    q: { fr: Quelle tenue faut-il porter ? }
-    a: { fr: "Une tenue correcte et couvrante est demandée ; on retire ses chaussures à l'entrée de la salle de prière." }
+    q:
+      fr: Quelle tenue faut-il porter ?
+      ar: ما اللباس المناسب؟
+      en: What should I wear?
+      bs: Kako se treba obući?
+      lb: Wat soll ech undoen?
+    a:
+      fr: "Une tenue correcte et couvrante est demandée ; on retire ses chaussures à l'entrée de la salle de prière."
+      ar: "يُطلب لباس محتشم وساتر، وتُخلع الأحذية عند مدخل قاعة الصلاة."
+      en: "Modest clothing that covers the body is requested; shoes are removed at the entrance to the prayer hall."
+      bs: "Potrebna je pristojna odjeća koja pokriva tijelo; obuća se skida na ulazu u prostor za namaz."
+      lb: "Anstänneg Kleedung, déi de Kierper bedeckt, gëtt gefrot; d'Schong ginn um Agank vum Gebietsraum ausgedoen."
   - theme: conversion
-    q: { fr: Comment se passe la shahada ? }
-    a: { fr: "Contactez-nous par e-mail ou WhatsApp : un responsable vous accompagnera et répondra à vos questions en toute discrétion." }
+    q:
+      fr: Comment se passe la shahada ?
+      ar: كيف يتم النطق بالشهادة؟
+      en: How does the shahada take place?
+      bs: Kako se izgovara šehadet?
+      lb: Wéi leeft d'Shahada of?
+    a:
+      fr: "Contactez-nous par e-mail ou WhatsApp : un responsable vous accompagnera et répondra à vos questions en toute discrétion."
+      ar: "تواصلوا معنا بالبريد الإلكتروني أو عبر واتساب، وسيرافقكم أحد المسؤولين ويجيب عن أسئلتكم بكل سرية."
+      en: "Contact us by email or WhatsApp: someone from the centre will guide you and answer your questions in confidence."
+      bs: "Kontaktirajte nas e-mailom ili na WhatsApp: odgovorna osoba će vas povesti kroz proces i diskretno odgovoriti na vaša pitanja."
+      lb: "Kontaktéiert eis per E-Mail oder op WhatsApp: E Responsabel begleet Iech an äntwert diskret op Är Froen."
   - theme: ecole
     home: true
-    q: { fr: Comment inscrire mon enfant à l'école coranique ? }
-    a: { fr: "Téléchargez la fiche d'inscription sur la page École coranique, remplissez-la et renvoyez-la à contact@afnane.lu. Les horaires et tarifs sont indiqués dans la fiche." }
+    q:
+      fr: Comment inscrire mon enfant à l'école coranique ?
+      ar: كيف أسجّل طفلي في المدرسة القرآنية؟
+      en: How do I register my child for the Quran school?
+      bs: Kako upisati dijete u mekteb?
+      lb: Wéi schreiwen ech mäi Kand an d'Koranschoul an?
+    a:
+      fr: "Téléchargez la fiche d'inscription sur la page École coranique, remplissez-la et renvoyez-la à contact@afnane.lu. Les horaires et tarifs sont indiqués dans la fiche."
+      ar: "حمّلوا استمارة التسجيل من صفحة المدرسة القرآنية، واملؤوها وأرسلوها إلى contact@afnane.lu. المواعيد والرسوم مذكورة في الاستمارة."
+      en: "Download the registration form from the Quran school page, fill it in and send it to contact@afnane.lu. Times and fees are listed on the form."
+      bs: "Preuzmite prijavni obrazac na stranici Mekteb, popunite ga i pošaljite na contact@afnane.lu. Termini i cijene navedeni su u obrascu."
+      lb: "Luet den Aschreiwungsformulaire op der Säit Koranschoul erof, fëllt en aus a schéckt en un contact@afnane.lu. D'Zäiten an d'Präisser stinn um Formulaire."
   - theme: ecole
-    q: { fr: À partir de quel âge ? }
-    a: { fr: "Réponse à compléter par le centre (âges et niveaux)." }
+    q:
+      fr: À partir de quel âge ?
+      ar: ابتداءً من أي سنّ؟
+      en: From what age?
+      bs: Od koje dobi?
+      lb: Vu wéi engem Alter un?
+    a:
+      fr: "Réponse à compléter par le centre (âges et niveaux)."
+      ar: "إجابة يستكملها المركز لاحقًا (الأعمار والمستويات)."
+      en: "Answer to be completed by the centre (ages and levels)."
+      bs: "Odgovor će dopuniti centar (uzrast i nivoi)."
+      lb: "Äntwert gëtt nach vum Zenter ergänzt (Alter an Niveauen)."
   - theme: dons
     home: true
-    q: { fr: Comment faire un don ? }
-    a: { fr: "Par virement bancaire uniquement : l'IBAN, le BIC et un QR code de virement sont sur la page Faire un don. Indiquez la référence demandée." }
+    q:
+      fr: Comment faire un don ?
+      ar: كيف أتبرّع؟
+      en: How can I donate?
+      bs: Kako mogu donirati?
+      lb: Wéi kann ech en Don maachen?
+    a:
+      fr: "Par virement bancaire uniquement : l'IBAN, le BIC et un QR code de virement sont sur la page Faire un don. Indiquez la référence demandée."
+      ar: "بالتحويل البنكي فقط: رقم IBAN ورمز BIC ورمز QR للتحويل موجودة في صفحة التبرّع. يُرجى ذكر المرجع المطلوب."
+      en: "By bank transfer only: the IBAN, BIC and a transfer QR code are on the Donate page. Please include the requested reference."
+      bs: "Isključivo bankovnom uplatom: IBAN, BIC i QR kod za uplatu nalaze se na stranici Donirajte. Navedite traženu svrhu uplate."
+      lb: "Nëmme per Bankiwwerweisung: IBAN, BIC an e QR-Code fir d'Iwwerweisung stinn op der Säit En Don maachen. Gitt w.e.g. d'Referenz un."
   - theme: dons
-    q: { fr: Mon don est-il déductible des impôts ? }
-    a: { fr: "Réponse à compléter par le centre." }
+    q:
+      fr: Mon don est-il déductible des impôts ?
+      ar: هل يُخصم تبرعي من الضرائب؟
+      en: Is my donation tax-deductible?
+      bs: Mogu li donaciju odbiti od poreza?
+      lb: Ass mäin Don vun de Steieren ofsetzbar?
+    a:
+      fr: "Réponse à compléter par le centre."
+      ar: "إجابة يستكملها المركز لاحقًا."
+      en: "Answer to be completed by the centre."
+      bs: "Odgovor će dopuniti centar."
+      lb: "Äntwert gëtt nach vum Zenter ergänzt."
   - theme: adhesion
-    q: { fr: Pourquoi devenir adhérent ? }
-    a: { fr: "Les adhérents soutiennent l'ASBL dans la durée et votent à l'assemblée générale. Le bulletin d'adhésion indique le montant de la cotisation." }
+    q:
+      fr: Pourquoi devenir adhérent ?
+      ar: لماذا أصبح عضوًا؟
+      en: Why become a member?
+      bs: Zašto postati član?
+      lb: Firwat Member ginn?
+    a:
+      fr: "Les adhérents soutiennent l'ASBL dans la durée et votent à l'assemblée générale. Le bulletin d'adhésion indique le montant de la cotisation."
+      ar: "الأعضاء يدعمون الجمعية على المدى الطويل ويصوّتون في الجمعية العامة. يُذكر مبلغ الاشتراك في استمارة العضوية."
+      en: "Members support the association in the long term and vote at the general assembly. The membership form states the fee."
+      bs: "Članovi dugoročno podržavaju udruženje i glasaju na skupštini. Iznos članarine naveden je u pristupnici."
+      lb: "D'Membere ënnerstëtzen d'ASBL op laang Siicht a stëmmen op der Generalversammlung of. De Montant vun der Cotisatioun steet um Formulaire."
   - theme: adhesion
-    q: { fr: Comment renvoyer le bulletin d'adhésion ? }
-    a: { fr: "Par e-mail à contact@afnane.lu ou en le déposant à la mosquée." }
+    q:
+      fr: Comment renvoyer le bulletin d'adhésion ?
+      ar: كيف أرسل استمارة العضوية؟
+      en: How do I return the membership form?
+      bs: Kako vratiti pristupnicu?
+      lb: Wéi schécken ech de Memberschaftsformulaire zréck?
+    a:
+      fr: "Par e-mail à contact@afnane.lu ou en le déposant à la mosquée."
+      ar: "بالبريد الإلكتروني إلى contact@afnane.lu أو بتسليمها في المسجد."
+      en: "By email to contact@afnane.lu, or drop it off at the mosque."
+      bs: "E-mailom na contact@afnane.lu ili predajom u džamiji."
+      lb: "Per E-Mail un contact@afnane.lu oder andeems Dir en an der Moschee ofgitt."

@@ -3,18 +3,18 @@ import type { Dictionary } from "./index";
 
 const lb: Dictionary = {
   meta: {
-    title: "Islamescht a kulturellt Zenter Afnane · Déifferdeng",
+    title: "Islameschen a kulturellen Zenter Afnane · Déifferdeng",
     description:
       "Moschee Afnane zu Déifferdeng (Lëtzebuerg): Gebietszäiten, Koranschoul, Maqraa, Aktivitéiten, Memberschaft an Donen.",
   },
   nav: {
-    home: "Doheem",
-    centre: "D'Zenter",
+    home: "Startsäit",
+    centre: "Den Zenter",
     about: "Wien mir sinn",
     mission: "Ziler a Missioun",
     domains: "Aktiounsberäicher",
     board: "Verwaltungsrot",
-    affiliations: "Eis Partner",
+    affiliations: "Eis Affiliatiounen",
     documents: "Dokumenter",
     mosque: "Moschee",
     prayer: "Gebietszäiten",
@@ -82,15 +82,15 @@ const lb: Dictionary = {
   home: {
     slides: [
       { kicker: "Wëllkomm", title: "Eng Plaz fir ze bieden, ze léieren an ze deelen", text: "Gitt Deel vun der Communautéit vum Zenter Afnane zu Déifferdeng.", cta: "Member ginn", href: "nous-soutenir/devenir-adherent" },
-      { kicker: "Sadaqa", title: "Ënnerstëtzt Är Moschee", text: "All Don, och dee klengsten, hält den Zenter an seng Aktivitéiten um Liewen.", cta: "En Don maachen", href: "nous-soutenir/faire-un-don" },
+      { kicker: "Sadaqa", title: "Ënnerstëtzt Är Moschee", text: "All Don, och dee klengsten, hält den Zenter a seng Aktivitéiten um Liewen.", cta: "En Don maachen", href: "nous-soutenir/faire-un-don" },
       { kicker: "Fir jiddereen", title: "Aktivitéite fir déi ganz Famill", text: "Coursen, Konferenzen, Jugend, Schwësteren a Solidaritéit.", cta: "Eis Aktivitéiten", href: "activites/nos-activites" },
       { kicker: "Koran", title: "De Koran léieren a reciteieren", text: "Gruppe fir Männer, Fraen a Kanner, all Niveauen.", cta: "Maqraa: aschreiwen", href: "activites/maqraa" },
     ],
     prayer: { kicker: "Zäite vum Dag", title: "D'Gebieder vum Dag" },
     mission: {
       kicker: "Eis Missioun",
-      title: "D'Zenter a seng Missioun",
-      text: "D'Zenter Afnane empfänkt d'Gleeweg fir d'Gebiet, léiert Kanner an Erwuessenen de Koran an d'arabesch Sprooch, a setzt sech fir Solidaritéit an Dialog zu Déifferdeng an.",
+      title: "Den Zenter a seng Missioun",
+      text: "Den Zenter Afnane empfänkt d'Gleeweg fir d'Gebiet, léiert Kanner an Erwuessenen de Koran an d'arabesch Sprooch, a setzt sech fir Solidaritéit an Dialog zu Déifferdeng an.",
     },
     domains: { kicker: "Wat mir maachen", title: "Aktiounsberäicher" },
     activities: { kicker: "D'ganzt Joer", title: "Eis Aktivitéiten" },
@@ -123,8 +123,8 @@ const lb: Dictionary = {
       parking: "Parking: Informatioune ginn nach ergänzt.",
     },
     affiliations: {
-      title: "Eis Partner",
-      text: "D'Zenter Afnane ass Member vun der Shoura (Assemblée vun der muslimescher Communautéit vum Groussherzogtum Lëtzebuerg) an der Fondation Waqf ugeschloss.",
+      title: "Eis Affiliatiounen",
+      text: "Den Zenter Afnane ass Member vun der Shoura (Assemblée vun der muslimescher Communautéit vum Groussherzogtum Lëtzebuerg) an der Fondation Waqf ugeschloss.",
     },
   },
 };
