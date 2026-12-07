@@ -10,7 +10,7 @@ const isActive = (p: string) => (p === "" ? current === "" : current === p || cu
 <header class="site-header">
   <div class="container header-inner">
     <a href={pageHref(locale, "")} class="brand" aria-label={t.nav.home}>
-      <img src={asset("images/logo-sombre.png")} alt="Centre islamique et culturel Afnane" width="52" height="62" />
+      <img src={asset("images/logo.png")} alt="Centre islamique et culturel Afnane" width="52" height="62" class="logo-jour" /><img src={asset("images/logo-sombre.png")} alt="Centre islamique et culturel Afnane" width="52" height="62" class="logo-nuit" />
     </a>
     <nav id="main-nav" class="main-nav" aria-label={t.ui.menu}>
       <ul>
@@ -49,7 +49,11 @@ const isActive = (p: string) => (p === "" ? current === "" : current === p || cu
   // Thème jour / nuit : jour par défaut, le choix est gardé dans le navigateur.
   const root = document.documentElement;
   const themeBtn = document.querySelector<HTMLButtonElement>(".theme-toggle");
-  const syncTheme = () => themeBtn?.setAttribute("aria-pressed", String(root.dataset.theme === "nuit"));
+  const syncTheme = () => {
+    const nuit = root.dataset.theme === "nuit";
+    themeBtn?.setAttribute("aria-pressed", String(nuit));
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", nuit ? "#0B0A08" : "#FFFDF8");
+  };
   syncTheme();
   themeBtn?.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "nuit" ? "jour" : "nuit";
