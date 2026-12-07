@@ -78,7 +78,7 @@ npm run build    # site statique dans dist/, taille affichée à la fin
 npm run check    # vérification des types
 ```
 
-Node.js 22.12 ou plus récent.
+Node.js 22.23 ou plus récent.
 
 - **Astro 7**, pages générées depuis `src/pages/[lang]/` ; aucun framework côté navigateur, seulement de petits scripts (slider, menu, langue, carte, copie de l'IBAN).
 - Arabe en miroir complet (`dir="rtl"`, propriétés CSS logiques, slider inversé).
