@@ -1,15 +1,15 @@
 ---
-// Liste réglée (filets fins, pas de cartes) : domaines d'action (3 colonnes) ou activités (4).
+// Domaines d'action : grille (icône, titre, texte). Activités : liste en lignes, comme un programme.
 import type { Locale } from "../lib/i18n";
 import { t as tr, type Tile } from "../lib/data";
 import Icon from "./Icon.astro";
 interface Props { items: Tile[]; locale: Locale; variant?: "tile" | "card" }
 const { items, locale, variant = "tile" } = Astro.props;
 ---
-<ul class={`ruled ${variant === "tile" ? "ruled-3" : "ruled-4"}`}>
-  {items.map((item, i) => (
+<ul class={variant === "tile" ? "domain-grid" : "activity-list"}>
+  {items.map((item) => (
     <li>
-      <span class="ruled-top"><Icon name={item.icon} size={22} /><span class="ruled-num" dir="ltr">{String(i + 1).padStart(2, "0")}</span></span>
+      <span class="item-icon"><Icon name={item.icon} size={20} /></span>
       <h3>{tr(item.title, locale)}</h3>
       <p>{tr(item.text, locale)}</p>
     </li>
