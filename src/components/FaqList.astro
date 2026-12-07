@@ -1,0 +1,26 @@
+---
+// FAQ en accordéon (<details>) : accessible au clavier, sans JavaScript.
+import type { Locale } from "../lib/i18n";
+import { faq, t as tr } from "../lib/data";
+interface Props { locale: Locale; homeOnly?: boolean }
+const { locale, homeOnly = false } = Astro.props;
+const data = faq();
+const groups = homeOnly
+  ? [{ id: "", title: "", items: data.questions.filter((q) => q.home) }]
+  : data.themes.map((th) => ({ id: th.id, title: tr(th.title, locale), items: data.questions.filter((q) => q.theme === th.id) })).filter((g) => g.items.length);
+---
+<div class="faq-themes">
+  {groups.map((g) => (
+    <section aria-labelledby={g.id ? `faq-${g.id}` : undefined}>
+      {g.title && <h2 id={`faq-${g.id}`}>{g.title}</h2>}
+      <div class="accordion">
+        {g.items.map((q) => (
+          <details>
+            <summary>{tr(q.q, locale)}</summary>
+            <p>{tr(q.a, locale)}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>

@@ -1,0 +1,54 @@
+---
+import type { Locale } from "../lib/i18n";
+import { menu, type Textes } from "../lib/data";
+import { asset, pageHref } from "../lib/links";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+interface Props { locale: Locale; t: Textes; current: string }
+const { locale, t, current } = Astro.props;
+const isActive = (p: string) => (p === "" ? current === "" : current === p || current.startsWith(p + "/"));
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={pageHref(locale, "")} class="brand" aria-label={t.nav.home}>
+      <img src={asset("images/logo-sombre.png")} alt="Centre islamique et culturel Afnane" width="52" height="62" />
+    </a>
+    <nav id="main-nav" class="main-nav" aria-label={t.ui.menu}>
+      <ul>
+        {menu().principal.map((item) => {
+          const children = item.sous_pages?.filter((c) => !c.masquee) ?? [];
+          return (
+            <li class={children.length ? "has-children" : undefined}>
+              <a href={pageHref(locale, item.adresse)} aria-current={isActive(item.adresse) ? "page" : undefined}>{t.nav[item.cle]}</a>
+              {children.length > 0 && (
+                <ul class="submenu">
+                  {children.map((c) => (
+                    <li><a href={pageHref(locale, c.adresse)} aria-current={current === c.adresse ? "page" : undefined}>{t.nav[c.cle]}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <LanguageSwitcher locale={locale} label={t.ui.language} current={current} />
+      <a href={pageHref(locale, "nous-soutenir/faire-un-don")} class="btn btn-primary btn-donate">{t.ui.donate}</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" data-open={t.ui.menu} data-close={t.ui.closeMenu}>
+        <span class="sr-only">{t.ui.menu}</span><span class="burger" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.getElementById("main-nav");
+  btn?.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    nav?.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+    const label = btn.querySelector(".sr-only");
+    if (label) label.textContent = open ? btn.dataset.close! : btn.dataset.open!;
+  });
+</script>

@@ -1,0 +1,98 @@
+---
+// Slider de l'accueil, sans bibliothèque : défilement toutes les 6 s, pause au survol et au focus,
+// flèches, points, glisser sur mobile ; sens inversé en arabe.
+// Photos : src/assets/slider/slide-1.jpg, slide-2.jpg… converties en WebP (1600 px) à la compilation.
+import { getImage } from "astro:assets";
+import type { Locale } from "../lib/i18n";
+import type { Textes } from "../lib/data";
+import { asset, pageHref } from "../lib/links";
+interface Props { locale: Locale; t: Textes }
+const { locale, t } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/slider/slide-*.{jpg,jpeg,png,webp}", { eager: true });
+const photos: (string | null)[] = await Promise.all(
+  t.home.slides.map(async (_, i) => {
+    const key = Object.keys(files).find((k) => new RegExp(`/slide-${i + 1}\\.`).test(k));
+    if (!key) return null;
+    const img = await getImage({ src: files[key].default, width: 1600, format: "webp", quality: 78 });
+    return img.src;
+  }),
+);
+---
+<section class="slider" data-enter aria-roledescription="carousel" aria-label={t.meta.title}>
+  <div class="slides">
+    {t.home.slides.map((slide, i) => (
+      <div class="slide" role="group" aria-roledescription={t.ui.slide} aria-label={`${i + 1} / ${t.home.slides.length}`} aria-hidden={i !== 0 ? "true" : undefined} style={photos[i] ? `background-image:url(${photos[i]})` : undefined} data-photo={photos[i] ? "" : undefined}>
+        <div class="slide-veil"></div>
+        <div class="container slide-content">
+          <div class="slide-text-col">
+            <p class="kicker">{slide.kicker}</p>
+            <h2 class="slide-title accroche">{slide.title}</h2>
+            <p class="slide-text">{slide.text}</p>
+            <div class="button-row">
+              <a href={pageHref(locale, slide.href)} class="btn btn-primary" tabindex={i === 0 ? undefined : -1}>{slide.cta}</a>
+              <a href={pageHref(locale, "mosquee/horaires")} class="btn btn-secondary" tabindex={i === 0 ? undefined : -1}>{t.nav.prayer}</a>
+            </div>
+          </div>
+          {!photos[i] && (
+            <div class="slide-arch" aria-hidden="true"><img src={asset("images/logo-sombre.png")} alt="" width="377" height="452" /></div>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+  <button type="button" class="slider-arrow prev" aria-label={t.ui.previous}><span aria-hidden="true">‹</span></button>
+  <button type="button" class="slider-arrow next" aria-label={t.ui.next}><span aria-hidden="true">›</span></button>
+  <div class="slider-dots">
+    {t.home.slides.map((_, i) => (
+      <button type="button" class={i === 0 ? "is-active" : undefined} aria-label={`${t.ui.slide} ${i + 1}`} aria-current={i === 0 ? "true" : undefined} data-index={i}></button>
+    ))}
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>(".slider");
+  if (root) {
+    const track = root.querySelector<HTMLElement>(".slides")!;
+    const slides = [...root.querySelectorAll<HTMLElement>(".slide")];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>(".slider-dots button")];
+    const rtl = document.documentElement.dir === "rtl";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let index = 0;
+    let paused = false;
+    let timer: number | undefined;
+    const go = (i: number) => {
+      index = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(${(rtl ? 1 : -1) * index * 100}%)`;
+      slides.forEach((s, k) => {
+        s.toggleAttribute("aria-hidden", k !== index);
+        s.querySelectorAll("a").forEach((a) => (k === index ? a.removeAttribute("tabindex") : a.setAttribute("tabindex", "-1")));
+      });
+      dots.forEach((d, k) => {
+        d.classList.toggle("is-active", k === index);
+        k === index ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current");
+      });
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (!paused && !reduce) timer = window.setTimeout(() => go(index + 1), 6000);
+    };
+    root.querySelector(".prev")!.addEventListener("click", () => go(index - 1));
+    root.querySelector(".next")!.addEventListener("click", () => go(index + 1));
+    dots.forEach((d) => d.addEventListener("click", () => go(Number(d.dataset.index))));
+    const pause = (p: boolean) => { paused = p; schedule(); };
+    root.addEventListener("mouseenter", () => pause(true));
+    root.addEventListener("mouseleave", () => pause(false));
+    root.addEventListener("focusin", () => pause(true));
+    root.addEventListener("focusout", () => pause(false));
+    let x: number | null = null;
+    root.addEventListener("touchstart", (e) => (x = e.touches[0].clientX), { passive: true });
+    root.addEventListener("touchend", (e) => {
+      if (x === null) return;
+      const dx = e.changedTouches[0].clientX - x;
+      x = null;
+      if (Math.abs(dx) < 40) return;
+      go(index + ((rtl ? dx > 0 : dx < 0) ? 1 : -1));
+    });
+    schedule();
+  }
+</script>

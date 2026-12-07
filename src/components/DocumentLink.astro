@@ -1,0 +1,18 @@
+---
+import type { Locale } from "../lib/i18n";
+import { t as tr, type Doc, type Textes } from "../lib/data";
+import { asset } from "../lib/links";
+import Icon from "./Icon.astro";
+interface Props { doc: Doc; locale: Locale; t: Textes }
+const { doc, locale, t } = Astro.props;
+const u = t.ui.sizeUnit;
+const nf = new Intl.NumberFormat(locale === "lb" ? "de-LU" : locale, { maximumFractionDigits: 1 });
+const size = doc.size < 1024 ? `${doc.size} ${u.b}` : doc.size < 1048576 ? `${nf.format(doc.size / 1024)} ${u.kb}` : `${nf.format(doc.size / 1048576)} ${u.mb}`;
+---
+<a class="doc-link" href={asset(`documents/${doc.file}`)} download hreflang="fr" type="application/pdf">
+  <Icon name="download" />
+  <span>
+    <span class="doc-title">{tr(doc.title, locale)}</span>
+    <span class="doc-meta">PDF · {size}{locale !== "fr" ? ` · ${t.ui.inFrench}` : ""}</span>
+  </span>
+</a>

@@ -1,35 +1,33 @@
 {
-  "name": "afnane-frontend",
-  "version": "1.0.0",
+  "name": "afnane-site",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "dev": "npm run assets && next dev",
-    "assets": "node --experimental-strip-types --no-warnings scripts/prepare-assets.mjs",
-    "build": "npm run assets && next build && node scripts/site-size.mjs",
-    "typecheck": "tsc --noEmit",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/site-size.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "qr": "node scripts/qr.mjs",
     "fonts": "node scripts/sync-fonts.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.1",
     "@fontsource/tajawal": "^5.3.1",
+    "astro": "^7.4.14",
     "leaflet": "^1.9.4",
     "marked": "^18.4.0",
-    "next": "^16.5.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@types/leaflet": "^1.9.23",
     "@types/node": "^26.6.11",
-    "@types/qrcode": "^1.5.6",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.6",
-    "typescript": "^7.0.2"
-  },
-  "engines": {
-    "node": ">=22.6"
+    "typescript": "^6.0.3"
   }
 }

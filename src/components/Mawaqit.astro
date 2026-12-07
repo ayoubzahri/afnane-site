@@ -1,0 +1,9 @@
+---
+// Widget Mawaqit : horaires du jour, Jumu'a, Ramadan, Aïd, mis à jour par Mawaqit.
+import { languages, type Locale } from "../lib/i18n";
+import { reglages } from "../lib/data";
+interface Props { locale: Locale; title: string }
+const { locale, title } = Astro.props;
+const src = `https://mawaqit.net/${languages[locale].mawaqit}/w/${reglages().mawaqit}?showOnly5PrayerTimes=0`;
+---
+<iframe src={src} title={title} class="widget-mawaqit" loading="lazy" scrolling="no"></iframe>

@@ -1,0 +1,19 @@
+---
+// afnane.lu/ → la langue mémorisée si le visiteur en a choisi une, sinon /fr/.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Centre islamique et culturel Afnane</title>
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ base }}>
+      var l = "fr";
+      try { var s = localStorage.getItem("afnane-langue"); if (s && /^(fr|ar|en|bs|lb)$/.test(s)) l = s; } catch (e) {}
+      location.replace(base + "/" + l + "/");
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${base}/fr/`} /></noscript>
+  </head>
+  <body style="background:#0F0E0C"><p style="text-align:center;padding:2rem"><a href={`${base}/fr/`} style="color:#EED7AA">Centre islamique et culturel Afnane</a></p></body>
+</html>

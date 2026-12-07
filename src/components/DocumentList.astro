@@ -1,0 +1,26 @@
+---
+// Liste de documents. Sans « ids » : la page Documents complète, groupée par catégorie
+// (générée depuis src/data/documents.yaml ; un PDF absent n'est pas affiché).
+import type { Locale } from "../lib/i18n";
+import { documents, t as tr, type Textes } from "../lib/data";
+import DocumentLink from "./DocumentLink.astro";
+interface Props { locale: Locale; t: Textes; ids?: string[] }
+const { locale, t, ids } = Astro.props;
+const { categories, documents: docs } = documents();
+const picked = ids ? ids.map((id) => docs.find((d) => d.id === id)).filter((d) => d !== undefined) : [];
+---
+{ids ? (
+  picked.length > 0 && <ul class="doc-list">{picked.map((doc) => <li><DocumentLink doc={doc} locale={locale} t={t} /></li>)}</ul>
+) : (
+  <div class="doc-categories">
+    {categories.map((cat) => {
+      const list = docs.filter((d) => d.category === cat.id);
+      return list.length > 0 && (
+        <section aria-labelledby={`cat-${cat.id}`}>
+          <h2 id={`cat-${cat.id}`}>{tr(cat.title, locale)}</h2>
+          <ul class="doc-list">{list.map((doc) => <li><DocumentLink doc={doc} locale={locale} t={t} /></li>)}</ul>
+        </section>
+      );
+    })}
+  </div>
+)}

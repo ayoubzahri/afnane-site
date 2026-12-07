@@ -1,0 +1,41 @@
+---
+import type { Locale } from "../lib/i18n";
+import { menu, reglages, type Textes } from "../lib/data";
+import { asset, pageHref } from "../lib/links";
+import Icon from "./Icon.astro";
+interface Props { locale: Locale; t: Textes }
+const { locale, t } = Astro.props;
+const r = reglages();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <img src={asset("images/logo-sombre.png")} alt="" width="70" height="84" class="footer-logo" />
+      <p class="muted">{t.ui.footerTagline}</p>
+    </div>
+    <div>
+      <h2 class="footer-title">{t.nav.contact}</h2>
+      <p><a href={`mailto:${r.email}`}>{r.email}</a></p>
+      <address class="muted">{r.adresse.rue}<br />{r.adresse.code_postal} {r.adresse.ville}, {r.adresse.pays}</address>
+      <ul class="social">
+        <li><a href={r.liens.whatsapp_chaine} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /> {t.ui.whatsapp}</a></li>
+        <li><a href={r.liens.facebook} rel="noopener" target="_blank"><Icon name="facebook" size={18} /> {t.ui.facebook}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">{t.home.affiliations.title}</h2>
+      <div class="affiliation-logos">
+        <!-- Logos officiels à ajouter après accord de la Shoura et de la Fondation Waqf -->
+        <a href={r.liens.shoura} rel="noopener" target="_blank" class="affiliation-badge">Shoura</a>
+        <a href={r.liens.waqf} rel="noopener" target="_blank" class="affiliation-badge">Fondation Waqf</a>
+      </div>
+      <p class="muted small">{t.ui.memberOf}</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p class="small muted">© {new Date().getFullYear()} {r.nom} ASBL. {t.ui.allRights}</p>
+    <ul class="legal-links">
+      {menu().pied_de_page.map((item) => <li><a href={pageHref(locale, item.adresse)}>{t.nav[item.cle]}</a></li>)}
+    </ul>
+  </div>
+</footer>

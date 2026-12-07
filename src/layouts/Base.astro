@@ -1,0 +1,43 @@
+---
+import "../styles/fonts.css";
+import "../styles/globals.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import LanguageSuggest from "../components/LanguageSuggest.astro";
+import { enabledLocales, languages, type Locale } from "../lib/i18n";
+import { reglages, textes } from "../lib/data";
+import { asset } from "../lib/links";
+interface Props { locale: Locale; current: string; title?: string; description?: string }
+const { locale, current, title, description } = Astro.props;
+const t = textes(locale);
+const r = reglages();
+const suffix = current ? `${current}/` : "";
+const fullTitle = title ? `${title} · Afnane` : t.meta.title;
+const noindex = process.env.NOINDEX === "1";
+---
+<!doctype html>
+<html lang={locale} dir={languages[locale].dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description || t.meta.description} />
+    <meta name="theme-color" content="#0F0E0C" />
+    <link rel="icon" href={asset("images/logo.png")} />
+    <link rel="canonical" href={`${r.domaine}/${locale}/${suffix}`} />
+    {enabledLocales.map((l) => <link rel="alternate" hreflang={l} href={`${r.domaine}/${l}/${suffix}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${r.domaine}/fr/${suffix}`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description || t.meta.description} />
+    <meta property="og:image" content={`${r.domaine}/images/logo.png`} />
+    <meta property="og:locale" content={locale} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+  </head>
+  <body>
+    <a href="#contenu" class="skip-link">{t.ui.skipToContent}</a>
+    <LanguageSuggest locale={locale} current={current} />
+    <Header locale={locale} t={t} current={current} />
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <Footer locale={locale} t={t} />
+  </body>
+</html>

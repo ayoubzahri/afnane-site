@@ -1,0 +1,39 @@
+---
+// IBAN, BIC, référence et QR code de virement SEPA (image générée une fois : npm run qr).
+import { reglages, type Textes } from "../lib/data";
+import { asset } from "../lib/links";
+import Icon from "./Icon.astro";
+interface Props { t: Textes }
+const { t } = Astro.props;
+const b = reglages().banque;
+---
+<div class="bank">
+  <dl class="bank-details">
+    <div><dt>{t.ui.holder}</dt><dd>{b.titulaire}</dd></div>
+    <div><dt>{t.ui.iban}</dt><dd class="iban" dir="ltr">{b.iban}</dd></div>
+    <div><dt>{t.ui.bic}</dt><dd dir="ltr">{b.bic}</dd></div>
+    <div><dt>{t.ui.reference}</dt><dd>{b.reference}</dd></div>
+  </dl>
+  <div class="bank-actions">
+    <button type="button" class="btn btn-secondary btn-small copy-iban" data-value={b.iban.replace(/\s/g, "")} data-done={t.ui.copied}>
+      <Icon name="copy" size={16} /> <span aria-live="polite">{t.ui.copyIban}</span>
+    </button>
+  </div>
+  <figure class="qr">
+    <img src={asset("images/qr/virement-sepa.png")} alt={t.ui.sepaQr} width="180" height="180" loading="lazy" />
+    <figcaption>{t.ui.sepaQr}</figcaption>
+  </figure>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".copy-iban").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      const label = btn.querySelector("span")!;
+      const before = label.textContent;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.value!);
+        label.textContent = btn.dataset.done!;
+        setTimeout(() => (label.textContent = before), 2000);
+      } catch {}
+    }),
+  );
+</script>

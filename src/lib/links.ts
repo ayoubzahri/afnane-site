@@ -1,24 +1,31 @@
-import type { Locale } from "@/i18n/config";
+import type { Locale } from "./i18n";
 
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+/** Préfixe de la recette GitHub Pages (« /afnane-site »), vide en production. */
+export const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
 
-/** Adresse d'une page, pour <Link> (Next ajoute lui-même basePath). */
-export function pageHref(locale: Locale, path: string): string {
-  return path ? `/${locale}/${path}/` : `/${locale}/`;
+/** Adresse d'une page dans une langue. "~/contact" ou "contact" → /<langue>/contact/ */
+export function pageHref(locale: Locale, adresse: string): string {
+  const p = adresse.replace(/^~\//, "").replace(/^\/|\/$/g, "");
+  return `${base}/${locale}/${p ? p + "/" : ""}`;
 }
 
-/** Adresse d'un fichier de public/ (PDF, image), pour <a>, <img>, CSS. */
-export function asset(path: string): string {
-  return `${basePath}/${path.replace(/^\//, "")}`;
-}
+/** Fichier de public/ (PDF, image). */
+export const asset = (p: string) => `${base}/${p.replace(/^\//, "")}`;
 
-/**
- * Réécrit les liens du Markdown :
- *  - "~/le-centre/documents" → page dans la langue courante
- *  - "/documents/…" ou "/images/…" → fichier statique (avec basePath)
- */
+/** Résout un lien d'action : "~/page" interne, sinon externe (mailto:, https:). */
+export const actionHref = (locale: Locale, href: string) => (href.startsWith("~/") ? pageHref(locale, href) : href);
+
+/** Réécrit les liens du Markdown : "~/page" et "/documents/…", "/images/…". */
 export function rewriteLinks(html: string, locale: Locale): string {
   return html
-    .replace(/href="~\/([^"]*?)\/?"/g, (_m, p: string) => `href="${basePath}/${locale}/${p ? p + "/" : ""}"`)
-    .replace(/(href|src)="\/(documents|images)\//g, `$1="${basePath}/$2/`);
+    .replace(/href="~\/([^"]*)"/g, (_m, p: string) => `href="${pageHref(locale, p)}"`)
+    .replace(/(href|src)="\/(documents|images)\//g, `$1="${base}/$2/`);
+}
+
+export function mapLinks(address: string) {
+  const q = encodeURIComponent(address);
+  return {
+    google: `https://www.google.com/maps/search/?api=1&query=${q}`,
+    waze: `https://waze.com/ul?q=${q}&navigate=yes`,
+  };
 }

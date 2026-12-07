@@ -1,0 +1,31 @@
+---
+// Carte OpenStreetMap avec Leaflet : aucune clé d'API, aucun cookie.
+import { reglages } from "../lib/data";
+interface Props { title: string }
+const { title } = Astro.props;
+const { latitude, longitude } = reglages().adresse;
+---
+<div class="access-map" role="region" aria-label={title} data-lat={latitude} data-lng={longitude} data-name={reglages().nom}></div>
+<script>
+  import "leaflet/dist/leaflet.css";
+  const els = document.querySelectorAll<HTMLElement>(".access-map");
+  if (els.length) {
+    const io = new IntersectionObserver(async (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        const el = entry.target as HTMLElement;
+        const L = await import("leaflet");
+        const pos: [number, number] = [Number(el.dataset.lat), Number(el.dataset.lng)];
+        const map = L.map(el, { scrollWheelZoom: false }).setView(pos, 16);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }).addTo(map);
+        const icon = L.divIcon({ className: "map-pin", html: "<span></span>", iconSize: [28, 28], iconAnchor: [14, 28] });
+        L.marker(pos, { icon, title: el.dataset.name, alt: el.dataset.name }).addTo(map);
+      }
+    }, { rootMargin: "200px" });
+    els.forEach((el) => io.observe(el));
+  }
+</script>
