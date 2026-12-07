@@ -323,6 +323,49 @@ a:hover .text-link svg {
   border-color: var(--ligne);
 }
 
+/* ---------- Bandeau utile (au-dessus de l'en-tête) ---------- */
+.topbar {
+  background: var(--texte);
+  color: var(--fond);
+  font-size: 0.875rem;
+}
+:root[data-theme="nuit"] .topbar {
+  background: #0b0a08;
+  color: var(--texte);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 1.75rem;
+}
+.topbar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: none;
+}
+.topbar a:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+.topbar svg {
+  color: var(--or);
+}
+.topbar-don {
+  margin-inline-end: auto;
+  font-weight: 500;
+}
+.topbar a {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .topbar .topbar-adresse {
+    display: none;
+  }
+}
+
 /* ---------- En-tête ---------- */
 .site-header {
   position: sticky;
@@ -1418,6 +1461,38 @@ a:hover .text-link svg {
   direction: ltr;
 }
 
+/* ---------- « Vous avez une question ? » ---------- */
+.question-band {
+  background: var(--or-pale);
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+}
+.section + .question-band {
+  border-top: 0;
+}
+.question-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+.question-inner h2 {
+  margin-bottom: 0.3em;
+}
+.question-inner p {
+  margin: 0;
+  color: var(--texte-2);
+  max-width: 52ch;
+}
+.question-inner .button-row {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .question-inner .btn {
+    flex: 1 1 100%;
+  }
+}
+
 /* ---------- Affiliations ---------- */
 .affiliations p {
   max-width: 62ch;
@@ -1515,14 +1590,36 @@ a:hover .text-link svg {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 2.5rem;
   padding-bottom: 2.5rem;
 }
-@media (max-width: 800px) {
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 480px) {
   .footer-grid {
     grid-template-columns: 1fr;
   }
+}
+.footer-links {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+}
+.footer-links svg {
+  color: var(--or-texte);
 }
 .footer-logo {
   display: block;

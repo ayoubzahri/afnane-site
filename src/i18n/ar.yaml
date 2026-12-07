@@ -69,6 +69,14 @@ ui:
   allRights: جميع الحقوق محفوظة.
   allQuestions: جميع الأسئلة
   footerTagline: مكان للصلاة والعلم والتآخي في ديفردانج.
+  topbarDonate: "ادعموا مسجدكم"
+  contactUs: "اتصلوا بنا"
+  questionTitle: "هل لديكم سؤال؟"
+  questionText: "راسلونا عبر البريد الإلكتروني أو واتساب، وسنجيبكم في أقرب وقت."
+  footerVisit: "زيارتنا"
+  footerInfo: "للاطلاع"
+  footerSocial: "شبكات التواصل"
+  phone: "الهاتف"
   sizeUnit:
     b: بايت
     kb: ك.ب

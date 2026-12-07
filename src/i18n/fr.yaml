@@ -69,6 +69,14 @@ ui:
   allRights: Tous droits réservés.
   allQuestions: Toutes les questions
   footerTagline: Un lieu de prière, de savoir et de partage à Differdange.
+  topbarDonate: "Soutenez votre mosquée"
+  contactUs: "Nous contacter"
+  questionTitle: "Vous avez une question ?"
+  questionText: "Écrivez-nous ou envoyez un message WhatsApp, nous vous répondons rapidement."
+  footerVisit: "Nous rendre visite"
+  footerInfo: "S'informer"
+  footerSocial: "Réseaux sociaux"
+  phone: "Téléphone"
   sizeUnit:
     b: o
     kb: Ko

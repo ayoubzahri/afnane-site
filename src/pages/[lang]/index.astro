@@ -185,6 +185,20 @@ const quick = [
     </div>
   </section>
 
+  <!-- Question ? (comme le dernier bloc de shoura.lu) -->
+  <section class="section question-band" aria-labelledby="h-question">
+    <div class="container question-inner">
+      <div>
+        <h2 id="h-question">{t.ui.questionTitle}</h2>
+        <p>{t.ui.questionText}</p>
+      </div>
+      <p class="button-row">
+        <a class="btn btn-primary" href={pageHref(locale, "contact")}>{t.ui.contactUs}</a>
+        <a class="btn btn-outline" href={r.liens.whatsapp_contact} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /> {t.ui.whatsapp}</a>
+      </p>
+    </div>
+  </section>
+
   <!-- 12. Affiliations (le pied de page suit) -->
   <section class="section affiliations" aria-labelledby="h-affiliations">
     <div class="container">
