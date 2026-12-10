@@ -137,7 +137,7 @@ home:
     memberTitle: Become a member
     memberText: Members keep the association alive and vote at the general assembly. Download the form and send it by email or drop it off at the mosque.
     donateTitle: Donate
-    donateText: Donations fund the upkeep of the mosque, teaching and solidarity work. By bank transfer only.
+    donateText: Donations fund the upkeep of the mosque, teaching and solidarity work. Online by card (SumUp) or by bank transfer.
   news:
     kicker: Stay informed
     title: Follow the life of the centre
@@ -211,6 +211,7 @@ jardin:
 
 # Revision of 10 December: local prayer times, membership, board
 afnane:
+  donEnLigne: "Give online (SumUp)"
   jumua: Jumu'ah
   pdfTitle: Monthly prayer times (PDF)
   pdfLead: One file per month, to download or print.

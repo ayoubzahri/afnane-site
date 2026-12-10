@@ -1,6 +1,6 @@
 ---
 title: "Donirajte"
-intro: "Vaše donacije održavaju džamiju. Uplate su moguće isključivo bankovnim transferom."
+intro: "Vaše donacije održavaju džamiju. Donirajte online karticom (SumUp) ili bankovnom uplatom."
 ---
 
 ## Šta finansiraju vaše donacije

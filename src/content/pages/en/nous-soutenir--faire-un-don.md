@@ -1,6 +1,6 @@
 ---
 title: "Donate"
-intro: "Your donations keep the mosque alive. Donations are made by bank transfer only."
+intro: "Your donations keep the mosque alive. Give online by card (SumUp) or by bank transfer."
 ---
 
 ## What your donations fund

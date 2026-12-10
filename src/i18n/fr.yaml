@@ -137,7 +137,7 @@ home:
     memberTitle: Devenir adhérent
     memberText: Les adhérents font vivre l'ASBL et votent à l'assemblée générale. Téléchargez le bulletin et renvoyez-le par e-mail ou déposez-le à la mosquée.
     donateTitle: Faire un don
-    donateText: Les dons financent l'entretien de la mosquée, l'enseignement et les actions de solidarité. Par virement uniquement.
+    donateText: Les dons financent l'entretien de la mosquée, l'enseignement et les actions de solidarité. En ligne par carte (SumUp) ou par virement.
   news:
     kicker: Restez informés
     title: Suivez la vie du centre
@@ -211,6 +211,7 @@ jardin:
 
 # Révision du 10 décembre (brief d'Asmae) : horaires locaux, adhésion, conseil d'administration
 afnane:
+  donEnLigne: "Donner en ligne (SumUp)"
   jumua: Joumou'a
   pdfTitle: Horaires du mois en PDF
   pdfLead: "Un fichier par mois, à télécharger ou à imprimer."

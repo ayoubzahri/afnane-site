@@ -1,6 +1,6 @@
 ---
 title: "Faire un don"
-intro: "Vos dons font vivre la mosquée. Ils se font uniquement par virement bancaire."
+intro: "Vos dons font vivre la mosquée. Donnez en ligne par carte (SumUp) ou par virement bancaire."
 ---
 
 ## Ce que financent vos dons
