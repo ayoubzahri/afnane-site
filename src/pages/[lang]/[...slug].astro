@@ -8,9 +8,11 @@ import AccessMap from "../../components/AccessMap.astro";
 import BankDetails from "../../components/BankDetails.astro";
 import DocumentList from "../../components/DocumentList.astro";
 import Icon from "../../components/Icon.astro";
-import { activites, allPages, domaines, menu, page, parentOf, reglages, textes } from "../../lib/data";
+import PartnerLogos from "../../components/PartnerLogos.astro";
+import { activites, allPages, domaines, menu, page, parentOf, photos, reglages, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { mapLinks, pageHref } from "../../lib/links";
+import { pagePhoto } from "../../lib/photos";
 
 export function getStaticPaths() {
   return enabledLocales.flatMap((lang) => allPages().map((p) => ({ params: { lang, slug: p.adresse }, props: { cle: p.cle } })));
@@ -47,6 +49,7 @@ const docsFor: Record<string, string[]> = {
     parent={parent ? { label: t.nav[parent.cle], adresse: parent.adresse } : undefined}
     fallback={p?.fallback}
     action={p?.action}
+    photo={pagePhoto(cle)}
   >
     {p?.html && <div class="prose" set:html={p.html} />}
 
@@ -65,10 +68,13 @@ const docsFor: Record<string, string[]> = {
     {docsFor[cle] && <DocumentList locale={locale} t={t} ids={docsFor[cle]} />}
 
     {cle === "affiliations" && (
-      <div class="grid grid-2">
-        <a class="card card-link" href={r.liens.shoura} rel="noopener" target="_blank"><span>Shoura · shoura.lu</span><Icon name="arrow" size={18} class="flip-rtl" /></a>
-        <a class="card card-link" href={r.liens.waqf} rel="noopener" target="_blank"><span>Fondation Waqf · waqf.lu</span><Icon name="arrow" size={18} class="flip-rtl" /></a>
-      </div>
+      <>
+        <PartnerLogos />
+        <div class="grid grid-2">
+          <a class="card card-link" href={r.liens.shoura} rel="noopener" target="_blank"><span>Shoura · shoura.lu</span><Icon name="arrow" size={18} class="flip-rtl" /></a>
+          <a class="card card-link" href={r.liens.waqf} rel="noopener" target="_blank"><span>Fondation Waqf · waqf.lu</span><Icon name="arrow" size={18} class="flip-rtl" /></a>
+        </div>
+      </>
     )}
 
     {(cle === "prayer" || cle === "jumua") && (
@@ -89,6 +95,17 @@ const docsFor: Record<string, string[]> = {
     )}
 
     {cle === "donate" && <BankDetails t={t} />}
+
+    {cle === "legal" && (
+      <section class="prose photo-credits">
+        <h2>{t.ui.photoCredits}</h2>
+        <ul>
+          {photos().credits.map((c) => (
+            <li>{c.sujet} : <a href={c.url} rel="noopener" target="_blank">{c.auteur} · {c.site}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {cle === "contact" && (
       <>

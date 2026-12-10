@@ -66,6 +66,7 @@ ui:
   reference: Reference to include
   sepaQr: SEPA transfer QR code
   memberOf: Member of the Shoura and the Waqf Foundation
+  photoCredits: "Photo credits"
   allRights: All rights reserved.
   allQuestions: All questions
   footerTagline: A place of prayer, knowledge and sharing in Differdange.

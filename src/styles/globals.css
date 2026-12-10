@@ -1528,6 +1528,35 @@ a:hover .text-link svg {
   max-width: 62ch;
   margin: 0;
 }
+/* Photo de la page : à droite du titre, en arc comme sur l'accueil */
+.page-hero-grid {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: center;
+}
+.has-photo .page-hero-grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+.page-photo {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  justify-self: end;
+  border-radius: 999px 999px var(--rayon) var(--rayon) / 60% 60% var(--rayon) var(--rayon);
+  border: 1px solid var(--ligne);
+}
+@media (max-width: 860px) {
+  .has-photo .page-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-photo {
+    justify-self: stretch;
+    max-width: none;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--rayon);
+  }
+}
 .breadcrumb {
   font-size: 0.9rem;
   margin-bottom: 1rem;
@@ -1790,4 +1819,52 @@ a:hover .text-link svg {
 .back-to-top:hover {
   color: var(--or-texte);
   border-color: var(--or);
+}
+
+/* ---------- Logos Shoura et Waqf ---------- */
+.partner-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.partner-logos a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  padding: 0.9rem 1.4rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.partner-logos a:hover {
+  border-color: var(--or);
+  transform: translateY(-2px);
+}
+.partner-logos img {
+  display: block;
+  height: 64px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+}
+.partner-logos-small {
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.partner-logos-small a {
+  padding: 0.4rem 0.7rem;
+}
+.partner-logos-small img {
+  height: 34px;
+  max-width: 120px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-logos a:hover { transform: none; }
+}
+.footer-member {
+  margin: 1rem 0 0;
 }

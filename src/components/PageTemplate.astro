@@ -3,6 +3,7 @@
 import type { Locale } from "../lib/i18n";
 import type { Textes } from "../lib/data";
 import { actionHref, pageHref } from "../lib/links";
+import { Image } from "astro:assets";
 interface Props {
   locale: Locale;
   t: Textes;
@@ -11,11 +12,13 @@ interface Props {
   parent?: { label: string; adresse: string };
   fallback?: boolean;
   action?: { label: string; href: string };
+  photo?: ImageMetadata;
 }
-const { locale, t, title, intro, parent, fallback, action } = Astro.props;
+const { locale, t, title, intro, parent, fallback, action, photo } = Astro.props;
 ---
-<header class="page-hero">
-  <div class="container">
+<header class:list={["page-hero", { "has-photo": photo }]}>
+  <div class="container page-hero-grid">
+    <div>
     {parent && (
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href={pageHref(locale, "")}>{t.nav.home}</a><span aria-hidden="true"> / </span><a href={pageHref(locale, parent.adresse)}>{parent.label}</a>
@@ -23,6 +26,8 @@ const { locale, t, title, intro, parent, fallback, action } = Astro.props;
     )}
     <h1>{title}</h1>
     {intro && <p class="lead">{intro}</p>}
+    </div>
+    {photo && <Image src={photo} alt="" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 40vw" class="page-photo" loading="eager" />}
   </div>
 </header>
 <div class="section">

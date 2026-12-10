@@ -1,0 +1,26 @@
+# Photo en bandeau en haut des pages intérieures.
+# Clé de la page (voir menu.yaml) -> fichier dans src/assets/photos/
+# Pour changer une photo : déposer le fichier dans src/assets/photos/ et modifier le nom ici.
+# Pour retirer la photo d'une page : supprimer sa ligne.
+pages:
+  centre: plafond-vitraux.jpg
+  about: plafond-vitraux.jpg
+  mission: plafond-vitraux.jpg
+  mosque: priere.jpg
+  jumua: priere.jpg
+  activities: nouvel-an.jpg
+  ourActivities: nouvel-an.jpg
+  school: enfant-doua.jpg
+  maqraa: enfant-doua.jpg
+
+# Crédits (licence gratuite Magnific / Freepik : attribution obligatoire ; Pexels : attribution conseillée).
+# Affichés sur la page Mentions légales.
+credits:
+  - { fichier: "slider/slide-1.jpg", sujet: "La Kaaba vue du ciel", auteur: "Rushdi Fatani", site: Pexels, url: "https://www.pexels.com/photo/aerial-view-of-pilgrims-circling-the-kaaba-38546893/" }
+  - { fichier: "slider/slide-2.jpg", sujet: "Plafond de la mosquée de Médine", auteur: "Ariful Islam", site: Pexels, url: "https://www.pexels.com/photo/ceiling-in-mosque-in-medina-19179476/" }
+  - { fichier: "slider/slide-3.jpg", sujet: "Clair de lune dans une mosquée", auteur: "GarryKillian", site: Magnific, url: "https://www.magnific.com/free-photo/moon-light-shine-through-window-into-islamic-mosque-interior_15347313.htm" }
+  - { fichier: "slider/slide-4.jpg", sujet: "Coran, chapelet et douceurs", auteur: "Magnific", site: Magnific, url: "https://www.magnific.com/free-photo/sweets-near-quran-beads_2675703.htm" }
+  - { fichier: "photos/plafond-vitraux.jpg", sujet: "Plafond à vitraux", auteur: "pvproductions", site: Magnific, url: "https://www.magnific.com/free-photo/ceiling-with-stained-glass-windows-many-ornaments-details-traditional-oriental-style-with-sun-highlights_13333622.htm" }
+  - { fichier: "photos/priere.jpg", sujet: "Prière, position du tashahhud", auteur: "rawpixel.com", site: Magnific, url: "https://www.magnific.com/free-photo/muslim-men-praying-tashahhud-posture_3297370.htm" }
+  - { fichier: "photos/nouvel-an.jpg", sujet: "Nouvel an de l'Hégire", auteur: "Magnific", site: Magnific, url: "https://www.magnific.com/free-photo/close-up-islamic-new-year-concept_9259636.htm" }
+  - { fichier: "photos/enfant-doua.jpg", sujet: "Enfant faisant une invocation", auteur: "rawpixel.com", site: Magnific, url: "https://www.magnific.com/free-photo/muslim-boy-learning-how-make-dua-allah_2895105.htm" }
