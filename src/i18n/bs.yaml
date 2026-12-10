@@ -137,7 +137,7 @@ home:
     memberTitle: Postanite član
     memberText: Članovi održavaju udruženje i glasaju na skupštini. Preuzmite pristupnicu i pošaljite je e-mailom ili je predajte u džamiji.
     donateTitle: Donirajte
-    donateText: Donacije finansiraju održavanje džamije, nastavu i humanitarne aktivnosti. Samo bankovnom uplatom.
+    donateText: Donacije finansiraju održavanje džamije, nastavu i humanitarne aktivnosti. Online karticom (SumUp) ili bankovnom uplatom.
   news:
     kicker: Budite informisani
     title: Pratite život centra
@@ -211,6 +211,7 @@ jardin:
 
 # Izmjene od 10. decembra: lokalna namaska vremena, članstvo, upravni odbor
 afnane:
+  donEnLigne: "Donirajte online (SumUp)"
   jumua: Džuma
   pdfTitle: Namaska vremena za mjesec (PDF)
   pdfLead: Jedan dokument po mjesecu, za preuzimanje ili štampanje.

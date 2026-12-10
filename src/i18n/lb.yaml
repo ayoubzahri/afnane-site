@@ -137,7 +137,7 @@ home:
     memberTitle: Member ginn
     memberText: D'Membere halen d'ASBL um Liewen a stëmmen op der Generalversammlung of. Luet de Formulaire erof a schéckt en per E-Mail oder gitt en an der Moschee of.
     donateTitle: En Don maachen
-    donateText: D'Donë finanzéieren den Ënnerhalt vun der Moschee, den Unterrecht an d'Solidaritéitsaktiounen. Nëmme per Iwwerweisung.
+    donateText: D'Donë finanzéieren den Ënnerhalt vun der Moschee, den Unterrecht an d'Solidaritéitsaktiounen. Online mat der Kaart (SumUp) oder per Iwwerweisung.
   news:
     kicker: Bleift informéiert
     title: Verfollegt d'Liewen vum Zenter
@@ -211,6 +211,7 @@ jardin:
 
 # Iwweraarbechtung vum 10. Dezember: lokal Gebietszäiten, Memberschaft, Verwaltungsrot
 afnane:
+  donEnLigne: "Online ginn (SumUp)"
   jumua: Jumu'a
   pdfTitle: Gebietszäite vum Mount (PDF)
   pdfLead: Ee Fichier pro Mount, fir erofzelueden oder ze drécken.

@@ -131,11 +131,11 @@ questions:
       bs: Kako mogu donirati?
       lb: Wéi kann ech en Don maachen?
     a:
-      fr: "Par virement bancaire uniquement : l'IBAN, le BIC et un QR code de virement sont sur la page Faire un don. Indiquez la référence demandée."
-      ar: "بالتحويل البنكي فقط: رقم IBAN ورمز BIC ورمز QR للتحويل موجودة في صفحة التبرّع. يُرجى ذكر المرجع المطلوب."
-      en: "By bank transfer only: the IBAN, BIC and a transfer QR code are on the Donate page. Please include the requested reference."
-      bs: "Isključivo bankovnom uplatom: IBAN, BIC i QR kod za uplatu nalaze se na stranici Donirajte. Navedite traženu svrhu uplate."
-      lb: "Nëmme per Bankiwwerweisung: IBAN, BIC an e QR-Code fir d'Iwwerweisung stinn op der Säit En Don maachen. Gitt w.e.g. d'Referenz un."
+      fr: "En ligne par carte avec le bouton « Faire un don » (SumUp), ou par virement : l'IBAN et le BIC sont sur la page Faire un don. Indiquez la référence demandée."
+      ar: "عبر الإنترنت بالبطاقة من خلال زر «تبرّع» (SumUp)، أو بالتحويل البنكي: رقم IBAN ورمز BIC موجودان في صفحة التبرّع. يُرجى ذكر المرجع المطلوب."
+      en: "Online by card with the Donate button (SumUp), or by bank transfer: the IBAN and BIC are on the Donate page. Please include the requested reference."
+      bs: "Online karticom putem dugmeta Donirajte (SumUp) ili bankovnom uplatom: IBAN i BIC nalaze se na stranici Donirajte. Navedite traženu svrhu uplate."
+      lb: "Online mat der Kaart iwwer de Knäppchen En Don maachen (SumUp), oder per Bankiwwerweisung: IBAN a BIC stinn op der Säit En Don maachen. Gitt w.e.g. d'Referenz un."
   - theme: dons
     q:
       fr: Mon don est-il déductible des impôts ?

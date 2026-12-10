@@ -1,6 +1,6 @@
 ---
 title: "En Don maachen"
-intro: "Är Donen halen d'Moschee um Liewen. Si ginn ausschliisslech per Bankiwwerweisung gemaach."
+intro: "Är Donen halen d'Moschee um Liewen. Gitt online mat der Kaart (SumUp) oder per Bankiwwerweisung."
 ---
 
 ## Wat Är Done finanzéieren
