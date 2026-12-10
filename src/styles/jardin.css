@@ -173,84 +173,12 @@ html[lang="ar"] .j-hero h1 { line-height: 1.45; letter-spacing: 0; max-width: 14
   .j-hero-actions .btn { min-width: 0; }
 }
 
-/* ---------- Horaires : l'arc du cadran, sur charbon ---------- */
+/* ---------- Horaires : widget officiel Mawaqit, sur charbon ---------- */
 .j-horaires { position: relative; isolation: isolate; padding-block: clamp(4rem, 8vw, 6.5rem); background: var(--champ-2); color: var(--champ-texte); }
 .j-horaires::before { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: 0.025; mix-blend-mode: screen; pointer-events: none; z-index: -1; }
-.j-horaires .j-unwan-medaillon, .j-horaires .j-unwan-filet { color: var(--or); }
-.j-horaires .j-unwan-ar { color: var(--or); }
-.j-horaires .j-unwan h2 { color: var(--or-clair); }
 .j-horaires .lien { color: var(--or-clair); border-color: var(--filet-or); }
-.j-horaires-tige { position: absolute; inset-inline-start: max(0.5rem, calc((100vw - 1240px) / 2 - 90px)); top: 0; width: 80px; height: 72%; color: var(--or); opacity: 0.8; pointer-events: none; }
-[dir="rtl"] .j-horaires-tige { transform: scaleX(-1); }
-.j-cadran { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-areas: "arc ciel" "frise frise" "source source"; gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.j-arc-fig { grid-area: arc; position: relative; margin: 0; }
-.j-arc { display: block; width: 100%; height: auto; overflow: visible; direction: ltr; }
-.j-arc .fond-arc { stroke: var(--filet-or); }
-.j-arc .parcouru { stroke: var(--or); }
-.j-arc .horizon { stroke: var(--gris-pierre); opacity: 0.45; }
-.j-arc .point { fill: var(--champ-2); stroke: var(--or-clair); stroke-width: 2; }
-.j-arc .point.passe { fill: var(--or); stroke: var(--or); }
-.j-arc .point.prochain { fill: var(--or-vif); stroke: var(--or-vif); }
-.j-arc .halo { fill: var(--or-vif); opacity: 0.22; }
-.j-arc .trait { stroke: var(--gris-pierre); stroke-width: 2; }
-.j-arc text { paint-order: stroke; stroke: var(--champ-2); stroke-width: 6px; stroke-linejoin: round; }
-.j-arc .nom { fill: var(--champagne); font: 500 19px/1 var(--police-latin); }
-.j-arc .heure { fill: var(--or-clair); font: 500 20px/1 var(--police-latin); font-variant-numeric: tabular-nums; }
-.j-arc .heure.prochain { fill: var(--or-vif); }
-html[lang="ar"] .j-arc .nom { font: 700 20px/1 var(--police-arabe); }
-.j-arc .nom.prochain { fill: var(--or-vif); }
-.j-arc .soleil { fill: var(--champagne); stroke: var(--or-vif); stroke-width: 1.5; }
-.j-arc .soleil-halo { fill: var(--or-clair); opacity: 0.2; }
-.j-prochaine { position: absolute; inset-inline: 22%; bottom: 4%; display: grid; justify-items: center; text-align: center; margin: 0; }
-.j-prochaine span { color: var(--gris-pierre); font-size: 0.9rem; }
-.j-prochaine b { font: 600 clamp(2rem, 4.2vw, 3.2rem) / 1.15 var(--police-latin); color: var(--or-clair); letter-spacing: -0.02em; }
-html[lang="ar"] .j-prochaine b { font-family: var(--police-arabe-titre); line-height: 1.5; letter-spacing: 0; font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
-.j-prochaine [data-dans] { font-size: 1.05rem; color: var(--champagne); font-variant-numeric: tabular-nums; }
-.j-ciel { grid-area: ciel; display: grid; gap: 0.9rem; justify-items: start; padding: 1.6rem; border: 1px solid var(--filet-or); position: relative; }
-.j-ciel::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--filet-or); pointer-events: none; }
-.j-ciel p { margin: 0; }
-.j-lune { width: 64px; height: 64px; }
-.j-lune .disque { fill: var(--noir); stroke: var(--filet-or); }
-.j-lune .eclaire { fill: var(--or-clair); }
-.j-hijri { font-size: 1.35rem; font-weight: 500; line-height: 1.3; color: var(--or-clair); }
-html[lang="ar"] .j-hijri { font-family: var(--police-arabe-titre); line-height: 1.6; }
-.j-hijri-ar { font-family: var(--police-arabe); font-size: 1.15rem; line-height: 1.7; color: var(--or); }
-.j-greg, .j-lune-txt { color: var(--gris-pierre); font-size: 0.92rem; }
-.j-ciel .k-col { margin-top: 0.4rem; }
-.j-chiffres { min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid var(--filet-or); background: none; color: var(--champagne); font: inherit; font-size: 0.95rem; cursor: pointer; }
-.j-chiffres:hover { border-color: var(--or-vif); }
-.j-frise-prieres { grid-area: frise; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--filet-or); }
-.j-frise-prieres li { position: relative; display: grid; gap: 0.1rem; justify-items: center; padding: 1.1rem 0.4rem; text-align: center; }
-.j-frise-prieres li + li { border-inline-start: 1px solid var(--filet-or); }
-.j-frise-prieres .n { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne); }
-html[lang="ar"] .j-frise-prieres .n { font: 700 1.05rem / 1.6 var(--police-arabe); letter-spacing: 0; text-transform: none; }
-.j-frise-prieres .r { font-family: var(--police-arabe); font-size: 0.95rem; color: var(--or); line-height: 1.5; }
-.j-frise-prieres time { font-size: 1.75rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--champagne); }
-.j-frise-prieres li.chourouq time { color: var(--or-clair); font-weight: 400; }
-.j-frise-prieres li.prochaine { background: rgba(179, 139, 81, 0.1); }
-.j-frise-prieres li.prochaine::before { content: ""; position: absolute; inset: -1px 18% auto; height: 2px; background: var(--or-vif); }
-.j-frise-prieres li.prochaine :is(.n, time) { color: var(--or-clair); }
-.j-source { grid-area: source; margin: 0; font-size: 0.85rem; color: var(--gris-pierre); }
-.j-source a { color: inherit; }
 .j-horaires .mawaqit { border-color: var(--filet-or); background: var(--noir); }
 .j-horaires .mawaqit-note, .j-horaires .mawaqit-note a { color: var(--gris-pierre); }
-@media (max-width: 900px) {
-  .j-cadran { grid-template-columns: minmax(0, 1fr); grid-template-areas: "arc" "frise" "ciel" "source"; }
-}
-/* Mobile : l'arc devient une frise verticale */
-@media (max-width: 640px) {
-  .j-arc { display: none; }
-  .j-prochaine { position: static; padding: 1.4rem 0 0.4rem; border-top: 1px solid var(--filet-or); }
-  .j-frise-prieres { grid-template-columns: minmax(0, 1fr); border-block: 0; border-inline-start: 1px solid var(--or); margin-inline-start: 0.6rem; }
-  .j-frise-prieres li { grid-template-columns: minmax(0, 1fr) auto; justify-items: start; text-align: start; padding-block: 0.9rem; padding-inline: 1.4rem 0; border-bottom: 1px solid var(--filet-or); }
-  .j-frise-prieres li + li { border-inline-start: 0; }
-  .j-frise-prieres li::after { content: ""; position: absolute; inset-inline-start: -7px; top: 50%; width: 12px; height: 12px; margin-top: -6px; rotate: 45deg; background: var(--charbon); border: 1px solid var(--or); }
-  .j-frise-prieres li.prochaine::after { background: var(--or-vif); border-color: var(--or-vif); }
-  .j-frise-prieres li.prochaine::before { inset-block: 0; inset-inline: 0 auto; width: 2px; height: auto; }
-  .j-frise-prieres .r { grid-column: 1; grid-row: 2; }
-  .j-frise-prieres time { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-  .j-horaires-tige { display: none; }
-}
 [dir="rtl"] .j-lumiere { --lumiere-x: 32%; }
 @media (max-width: 640px) { .j-hero-verset { inset-inline: 10%; bottom: 7%; } }
 
@@ -323,13 +251,8 @@ html[lang="ar"] .mushaf-glose cite { letter-spacing: 0; font-size: 0.9rem; }
 .page-filet { display: block; height: 5px; margin: 1.4rem 0 1.2rem; border-block: 1px solid var(--or); opacity: 0.6; max-width: 520px; }
 @media (max-width: 760px) { .rosace-piliers { max-width: 380px; } }
 
-/* Page « Horaires de prière » : le cadran pleine largeur dans le corps de page. */
-.page-body > .prayer-full:has(.j-horaires) { max-width: none; }
-.prayer-full .j-horaires { margin-block: 2.5rem; padding-block: clamp(2.5rem, 5vw, 4rem); outline: 1px solid color-mix(in srgb, var(--or) 35%, transparent); outline-offset: -12px; }
-.prayer-full .j-horaires > .container { max-width: none; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
 
 /* Téléphone et tablette (vérification du 10 déc.) */
-@media (max-width: 1240px) { .j-horaires-tige { display: none; } }
 .page-unwan h1, .j-unwan h2 { overflow-wrap: break-word; hyphens: auto; min-width: 0; }
 .page-unwan { min-width: 0; }
 @media (max-width: 480px) {
@@ -348,3 +271,11 @@ main > *, .site-footer, .page-hero { overflow-x: hidden; }
   html, body { overflow-x: clip; }
   main > *, .site-footer, .page-hero { overflow-x: clip; }
 }
+
+/* Horaires : widget officiel Mawaqit, sans arc ni étoile (10 déc. soir) */
+.j-horaires-tete { margin-bottom: 2.2rem; }
+.j-horaires-tete h2 { margin: 0; color: var(--or-clair); }
+.j-horaires-ar { margin: 0 0 0.4rem; color: var(--or); font-family: var(--police-arabe); font-size: 1.05rem; }
+.j-horaires-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 0.35fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; }
+.j-horaires .mawaqit iframe { height: 520px; }
+@media (max-width: 760px) { .j-horaires-grille { grid-template-columns: minmax(0, 1fr); } .j-horaires .mawaqit iframe { height: 600px; } }
