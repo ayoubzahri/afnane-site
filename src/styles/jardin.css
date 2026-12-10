@@ -296,3 +296,4 @@ html[lang="ar"] .member-banque dt { letter-spacing: 0; font-size: 0.9rem; }
 
 /* Carte don sans QR : hauteur du contenu */
 .sepa { align-self: start; }
+.titulaire-adresse { display: block; margin-top: 0.25rem; font-size: 0.85em; font-weight: 400; opacity: 0.75; }

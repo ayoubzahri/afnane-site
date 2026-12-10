@@ -8,7 +8,7 @@ const b = reglages().banque;
 ---
 <div class="bank">
   <dl class="bank-details">
-    <div><dt>{t.ui.holder}</dt><dd>{b.titulaire}</dd></div>
+    <div><dt>{t.ui.holder}</dt><dd>{b.titulaire}{b.adresse && <small class="titulaire-adresse">{b.adresse}</small>}</dd></div>
     <div><dt>{t.ui.iban}</dt><dd class="iban" dir="ltr">{b.iban}</dd></div>
     <div><dt>{t.ui.bic}</dt><dd dir="ltr">{b.bic}</dd></div>
     <div><dt>{t.ui.reference}</dt><dd>{b.reference}</dd></div>

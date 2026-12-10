@@ -92,7 +92,7 @@ const programmes = [
           </div>
           <div class="sepa-body">
             <dl>
-              <div class="field"><dt>{t.ui.holder}</dt><dd>{b.titulaire}</dd></div>
+              <div class="field"><dt>{t.ui.holder}</dt><dd>{b.titulaire}{b.adresse && <small class="titulaire-adresse">{b.adresse}</small>}</dd></div>
               {b.banque && <div class="field"><dt>{af.bank}</dt><dd>{b.banque}</dd></div>}
               <div class="field iban"><dt>{t.ui.iban}</dt><dd dir="ltr" data-iban>{b.iban}</dd></div>
               <div class="field-pair">

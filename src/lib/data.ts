@@ -34,7 +34,7 @@ export interface Reglages {
   jumua_ete?: string;
   /** Paiement en ligne (SumUp) pour le bouton « Faire un don » */
   don_en_ligne: string;
-  banque: { titulaire: string; banque?: string; iban: string; bic: string; reference: string };
+  banque: { titulaire: string; adresse?: string; banque?: string; iban: string; bic: string; reference: string };
   legal: { rcs: string; siege: string; responsable: string; hebergeur: string };
   langues: Partial<Record<Locale, boolean>>;
   slider: string[];

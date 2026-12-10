@@ -31,9 +31,10 @@ jumua_ete: "" # vide = même heure toute l'année (Asmae, 10 déc.)
 don_en_ligne: https://pay.sumup.com/r/s/QQM0IP0N
 
 banque:
-  titulaire: Centre islamique et culturel Afnane ASBL
+  titulaire: Centre islamique et culturel de Differdange - Afnane # libellé exact du compte (Asmae, 10 déc.)
+  adresse: 41 rue J-F Kennedy, L-4599 Differdange, Luxembourg
   banque: Post Luxembourg
-  iban: LU75 1111 7048 5048 0000 # fiche d'adhésion du centre
+  iban: LU75 1111 7048 5048 0000 # confirmé par Asmae le 10 déc.
   bic: CCPLLULL
   reference: Don Afnane
 
