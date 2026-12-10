@@ -338,3 +338,13 @@ html[lang="ar"] .mushaf-glose cite { letter-spacing: 0; font-size: 0.9rem; }
   .mushaf-page { padding-inline: 1.9rem; }
   .mushaf-texte { font-size: 1.3rem; text-align: center; }
 }
+
+/* Aucun ornement ne doit élargir la page (Safari iOS laisse glisser la page latéralement
+   s'il reste quelque chose à droite ou, en arabe, à gauche). Chaque bande coupe ce qui
+   dépasse de ses bords ; « clip » ne casse pas les éléments collants, « hidden » en repli. */
+html, body { overflow-x: hidden; overscroll-behavior-x: none; }
+main > *, .site-footer, .page-hero { overflow-x: hidden; }
+@supports (overflow-x: clip) {
+  html, body { overflow-x: clip; }
+  main > *, .site-footer, .page-hero { overflow-x: clip; }
+}
