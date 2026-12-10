@@ -141,13 +141,14 @@ html[lang="ar"] .badges > li { letter-spacing: 0; font-size: 0.88rem; text-trans
 @media (max-width: 940px) {
   .menu-toggle { display: grid; }
   .header-actions { margin-inline-start: auto; }
-  .main-nav { position: fixed; inset: var(--mast-h) 0 0; margin: 0; padding: 1rem 1.5rem 3rem; overflow-y: auto; background: var(--noir); border-top: 1px solid var(--filet-or); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), visibility 0.5s; }
-  .main-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+  .main-nav { position: fixed; inset: var(--mast-h) 0 0; margin: 0; padding: 1rem 1.5rem 3rem; overflow-y: auto; background: var(--noir); border-top: 1px solid var(--filet-or); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), visibility 0.5s; pointer-events: none; }
+  .main-nav.is-open { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  /* Menu fermé : rien ne doit capter les taps (les sous-menus héritaient de visibility: visible et bloquaient toute la page) */
   .main-nav > ul { flex-direction: column; gap: 0; }
   .main-nav > ul > li { border-bottom: 1px solid var(--filet-or); }
   .main-nav > ul > li > a { padding: 1rem 0; font-size: 1.1rem; }
   .main-nav > ul > li > a::after { display: none; }
-  .submenu { position: static; min-width: 0; padding: 0 0 0.8rem; border: 0; opacity: 1; visibility: visible; transform: none; background: none; }
+  .submenu { position: static; min-width: 0; padding: 0 0 0.8rem; border: 0; opacity: 1; visibility: inherit; transform: none; background: none; }
   .submenu a { padding: 0.45rem 1rem; }
 }
 @media (max-width: 640px) {

@@ -1,6 +1,7 @@
 ---
 title: "Maqraat Afnane – Koranschoul"
 intro: "D'Maqraat Afnane ass d'Koranschoul vum Zenter: Kanner léieren de Koran liesen a memoriséieren, an erwuesse Männer reciteieren a klenge Gruppen."
+action: { label: "Aschreiwen: Formulaire (PDF)", href: "/documents/education/inscription-ecole.pdf" }
 ---
 
 ## Fir Kanner
