@@ -91,7 +91,7 @@
 
 /* Rosace : se dessine puis tourne imperceptiblement */
 .j-rosace { width: 100%; height: auto; color: var(--or-texte); }
-.j-rosace .j-tourne { transform-origin: 50% 50%; transform-box: view-box; }
+.j-rosace .j-tourne { transform-origin: 0 0; transform-box: view-box; /* viewBox centré sur 0,0 */ }
 @media (prefers-reduced-motion: no-preference) {
   .j-rosace .j-tourne { animation: j-tourne 240s linear infinite; }
 }
@@ -162,7 +162,7 @@ html[lang="ar"] .j-hero h1 { line-height: 1.45; letter-spacing: 0; max-width: 14
 @keyframes j-eclot { from { opacity: 0; transform: scale(0.15); } }
 @keyframes j-monte { from { opacity: 0; translate: 0 16px; } }
 
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   .j-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mihrab mihrab" "texte actions"; }
   .j-hero-scene { justify-self: center; width: min(62vw, 420px); }
 }
@@ -257,6 +257,7 @@ html[lang="ar"] .j-frise-prieres .n { font: 700 1.05rem / 1.6 var(--police-arabe
 /* ---------- Accueil, suite : mission, école, don, accès ---------- */
 /* Mission : rosace à douze branches, les quatre piliers posés aux points cardinaux */
 .mission { grid-template-columns: 42fr 58fr; }
+@media (max-width: 900px) { .mission { grid-template-columns: minmax(0, 1fr); } .rosace-piliers { order: 2; } }
 .rosace-piliers { position: relative; aspect-ratio: 1; max-width: 480px; width: 100%; justify-self: center; display: grid; place-items: center; }
 .rosace-piliers .j-rosace { width: 74%; color: var(--or-texte); }
 .pilier { position: absolute; min-height: 44px; padding: 0.45rem 1.1rem; border: 1px solid var(--ligne); background: var(--fond); color: var(--texte); font: 500 0.9rem/1.2 var(--police-latin); cursor: pointer; transition: border-color 0.4s, background-color 0.4s, color 0.4s; }
@@ -326,3 +327,14 @@ html[lang="ar"] .mushaf-glose cite { letter-spacing: 0; font-size: 0.9rem; }
 .page-body > .prayer-full:has(.j-horaires) { max-width: none; }
 .prayer-full .j-horaires { margin-block: 2.5rem; padding-block: clamp(2.5rem, 5vw, 4rem); outline: 1px solid color-mix(in srgb, var(--or) 35%, transparent); outline-offset: -12px; }
 .prayer-full .j-horaires > .container { max-width: none; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+
+/* Téléphone et tablette (vérification du 10 déc.) */
+@media (max-width: 1240px) { .j-horaires-tige { display: none; } }
+.page-unwan h1, .j-unwan h2 { overflow-wrap: break-word; hyphens: auto; min-width: 0; }
+.page-unwan { min-width: 0; }
+@media (max-width: 480px) {
+  .page-unwan h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+  .page-unwan .j-unwan-medaillon { width: 44px; height: 44px; }
+  .mushaf-page { padding-inline: 1.9rem; }
+  .mushaf-texte { font-size: 1.3rem; text-align: center; }
+}
