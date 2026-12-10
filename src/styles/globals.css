@@ -690,16 +690,87 @@ a:hover .text-link svg {
   }
 }
 
-/* ---------- Accueil : en-tête de page ---------- */
+/* ---------- Accueil : photo pleine largeur ----------
+   Cahier des charges : photo sur toute la largeur, voile noir #0F0E0C à 60 %, texte clair.
+   Même rendu de jour comme de nuit : la photo garde la vedette. */
 .hero {
-  background: var(--fond);
-  padding-block: clamp(2.5rem, 6vw, 4.5rem) 0;
+  --noir: #0f0e0c;
+  --clair: #f6f1e7;
+  --clair-2: rgba(246, 241, 231, 0.82);
+  --or-vif: #d9b77c;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(560px, 86svh, 820px);
+  padding-block: calc(var(--header-h) * 0.5) clamp(6.5rem, 11vw, 8.5rem);
+  background: var(--noir);
+  color: var(--clair);
+  overflow: hidden;
 }
-.hero-grid {
+.hero-picture {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.hero-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1.2s ease,
+    transform 7s linear;
+}
+.hero-picture img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Le voile : 60 % partout, plus dense côté texte et en bas pour la lisibilité */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero::before {
+  background: rgba(15, 14, 12, 0.6);
+}
+.hero::after {
+  background:
+    linear-gradient(to top, rgba(15, 14, 12, 0.85), rgba(15, 14, 12, 0) 55%),
+    linear-gradient(to right, rgba(15, 14, 12, 0.55), rgba(15, 14, 12, 0) 65%);
+}
+[dir="rtl"] .hero::after {
+  background:
+    linear-gradient(to top, rgba(15, 14, 12, 0.85), rgba(15, 14, 12, 0) 55%),
+    linear-gradient(to left, rgba(15, 14, 12, 0.55), rgba(15, 14, 12, 0) 65%);
+}
+/* Sans photo : trame de zellige dorée et logo clair */
+.hero-picture .hero-pattern {
+  position: absolute;
+  inset: 0;
+  color: var(--or-vif);
+  opacity: 0.18;
+}
+.hero-picture .hero-logo {
+  position: absolute;
+  inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
+  place-items: center end;
+  padding-inline-end: 10%;
+}
+.hero-picture .hero-logo img {
+  position: static;
+  opacity: 0.9;
+  transform: none;
+  width: min(22vw, 220px);
+  height: auto;
 }
 .hero-copy {
   display: grid;
@@ -709,78 +780,167 @@ a:hover .text-link svg {
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 0.5s,
-    visibility 0.5s;
+    opacity 0.6s,
+    visibility 0.6s;
 }
 .hero-slide.is-active {
   opacity: 1;
   visibility: visible;
 }
 .hero-place {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin: 0 0 1rem;
-  font-size: 0.95rem;
-  color: var(--texte-2);
+  gap: 0.45rem;
+  margin: 0 0 1.75rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+  font-size: 0.9rem;
+  color: var(--clair);
+  background: rgba(246, 241, 231, 0.1);
+  border: 1px solid rgba(246, 241, 231, 0.22);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
 }
 .hero-place svg {
-  color: var(--or-texte);
+  color: var(--or-vif);
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.9rem;
+  color: var(--or-vif);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero-kicker::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+}
+html[lang="ar"] .hero-kicker {
+  letter-spacing: 0;
+  font-size: 1rem;
 }
 .hero-title {
-  font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+  font-size: clamp(2.4rem, 5.6vw, 4.4rem);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin: 0 0 1rem;
-  max-width: 15ch;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.1rem;
+  max-width: 16ch;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
 }
 .hero-text {
-  font-size: 1.15rem;
-  color: var(--texte-2);
-  max-width: 34ch;
-  margin: 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  color: var(--clair-2);
+  max-width: 40ch;
+  margin: 0 0 2rem;
+}
+.hero .btn-primary {
+  background: var(--or-vif);
+  color: var(--noir);
+}
+.hero .btn-primary:hover {
+  background: #fff;
+  color: var(--noir);
+}
+.btn-ghost {
+  background: rgba(246, 241, 231, 0.08);
+  color: var(--clair);
+  border-color: rgba(246, 241, 231, 0.45);
+  backdrop-filter: blur(6px);
+}
+.btn-ghost:hover {
+  background: var(--clair);
+  border-color: var(--clair);
+  color: var(--noir);
 }
 .hero-nav {
   display: flex;
   align-items: center;
-  margin-top: 1.5rem;
-  margin-inline-start: -17px; /* le premier point s'aligne sur le texte */
+  gap: 0.15rem;
+  margin-top: 2.25rem;
+  margin-inline-start: -12px;
 }
 .hero-nav button {
   display: inline-grid;
   place-items: center;
-  width: 44px;
+  min-width: 44px;
   height: 44px;
-  padding: 0;
+  padding: 0 4px;
   background: none;
   border: 0;
+  color: var(--clair);
   cursor: pointer;
 }
+/* Chaque point est un trait ; celui de la photo affichée se remplit en 6 s */
 .hero-nav button span {
+  position: relative;
   display: block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1.5px solid var(--or-texte);
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(246, 241, 231, 0.3);
+  overflow: hidden;
   transition: background-color 0.2s;
 }
-.hero-nav button[aria-current="true"] span {
-  background: var(--or-texte);
-}
 .hero-nav button:hover span {
-  background: var(--or-pale);
+  background: rgba(246, 241, 231, 0.6);
 }
-.hero-nav button[aria-current="true"]:hover span {
-  background: var(--or-texte);
+.hero-nav button span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--or-vif);
+  transform: scaleX(0);
+  transform-origin: left;
 }
-/* Flèches précédent / suivant (cahier des charges) ; pointes inversées en arabe */
+[dir="rtl"] .hero-nav button span::after {
+  transform-origin: right;
+}
+.hero-nav button[aria-current="true"] span::after {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.is-paused) .hero-nav button[aria-current="true"] span::after {
+    animation: remplir var(--slide-delay, 6000ms) linear both;
+  }
+}
+@keyframes remplir {
+  from {
+    transform: scaleX(0);
+  }
+}
 .hero-nav .hero-arrow {
-  color: var(--or-texte);
   border-radius: 50%;
+  border: 1px solid rgba(246, 241, 231, 0.3);
+  width: 44px;
+  margin-inline: 0.35rem;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.hero-nav .hero-arrow:first-child {
+  margin-inline-start: 12px;
 }
 .hero-nav .hero-arrow:hover {
-  background: var(--or-pale);
+  background: var(--clair);
+  border-color: var(--clair);
+  color: var(--noir);
+}
+.hero-count {
+  margin-inline-start: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--clair-2);
+  font-variant-numeric: tabular-nums;
+}
+.hero-count b {
+  color: var(--clair);
+  font-weight: 600;
 }
 .hero-arrow .flip,
 [dir="rtl"] .hero-arrow:not(:has(.flip)) svg {
@@ -789,77 +949,34 @@ a:hover .text-link svg {
 [dir="rtl"] .hero-arrow .flip {
   transform: none;
 }
-/* La photo d'accueil prend la forme de l'arc du logo */
-.hero-picture {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  width: min(100%, 440px);
-  justify-self: end;
-  border-radius: 999px 999px var(--rayon) var(--rayon);
-  overflow: hidden;
-  background: var(--fond-2);
-}
-.hero-picture img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-.hero-picture img.is-active {
-  opacity: 1;
-}
-/* Sans photo : le logo du centre, posé sur une trame de zellige très légère */
-.hero-picture .hero-pattern {
-  position: absolute;
-  inset: 0;
-  color: var(--or);
-  opacity: 0.22;
-}
-.hero-picture .hero-logo {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-.hero-picture .hero-logo img {
-  position: static;
-  opacity: 1;
-  width: 38%;
-  height: auto;
-}
-@media (max-width: 860px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 760px) {
+  .hero {
+    min-height: clamp(520px, 82svh, 700px);
+    padding-bottom: 7.5rem;
   }
-  .hero-picture {
-    order: -1;
-    aspect-ratio: 16 / 10;
-    max-height: none;
-    border-radius: 200px 200px var(--rayon) var(--rayon);
+  .hero::after {
+    background: linear-gradient(to top, rgba(15, 14, 12, 0.9), rgba(15, 14, 12, 0.1) 70%);
   }
-  .hero-picture .hero-logo img {
-    width: 22%;
+  .hero-picture .hero-logo {
+    place-items: start center;
+    padding: 12% 0 0;
+  }
+  .hero-nav button span {
+    width: 24px;
+  }
+  .hero-count {
+    display: none;
   }
 }
 @media (max-width: 560px) {
-  .hero-picture {
-    border-radius: 120px 120px var(--rayon) var(--rayon);
-  }
   .hero .btn {
     flex: 1 1 100%;
   }
 }
 /* Entrée unique au chargement */
 @media (prefers-reduced-motion: no-preference) {
-  .hero[data-enter] .hero-copy,
-  .hero[data-enter] .hero-picture {
-    animation: entree 0.6s var(--ease) both;
-  }
-  .hero[data-enter] .hero-picture {
-    animation-delay: 0.1s;
+  .hero[data-enter] .hero-inner {
+    animation: entree 0.8s var(--ease) both;
   }
 }
 @keyframes entree {
@@ -869,9 +986,12 @@ a:hover .text-link svg {
   }
 }
 
-/* Les quatre liens utiles, juste sous l'accueil */
+/* Les quatre liens utiles, posés à cheval sur la photo d'accueil */
 .quick-links {
-  padding-block: clamp(2rem, 4vw, 3rem) clamp(2.5rem, 5vw, 3.5rem);
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-4.5rem, -6vw, -3.5rem);
+  padding-block: 0 clamp(2.5rem, 5vw, 3.5rem);
 }
 .quick-links ul {
   display: grid;
@@ -881,7 +1001,14 @@ a:hover .text-link svg {
   list-style: none;
   background: var(--carte);
   border: 1px solid var(--ligne);
-  border-radius: var(--rayon);
+  border-radius: calc(var(--rayon) + 4px);
+  box-shadow:
+    0 1px 2px rgba(29, 26, 22, 0.04),
+    0 18px 40px -18px rgba(29, 26, 22, 0.28);
+  overflow: hidden;
+}
+:root[data-theme="nuit"] .quick-links ul {
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
 }
 .quick-links li + li {
   border-inline-start: 1px solid var(--ligne);
@@ -889,18 +1016,30 @@ a:hover .text-link svg {
 .quick-links a {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 76px;
+  gap: 0.9rem;
+  min-height: 96px;
   height: 100%;
-  padding: 0.9rem 1.25rem;
+  padding: 1.1rem 1.4rem;
   color: var(--texte);
   text-decoration: none;
   font-weight: 500;
   line-height: 1.3;
+  transition: background-color 0.2s;
 }
 .quick-links a > svg:first-child {
   flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 11px;
+  border-radius: 50%;
   color: var(--or-texte);
+  background: var(--or-pale);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.quick-links a:hover > svg:first-child {
+  background: var(--or);
+  color: var(--sur-or);
 }
 .quick-links .quick-arrow {
   margin-inline-start: auto;
@@ -909,7 +1048,7 @@ a:hover .text-link svg {
   transition: transform 0.2s var(--ease);
 }
 .quick-links a:hover {
-  background: var(--fond-2);
+  background: var(--fond);
 }
 .quick-links a:hover .quick-arrow {
   transform: translateX(3px);
@@ -930,9 +1069,16 @@ a:hover .text-link svg {
 }
 @media (max-width: 480px) {
   .quick-links a {
-    padding: 0.8rem 0.9rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 104px;
+    padding: 0.9rem;
     gap: 0.55rem;
     font-size: 0.95rem;
+  }
+  .quick-links a > svg:first-child {
+    padding: 9px;
   }
   .quick-links .quick-arrow {
     display: none;
@@ -988,6 +1134,116 @@ a:hover .text-link svg {
   padding: 0.5rem 1rem;
   border-top: 1px solid var(--ligne);
   background: var(--carte);
+}
+
+/* ---------- Horaires sur fond noir (cahier des charges : #0F0E0C) ---------- */
+.prayer-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0f0e0c;
+  color: #f6f1e7;
+  border-top: 0 !important;
+}
+.prayer-band .prayer-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #d9b77c;
+  opacity: 0.07;
+  -webkit-mask-image: linear-gradient(to right, #000, transparent 70%);
+  mask-image: linear-gradient(to right, #000, transparent 70%);
+}
+[dir="rtl"] .prayer-band .prayer-pattern {
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 70%);
+  mask-image: linear-gradient(to left, #000, transparent 70%);
+}
+.prayer-band h2 {
+  color: #fff;
+}
+.prayer-band .date-line {
+  color: rgba(246, 241, 231, 0.75);
+}
+.prayer-band .date-line [data-date="hijri"] {
+  color: #d9b77c;
+}
+.prayer-band .text-link {
+  color: #f6f1e7;
+}
+.prayer-band .text-link:hover {
+  color: #d9b77c;
+}
+.prayer-band .prayer-frame {
+  border-color: rgba(217, 183, 124, 0.35);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  border-radius: calc(var(--rayon) + 4px);
+}
+.prayer-band + .section {
+  border-top: 0;
+}
+
+/* ---------- Mission avec photo en arc ---------- */
+.mission.has-photo {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+}
+.mission-photo {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  max-width: 420px;
+  border-radius: 999px 999px var(--rayon) var(--rayon);
+  overflow: hidden;
+  outline: 1px solid var(--ligne);
+  outline-offset: 10px;
+}
+.mission-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 900px) {
+  .mission-photo {
+    aspect-ratio: 16 / 10;
+    max-width: none;
+    border-radius: 200px 200px var(--rayon) var(--rayon);
+  }
+}
+@media (max-width: 560px) {
+  .mission-photo {
+    border-radius: 120px 120px var(--rayon) var(--rayon);
+  }
+}
+
+/* ---------- École et maqraa : carte avec photo ---------- */
+.edu-card.has-photo {
+  padding-top: 0;
+  overflow: hidden;
+}
+.edu-card .edu-photo {
+  display: block;
+  width: calc(100% + 2 * clamp(1.5rem, 3vw, 2.25rem));
+  max-width: none;
+  height: 210px;
+  margin-inline: calc(-1 * clamp(1.5rem, 3vw, 2.25rem));
+  margin-bottom: -22px;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.edu-card.has-photo .item-icon {
+  position: relative;
+  box-shadow: 0 0 0 4px var(--carte);
+  background: var(--or);
+  color: var(--sur-or);
+}
+.edu-card.has-photo:hover .edu-photo {
+  transform: scale(1.03);
+}
+
+/* ---------- Dons : le bloc qui compte le plus est souligné d'or ---------- */
+.support-grid > .support-donate {
+  border-top: 3px solid var(--or);
+  box-shadow: 0 24px 48px -32px rgba(29, 26, 22, 0.35);
 }
 
 /* ---------- Mission ---------- */
@@ -1613,9 +1869,28 @@ a:hover .text-link svg {
 }
 
 /* ---------- Pied de page ---------- */
+/* Noir #0F0E0C de jour comme de nuit (cahier des charges) : on y reprend les couleurs du thème nuit. */
 .site-footer {
-  background: var(--fond-2);
-  border-top: 1px solid var(--ligne);
+  --fond: #0f0e0c;
+  --fond-2: #0f0e0c;
+  --carte: #1b1814;
+  --texte: #eee6d5;
+  --texte-2: #b3a999;
+  --ligne: #2c2720;
+  --or: #c9a465;
+  --or-texte: #d9b77c;
+  --or-pale: #2a241c;
+  background: var(--fond);
+  color: var(--texte);
+}
+.site-footer .muted {
+  color: var(--texte-2);
+}
+html:root .site-footer img.logo-jour {
+  display: none;
+}
+html:root .site-footer img.logo-nuit {
+  display: block;
 }
 .site-footer > .zellige-band {
   margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
