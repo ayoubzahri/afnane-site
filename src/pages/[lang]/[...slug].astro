@@ -2,7 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import PageTemplate from "../../components/PageTemplate.astro";
 import Mawaqit from "../../components/Mawaqit.astro";
-import CadranPriere from "../../components/jardin/CadranPriere.astro";
 import Tiles from "../../components/Tiles.astro";
 import FaqList from "../../components/FaqList.astro";
 import AccessMap from "../../components/AccessMap.astro";
@@ -80,7 +79,7 @@ const docsFor: Record<string, string[]> = {
 
     {(cle === "prayer" || cle === "jumua") && (
       <div class="prayer-full">
-        {cle === "prayer" ? <CadranPriere locale={locale} t={t} /> : <Mawaqit locale={locale} title={t.ui.prayerTitle} />}
+        <Mawaqit locale={locale} title={t.ui.prayerTitle} />
         <p><a class="text-link" href={mawaqitPage} rel="noopener" target="_blank">{t.ui.seeOnMawaqit} <Icon name="arrow" size={16} class="flip-rtl" /></a></p>
       </div>
     )}

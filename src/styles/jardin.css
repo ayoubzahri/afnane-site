@@ -279,3 +279,4 @@ main > *, .site-footer, .page-hero { overflow-x: hidden; }
 .j-horaires-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 0.35fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; }
 .j-horaires .mawaqit iframe { height: 520px; }
 @media (max-width: 760px) { .j-horaires-grille { grid-template-columns: minmax(0, 1fr); } .j-horaires .mawaqit iframe { height: 600px; } }
+.widget-mawaqit { display: block; width: 100%; height: 560px; border: 1px solid var(--filet-or); background: var(--noir); }
