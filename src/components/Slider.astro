@@ -1,5 +1,5 @@
 ---
-// Accueil : texte à gauche, photo en forme d'arc à droite (la forme du logo).
+// Accueil : photo pleine largeur sous un voile noir (#0F0E0C, 60 %), texte clair par-dessus (cahier des charges).
 // Les diapositives se succèdent en fondu toutes les 6 s (cahier des charges) ; flèches et points servent de navigation. Pause au survol, au focus, glisser sur
 // mobile, sens inversé en arabe, rien ne bouge en mouvement réduit.
 // Photos : src/assets/slider/slide-1.jpg, slide-2.jpg… converties en WebP (1600 px) à la compilation.
@@ -15,49 +15,52 @@ interface Props { locale: Locale; t: Textes }
 const { locale, t } = Astro.props;
 const slides = t.home.slides;
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/slider/slide-*.{jpg,jpeg,png,webp}", { eager: true });
-const photos: (string | null)[] = await Promise.all(
+type Photo = { src: string; srcset: string } | null;
+const photos: Photo[] = await Promise.all(
   slides.map(async (_, i) => {
     const key = Object.keys(files).find((k) => new RegExp(`/slide-${i + 1}\\.`).test(k));
     if (!key) return null;
-    const img = await getImage({ src: files[key].default, width: 1600, format: "webp", quality: 78 });
-    return img.src;
+    const src = files[key].default;
+    const sizes = [960, 1600, 2200].filter((w) => w <= src.width || w === 960);
+    const imgs = await Promise.all(sizes.map((width) => getImage({ src, width: Math.min(width, src.width), format: "webp", quality: 76 })));
+    return { src: imgs[imgs.length - 1].src, srcset: imgs.map((img, k) => `${img.src} ${Math.min(sizes[k], src.width)}w`).join(", ") };
   }),
 );
 const r = reglages();
 ---
 <section class="hero" data-enter aria-roledescription="carousel" aria-label={t.meta.title}>
-  <div class="container hero-grid">
-    <div class="hero-copy-wrap">
-      <p class="hero-place"><Icon name="pin" size={18} /><bdi>{r.adresse.rue}, {r.adresse.ville}</bdi></p>
-      <div class="hero-copy">
-        {slides.map((slide, i) => (
-          <div class:list={["hero-slide", { "is-active": i === 0 }]} role="group" aria-roledescription={t.ui.slide} aria-label={`${i + 1} / ${slides.length}`} aria-hidden={i !== 0 ? "true" : undefined}>
-            <h2 class="hero-title">{slide.title}</h2>
-            <p class="hero-text">{slide.text}</p>
-            <div class="button-row">
-              <a href={pageHref(locale, slide.href)} class="btn btn-primary" tabindex={i === 0 ? undefined : -1}>{slide.cta}</a>
-              <a href={pageHref(locale, "mosquee/horaires")} class="btn btn-outline" tabindex={i === 0 ? undefined : -1}>{t.nav.prayer}</a>
-            </div>
+  <div class="hero-picture" aria-hidden="true">
+    {photos.some(Boolean) ? (
+      photos.map((p, i) => p && <img src={p.src} srcset={p.srcset} sizes="100vw" alt="" class:list={{ "is-active": i === 0 }} data-index={i} loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} decoding="async" />)
+    ) : (
+      <>
+        <Zellige class="hero-pattern" tile={44} />
+        <span class="hero-logo"><img src={asset("images/logo-sombre.png")} alt="" width="376" height="470" /></span>
+      </>
+    )}
+  </div>
+  <div class="container hero-inner">
+    <p class="hero-place"><Icon name="pin" size={18} /><bdi>{r.adresse.rue}, {r.adresse.ville}</bdi></p>
+    <div class="hero-copy">
+      {slides.map((slide, i) => (
+        <div class:list={["hero-slide", { "is-active": i === 0 }]} role="group" aria-roledescription={t.ui.slide} aria-label={`${i + 1} / ${slides.length}`} aria-hidden={i !== 0 ? "true" : undefined}>
+          {slide.kicker && <p class="hero-kicker">{slide.kicker}</p>}
+          <h2 class="hero-title">{slide.title}</h2>
+          <p class="hero-text">{slide.text}</p>
+          <div class="button-row">
+            <a href={pageHref(locale, slide.href)} class="btn btn-primary" tabindex={i === 0 ? undefined : -1}>{slide.cta}</a>
+            <a href={pageHref(locale, "mosquee/horaires")} class="btn btn-ghost" tabindex={i === 0 ? undefined : -1}>{t.nav.prayer}</a>
           </div>
-        ))}
-      </div>
-      <div class="hero-nav">
-        <button type="button" class="hero-arrow" data-step="-1" aria-label={t.ui.previous}><Icon name="arrow" size={18} class="flip" /></button>
-        {slides.map((slide, i) => (
-          <button type="button" aria-label={`${t.ui.slide} ${i + 1} : ${slide.title}`} aria-current={i === 0 ? "true" : undefined} data-index={i}><span></span></button>
-        ))}
-        <button type="button" class="hero-arrow" data-step="1" aria-label={t.ui.next}><Icon name="arrow" size={18} /></button>
-      </div>
+        </div>
+      ))}
     </div>
-    <div class="hero-picture" aria-hidden="true">
-      {photos.some(Boolean) ? (
-        photos.map((src, i) => src && <img src={src} alt="" class:list={{ "is-active": i === 0 }} data-index={i} />)
-      ) : (
-        <>
-          <Zellige class="hero-pattern" tile={44} />
-          <span class="hero-logo"><img src={asset("images/logo.png")} alt="" width="376" height="470" class="logo-jour" /><img src={asset("images/logo-sombre.png")} alt="" width="376" height="470" class="logo-nuit" /></span>
-        </>
-      )}
+    <div class="hero-nav">
+      <button type="button" class="hero-arrow" data-step="-1" aria-label={t.ui.previous}><Icon name="arrow" size={18} class="flip" /></button>
+      {slides.map((slide, i) => (
+        <button type="button" aria-label={`${t.ui.slide} ${i + 1} : ${slide.title}`} aria-current={i === 0 ? "true" : undefined} data-index={i}><span></span></button>
+      ))}
+      <button type="button" class="hero-arrow" data-step="1" aria-label={t.ui.next}><Icon name="arrow" size={18} /></button>
+      <span class="hero-count" aria-hidden="true" dir="ltr"><b data-count>1</b> / {slides.length}</span>
     </div>
   </div>
 </section>
@@ -91,6 +94,8 @@ const r = reglages();
         k === index ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current");
       });
       photos.forEach((p) => p.classList.toggle("is-active", Number(p.dataset.index) === index));
+      const count = root.querySelector("[data-count]");
+      if (count) count.textContent = String(index + 1);
       schedule();
     };
     tabs.forEach((d) => d.addEventListener("click", () => go(Number(d.dataset.index))));
