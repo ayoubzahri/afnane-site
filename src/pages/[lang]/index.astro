@@ -32,7 +32,7 @@ const bulletin = documentById("bulletin-adhesion");
 const pad = (n: number) => String(n).padStart(2, "0");
 const photoFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/photos/*.{jpg,jpeg,png,webp}", { eager: true });
 const photo = (name: string) => Object.entries(photoFiles).find(([p]) => p.endsWith(`/${name}`))?.[1].default;
-const missionPhoto = photo("plafond-vitraux.jpg");
+const missionPhoto = photo("lune-mosquee.jpg");
 const ecolePhoto = photo("coran.jpg");
 const questions = faq().questions.filter((q) => q.home);
 // Pictogrammes sur mesure, tracés à 1,25 px sur l'arche du logo
