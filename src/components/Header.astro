@@ -12,7 +12,7 @@ const r = reglages();
 const tel = r.telephone.replace(/\s/g, "");
 const isActive = (p: string) => (p === "" ? current === "" : current === p || current.startsWith(p + "/"));
 ---
-<div class="masthead" data-masthead>
+<div class:list={["masthead", { "masthead-over": current === "" }]} data-masthead>
 <div class="topbar">
   <div class="container topbar-inner">
     <p class="topbar-date"><span>{t.kiswa.place}</span> · <b data-today={languages[locale].intl}></b></p>
@@ -26,8 +26,7 @@ const isActive = (p: string) => (p === "" ? current === "" : current === p || cu
 <header class="site-header">
   <div class="container header-inner">
     <a href={pageHref(locale, "")} class="brand" aria-label={t.nav.home}>
-      <img class="logo-jour" src={asset("images/logo.png")} alt="Centre islamique et culturel Afnane" width="47" height="59" />
-      <img class="logo-nuit" src={asset("images/logo-sombre.png")} alt="Centre islamique et culturel Afnane" width="47" height="59" />
+      <img src={asset("images/logo-sombre.png")} alt="Centre islamique et culturel Afnane" width="47" height="59" />
     </a>
     <nav id="main-nav" class="main-nav" aria-label={t.ui.menu}>
       <ul>

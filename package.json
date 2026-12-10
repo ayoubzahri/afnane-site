@@ -8,19 +8,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/mawaqit.mjs && astro build && node scripts/site-size.mjs",
+    "build": "astro build && node scripts/site-size.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "qr": "node scripts/qr.mjs",
-    "fonts": "node scripts/sync-fonts.mjs",
-    "mawaqit": "node scripts/mawaqit.mjs"
+    "fonts": "node scripts/sync-fonts.mjs"
   },
   "dependencies": {
-    "@fontsource/amiri": "^5.3.1",
     "@fontsource/amiri-quran": "^5.3.1",
-    "@fontsource/cormorant-garamond": "^5.3.1",
-    "@fontsource/noto-naskh-arabic": "^5.3.1",
-    "@fontsource/source-serif-4": "^5.3.2",
+    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/tajawal": "^5.3.1",
     "astro": "^7.4.14",
     "leaflet": "^1.9.4",
     "marked": "^18.4.0",

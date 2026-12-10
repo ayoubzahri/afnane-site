@@ -1,12 +1,12 @@
 ---
-// Hero « jardin enluminé » (croquis C validé par Asmae) : aplat de lapis bord à bord, arche de
-// mihrab encadrée d'un alfiz, fenêtre de vélin où le nom « أفنان » s'écrit, deux branches qui
-// poussent de chaque côté (les deux jardins de la sourate Ar-Rahman), lumière de moucharabieh
-// qui glisse sur le fond. Aucune photo. Sans animation, la composition est déjà complète.
+// Hero « Kiswa × jardin » : soie noire bord à bord, arche de mihrab brodée d'or et encadrée d'un
+// alfiz, où l'emblème officiel du centre (أفنان en coufique carré) s'écrit trait par trait, deux
+// branches d'arabesque qui poussent de chaque côté (les deux jardins de la sourate Ar-Rahman),
+// lumière de moucharabieh qui glisse sur le fond. Aucune photo. Sans animation, tout est en place.
 import type { Locale } from "../../lib/i18n";
 import type { Textes } from "../../lib/data";
 import { pageHref } from "../../lib/links";
-import { afnane } from "./calligraphie-afnane";
+import { embleme } from "./embleme";
 import { afnaneVerset } from "../../lib/coran";
 interface Props { locale: Locale; t: Textes }
 const { locale, t } = Astro.props;
@@ -52,7 +52,7 @@ const feuilles = [
         <defs>
           <clipPath id="j-niche-clip"><path d={niche} /></clipPath>
           <pattern id="j-jalousie" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="skewX(-14)">
-            <g fill="none" stroke="#0b1531" stroke-width="4"><path d="M6 6h32v32H6zM22-1l23 23-23 23L-1 22z" /></g>
+            <g fill="none" stroke="#000" stroke-width="4"><path d="M6 6h32v32H6zM22-1l23 23-23 23L-1 22z" /></g>
           </pattern>
         </defs>
         <!-- Alfiz : cadre rectangulaire autour de l'arc, à la manière maghrébine -->
@@ -71,13 +71,14 @@ const feuilles = [
           <use href="#j-etoile" x="290" y="78" width="20" height="20" />
         </g>
         <g class="j-rubrique"><circle cx="106" cy="108" r="5" /><circle cx="494" cy="108" r="5" /></g>
-        <svg x="160" y="250" width="280" height="203" viewBox={afnane.viewBox} role="img" aria-label="أفنان">
-          <g transform={afnane.transform}><path class="j-calligraphie" pathLength="1" d={afnane.d} /></g>
+        <svg class="j-embleme" x="185" y="232" width="230" height="245" viewBox={embleme.viewBox} role="img" aria-label="أفنان">
+          {embleme.pieces.map((d, i) => <path pathLength="1" d={d} fill-rule="evenodd" style={`--d:${(0.2 + i * 0.22).toFixed(2)}s`} />)}
         </svg>
       </svg>
       <p class="j-hero-verset" lang="ar" dir="rtl">﴿{afnaneVerset.texte} ۝٤٨﴾<small lang={locale}>{j.versetRef}</small></p>
     </figure>
     <div class="j-hero-texte">
+      {slide.kicker && <p class="eye">{slide.kicker}</p>}
       <h1 id="hero-titre">{slide.title}</h1>
       <p class="lead">{slide.text}</p>
     </div>
