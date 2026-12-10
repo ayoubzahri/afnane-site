@@ -8,6 +8,7 @@ import AccessMap from "../../components/AccessMap.astro";
 import BankDetails from "../../components/BankDetails.astro";
 import DocumentList from "../../components/DocumentList.astro";
 import Icon from "../../components/Icon.astro";
+import PartnerLogos from "../../components/PartnerLogos.astro";
 import { activites, domaines, reglages, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { asset, mapLinks, pageHref } from "../../lib/links";
@@ -204,10 +205,7 @@ const quick = [
     <div class="container">
       <h2 id="h-affiliations">{h.affiliations.title}</h2>
       <p>{h.affiliations.text}</p>
-      <p class="button-row">
-        <a class="btn btn-outline" href={r.liens.shoura} rel="noopener" target="_blank">shoura.lu</a>
-        <a class="btn btn-outline" href={r.liens.waqf} rel="noopener" target="_blank">waqf.lu</a>
-      </p>
+      <PartnerLogos />
     </div>
   </section>
 </Base>

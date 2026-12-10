@@ -4,6 +4,7 @@ import { menu, reglages, type Textes } from "../lib/data";
 import { asset, pageHref } from "../lib/links";
 import Icon from "./Icon.astro";
 import ZelligeBand from "./ornament/ZelligeBand.astro";
+import PartnerLogos from "./PartnerLogos.astro";
 interface Props { locale: Locale; t: Textes }
 const { locale, t } = Astro.props;
 const r = reglages();
@@ -21,6 +22,7 @@ const infos: [string, string][] = [
     <div class="footer-brand">
       <img src={asset("images/logo.png")} alt="" width="70" height="84" class="footer-logo logo-jour" /><img src={asset("images/logo-sombre.png")} alt="" width="70" height="84" class="footer-logo logo-nuit" />
       <p class="muted">{t.ui.footerTagline}</p>
+      <PartnerLogos size="small" />
     </div>
     <div>
       <h2 class="footer-title">{t.ui.footerVisit}</h2>

@@ -148,3 +148,7 @@ export function page(locale: Locale, adresse: string): Page | null {
     fallback,
   };
 }
+
+// Photos des pages intérieures et crédits (src/data/photos.yaml)
+export interface Credit { fichier: string; sujet: string; auteur: string; site: string; url: string }
+export const photos = () => readYaml<{ pages: Record<string, string>; credits: Credit[] }>("data/photos.yaml");
