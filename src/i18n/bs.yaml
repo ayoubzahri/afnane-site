@@ -22,7 +22,7 @@ nav:
   activities: Aktivnosti i obrazovanje
   ourActivities: Naše aktivnosti
   school: Mekteb
-  maqraa: Maqraa Kur'ana
+  maqraa: "Maqraat Afnane (mekteb)"
   support: Podržite nas
   membership: Postanite član
   donate: Donirajte
@@ -110,7 +110,7 @@ home:
     - kicker: Kur'an
       title: Naučite čitati i učiti Kur'an
       text: Samo za odrasle muškarce, svi nivoi.
-      cta: "Maqraa: prijava"
+      cta: "Maqraat Afnane: prijava"
       href: activites/maqraa
   prayer:
     kicker: Današnja vaktija
@@ -127,7 +127,7 @@ home:
     title: Naše aktivnosti
   education:
     kicker: Obrazovanje
-    title: Mekteb i maqraa
+    title: "Maqraat Afnane – mekteb"
     schoolText: "Za djecu: čitanje i hifz Kur'ana i islamski odgoj, po nivoima."
     maqraaText: "Samo za odrasle muškarce: učenje i tedžvid u malim grupama."
     cta: Kako se prijaviti
@@ -169,7 +169,7 @@ kiswa:
     - [Pristup, Otvoreno za sve]
     - [Za, Mlade]
     - [Za, Sestre]
-  educationLead: Dva programa za prenošenje Kur'ana, od najmlađih do odraslih.
+  educationLead: "Maqraat Afnane, mekteb centra, podučava Kur'an djecu i odrasle muškarce."
   ficheLabels: [Za, Metoda, Nivoi, Jezici]
   fiches:
     - [Djecu, "Čitanje, hifz i islamski odgoj", "Po nivoima, od početnika do naprednih"]
@@ -178,7 +178,7 @@ kiswa:
   verseKicker: Kur'anska inspiracija
   verseCite: "Sura El-Alek, 96:1-5 · prijevod Besim Korkut"
   verseText: "Čitaj, u ime Gospodara tvoga koji stvara, stvara čovjeka od ugruška! Čitaj, plemenit je Gospodar tvoj, koji poučava peru, koji čovjeka poučava onome što ne zna."
-  sepa: SEPA uplata
+  sepa: "SumUp · uplata"
   ibanCopied: IBAN kopiran
   memberSteps:
     - Preuzmite pristupnicu
@@ -211,6 +211,8 @@ jardin:
 
 # Izmjene od 10. decembra: lokalna namaska vremena, članstvo, upravni odbor
 afnane:
+  groupeEnfants: "Djeca"
+  groupeHommes: "Odrasli muškarci"
   donEnLigne: "Donirajte online (SumUp)"
   jumua: Džuma
   pdfTitle: Namaska vremena za mjesec (PDF)

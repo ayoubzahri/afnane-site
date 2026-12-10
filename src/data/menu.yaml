@@ -23,7 +23,7 @@ principal:
     adresse: activites
     sous_pages:
       - { cle: ourActivities, adresse: activites/nos-activites }
-      - { cle: school, adresse: activites/ecole-coranique }
+      - { cle: school, adresse: activites/ecole-coranique, masquee: true } # fusionnée avec la Maqraat Afnane (Asmae, 10 déc.)
       - { cle: maqraa, adresse: activites/maqraa }
   - cle: support
     adresse: nous-soutenir

@@ -300,3 +300,32 @@ html[lang="ar"] .member-banque dt { letter-spacing: 0; font-size: 0.9rem; }
 /* Logo officiel de la Maqraat Afnane, tel quel (aucun filtre) */
 .logo-maqraa { display: block; width: 120px; height: auto; margin: 0 0 1.2rem; }
 .logo-maqraa-page { width: min(220px, 60%); margin: 2rem 0; }
+.edu-lead { display: flex; align-items: center; gap: 1.5rem; }
+.edu-lead .logo-maqraa { flex: none; width: 110px; margin: 0; }
+
+/* Boutons « Copier l'IBAN » lisibles (demande d'Asmae) : contraste franc sur clair comme sur sombre */
+.btn-copie { display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; color: var(--noir); border: 1px solid var(--noir); }
+.btn-copie:hover { background: var(--noir); color: var(--champagne); }
+.btn-copie-sombre { color: var(--champagne); border-color: var(--or-vif); }
+.btn-copie-sombre:hover { background: var(--champagne); color: var(--noir); }
+:root[data-theme="nuit"] .member .btn-copie { color: var(--champagne); border-color: var(--or-vif); }
+/* Cotisation : encadré lisible, en haut de la carte d'adhésion */
+.member-banque { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.2rem 0; padding: 1.1rem 1.2rem; background: var(--fond-2); border: 1px solid var(--ligne); }
+.member-banque dl { display: grid; gap: 0.7rem; margin: 0; }
+.member-banque dt { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texte-2); font-weight: 600; }
+.member-banque dd { margin: 0.2rem 0 0; font-size: 1.1rem; font-weight: 600; color: var(--texte); }
+.member-details { margin: 0 0 1.2rem; }
+.member-details summary { cursor: pointer; font-weight: 600; color: var(--texte); padding: 0.4rem 0; }
+.member-details[open] summary { margin-bottom: 0.6rem; }
+
+/* Mobile : moins de défilement avant l'essentiel (horaires, don, adhésion) */
+@media (max-width: 640px) {
+  .topbar-hijri [data-hijri="fr"], .topbar-hijri [data-hijri="fr"] + .sep { display: none; }
+  .topbar-inner { flex-wrap: nowrap; gap: 0.6rem; }
+  .topbar-hijri { font-size: 0.72rem; white-space: nowrap; }
+  .j-embleme { width: min(46vw, 210px); }
+  .j-hero-scene { padding-block-start: 1rem; margin-bottom: 1.2rem; }
+  .j-hero-verset { margin: 0.5rem 0 1rem; font-size: 1rem; }
+  .j-hero h1 { font-size: 1.75rem; }
+  .j-hero-in { gap: 1.1rem; }
+}

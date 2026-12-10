@@ -7,10 +7,12 @@ import type { Textes } from "../../lib/data";
 import { pageHref } from "../../lib/links";
 import { embleme } from "./embleme";
 import { afnaneVerset } from "../../lib/coran";
+import { reglages } from "../../lib/data";
 interface Props { locale: Locale; t: Textes }
 const { locale, t } = Astro.props;
 const slide = t.home.slides[0];
 const j = t.jardin;
+const r = reglages();
 const arrow = "M5 12h14M13 6l6 6-6 6";
 ---
 <section class="j-hero j-champ" aria-labelledby="hero-titre">
@@ -28,7 +30,8 @@ const arrow = "M5 12h14M13 6l6 6-6 6";
       <p class="lead">{slide.text}</p>
     </div>
     <div class="j-hero-actions">
-      <a class="btn btn-or" href={pageHref(locale, "nous-soutenir/devenir-adherent")}><span>{t.nav.membership}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+      <a class="btn btn-or" href={r.don_en_ligne} rel="noopener" target="_blank"><span>{t.afnane.donEnLigne}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+      <a class="btn btn-ligne" href="#soutenir"><span>{t.nav.membership}</span></a>
       <a class="btn btn-ligne" href={pageHref(locale, "activites/maqraa")}><span>{t.home.slides[3]?.cta ?? t.nav.maqraa}</span></a>
     </div>
   </div>

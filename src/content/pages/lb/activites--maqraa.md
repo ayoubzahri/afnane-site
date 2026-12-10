@@ -1,21 +1,24 @@
 ---
-title: "Maqraa vum Koran"
-intro: "D'Maqraa bréngt erwuesse Männer a klenge Gruppen zesummen, déi de Koran mat engem Enseignant reciteieren, egal op wéi engem Niveau Dir sidd."
-action: { label: "Per E-Mail aschreiwen", href: "mailto:{email}?subject=Aschreiwung%20Maqraa" }
+title: "Maqraat Afnane – Koranschoul"
+intro: "D'Maqraat Afnane ass d'Koranschoul vum Zenter: Kanner léieren de Koran liesen a memoriséieren, an erwuesse Männer reciteieren a klenge Gruppen."
 ---
 
-## Wéi et funktionéiert
+## Fir Kanner
 
-All Participant reciteiert virum Enseignant, deen d'Aussprooch an d'Reegele vum Tajwid verbessert. De Rhythmus passt sech dem Niveau vun all Persoun un.
+<!-- À COMPLÉTER : âges et niveaux. -->
+Kanner ab *Alter nach ze bestätegen*, no Niveau agedeelt.
 
-## Gruppen
+- De Koran liesen a memoriséieren, mat de Reegele vum Tajwid.
+- Islamesch Erzéiung: d'Gebiet, gutt Behuelen, d'Geschichte vun de Prophéiten.
 
-D'Maqraa ass nëmme fir **erwuesse Männer**.
+## Fir erwuesse Männer
 
-## Niveauen
-
-Ufänker (liese léieren), Mëttelstuf (Rezitatioun an Tajwid) a Fortgeschratt (Memoriséieren a Widderhuelen).
+Rezitatioun an Tajwid a klenge Gruppen, nëmme fir **erwuesse Männer**. All Participant reciteiert virum Enseignant, deen d'Aussprooch verbessert; de Rhythmus passt sech dem Niveau un: Ufänger, Mëttelstuf a Fortgeschratt.
 
 ## Aschreiwung
 
-Luet den Aschreiwungsformulaire erof, oder schreift eis per E-Mail oder op WhatsApp a sot eis, a wéi engem Grupp Dir wëllt matmaachen.
+1. Luet d'Aschreiwungsformulaire erof (d'Zäiten an d'Präisser stinn do drop).
+2. Fëllt et um Écran oder mat der Hand aus.
+3. Schéckt et un contact@afnane.lu oder gitt et an der Moschee of.
+
+Erwuesse Männer kënnen eis och per E-Mail oder iwwer WhatsApp schreiwen a säin Niveau uginn.

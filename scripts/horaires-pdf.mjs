@@ -55,7 +55,7 @@ tr:nth-child(even) td{background:#F4F1EA}
 <p>${site.nom} · ${site.adresse.rue}, ${site.adresse.code_postal} ${site.adresse.ville}</p></div></header>
 <table><thead><tr><th>Jour</th>${COLS.map(([, f, a]) => `<th>${f}<small lang="ar">${a}</small></th>`).join("")}</tr></thead>
 <tbody>${d.jours.map((j) => `<tr><td>${j.jour}</td>${COLS.map(([c]) => `<td class="${c}">${ete(m, j.jour) ? plus1(j[c]) : j[c]}</td>`).join("")}</tr>`).join("")}</tbody></table>
-<div class="pied"><span>Joumou'a (vendredi) : <b>${jumuaMois(m, d)}</b> · Heure légale du Luxembourg</span><span>${site.telephone} · ${site.domaine.replace("https://", "")}</span></div>
+<div class="pied"><span>Jumu'a (vendredi) : <b>${jumuaMois(m, d)}</b> · Heure légale du Luxembourg</span><span>${site.telephone} · ${site.domaine.replace("https://", "")}</span></div>
 </body></html>`;
 
 const browser = await chromium.launch();
