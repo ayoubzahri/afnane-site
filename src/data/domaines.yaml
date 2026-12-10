@@ -14,29 +14,29 @@
   icon: book
   title: { fr: Enseignement, ar: التعليم, en: Education, bs: Obrazovanje, lb: Bildung }
   text:
-    fr: École coranique et maqraa pour tous les âges, langue arabe et éducation islamique.
-    ar: المدرسة القرآنية والمقرأة لجميع الأعمار، واللغة العربية والتربية الإسلامية.
-    en: Quran school and maqraa for all ages, Arabic and Islamic education.
-    bs: Mekteb i maqraa za sve uzraste, arapski jezik i islamski odgoj.
-    lb: Koranschoul a Maqraa fir all Alter, arabesch Sprooch an islamesch Erzéiung.
+    fr: École coranique pour les enfants, maqraa pour les hommes adultes, cours de sciences islamiques et de tajwid.
+    ar: المدرسة القرآنية للأطفال، والمقرأة للرجال البالغين، ودروس في العلوم الشرعية والتجويد.
+    en: Quran school for children, maqraa for adult men, classes in Islamic sciences and tajwid.
+    bs: Mekteb za djecu, maqraa za odrasle muškarce, predavanja iz islamskih nauka i tedžvida.
+    lb: Koranschoul fir Kanner, Maqraa fir erwuesse Männer, Coursen an islamesche Wëssenschaften an Tajwid.
 - id: jeunesse
   icon: users
   title: { fr: Jeunesse et famille, ar: الشباب والأسرة, en: Youth and family, bs: Mladi i porodica, lb: Jugend a Famill }
   text:
-    fr: Activités éducatives et sportives pour les jeunes, soutien aux parents.
-    ar: أنشطة تربوية ورياضية للشباب ودعم الأولياء.
-    en: Educational and sports activities for young people, support for parents.
-    bs: Obrazovne i sportske aktivnosti za mlade, podrška roditeljima.
-    lb: Pädagogesch a sportlech Aktivitéite fir Jugendlecher, Ënnerstëtzung fir d'Elteren.
+    fr: Rencontres, sorties et activités culturelles pour les jeunes, soutien aux parents.
+    ar: لقاءات ورحلات وأنشطة ثقافية للشباب، ودعم الأولياء.
+    en: Meetups, outings and cultural activities for young people, support for parents.
+    bs: Druženja, izleti i kulturne aktivnosti za mlade, podrška roditeljima.
+    lb: Treffen, Ausflich a kulturell Aktivitéite fir Jugendlecher, Ënnerstëtzung fir d'Elteren.
 - id: solidarite
   icon: heart
   title: { fr: Solidarité, ar: التضامن, en: Solidarity, bs: Solidarnost, lb: Solidaritéit }
   text:
-    fr: Entraide, visites aux malades et soutien aux personnes dans le besoin.
-    ar: التكافل وزيارة المرضى ومساعدة المحتاجين.
-    en: Mutual aid, visiting the sick and supporting people in need.
-    bs: Međusobna pomoć, posjete bolesnima i podrška potrebitima.
-    lb: Géigesäiteg Hëllef, Visitte bei Kranken an Ënnerstëtzung fir Leit an Nout.
+    fr: Entraide, visites aux malades, soutien aux personnes dans le besoin et cercles pour les sœurs.
+    ar: التكافل وزيارة المرضى ومساعدة المحتاجين، وحلقات للأخوات.
+    en: Mutual aid, visiting the sick, supporting people in need and circles for sisters.
+    bs: Međusobna pomoć, posjete bolesnima, podrška potrebitima i halke za sestre.
+    lb: Géigesäiteg Hëllef, Visitte bei Kranken, Ënnerstëtzung fir Leit an Nout a Krees fir Schwësteren.
 - id: integration
   icon: home
   title: { fr: Intégration, ar: الاندماج, en: Integration, bs: Integracija, lb: Integratioun }
@@ -50,8 +50,8 @@
   icon: chat
   title: { fr: Dialogue, ar: الحوار, en: Dialogue, bs: Dijalog, lb: Dialog }
   text:
-    fr: Portes ouvertes, visites de groupes et échanges avec les autres communautés.
-    ar: الأبواب المفتوحة وزيارات المجموعات والتبادل مع الطوائف الأخرى.
-    en: Open days, group visits and exchanges with other communities.
-    bs: Dani otvorenih vrata, posjete grupa i razmjena s drugim zajednicama.
-    lb: Dieer vun der oppener Dier, Gruppevisitten an Austausch mat anere Communautéiten.
+    fr: Conférences ouvertes à tous, portes ouvertes, visites de groupes et échanges avec les autres communautés.
+    ar: محاضرات مفتوحة للجميع، والأبواب المفتوحة، وزيارات المجموعات، والتبادل مع الطوائف الأخرى.
+    en: Talks open to all, open days, group visits and exchanges with other communities.
+    bs: Tribine otvorene za sve, dani otvorenih vrata, posjete grupa i razmjena s drugim zajednicama.
+    lb: Konferenzen op fir jiddereen, Dieer vun der oppener Dier, Gruppevisitten an Austausch mat anere Communautéiten.

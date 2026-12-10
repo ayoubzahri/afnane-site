@@ -2,7 +2,7 @@
 // Pied de page « Kiswa », noir #0F0E0C de jour comme de nuit, comme le colophon d'un manuscrit :
 // la dernière branche d'arabesque termine sa course en fleur, puis trois étages :
 // 1. logo et devise ; 2. visite, contact, s'informer, réseaux ; 3. affiliations officielles
-// (logos Shoura et Fondation Waqf sur cartouches sombres, jamais sur fond blanc), puis mentions.
+// (logos officiels Shoura et Fondation Waqf, sans retouche), puis mentions.
 import fs from "node:fs";
 import type { Locale } from "../lib/i18n";
 import { menu, reglages, type Textes } from "../lib/data";
@@ -22,7 +22,7 @@ const infos: [string, string][] = [
   ["faq", "contact/faq"],
   ["documents", "le-centre/documents"],
 ];
-// Un logo absent (public/images/partenaires/) laisse place au nom écrit en capitales dorées.
+// Logos officiels tels quels. Un logo absent (public/images/partenaires/) : seul le nom en texte, jamais un faux logo.
 const hasLogo = (f: string) => fs.existsSync(`public/images/partenaires/${f}`);
 const affiliations = [
   { href: r.liens.shoura, file: "shoura.svg", name: k.shouraName, sub: k.shouraSub, word: "SHOURA" },
@@ -72,11 +72,7 @@ const affiliations = [
       <div class="affil">
         {affiliations.map((af) => (
           <a href={af.href} rel="noopener" target="_blank">
-            <span class="plaque">
-              {hasLogo(af.file)
-                ? <img src={asset(`images/partenaires/${af.file}`)} alt={af.name} loading="lazy" decoding="async" />
-                : <span class="plaque-mot" aria-hidden="true">{af.word}<small>LUXEMBOURG</small></span>}
-            </span>
+            {hasLogo(af.file) && <span class="plaque"><img src={asset(`images/partenaires/${af.file}`)} alt={af.name} loading="lazy" decoding="async" /></span>}
             <b>{af.name}</b>
             <small>{af.sub}</small>
           </a>

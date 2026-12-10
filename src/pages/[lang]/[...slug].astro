@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PageTemplate from "../../components/PageTemplate.astro";
-import Mawaqit from "../../components/Mawaqit.astro";
+import HorairesPriere from "../../components/jardin/HorairesPriere.astro";
 import Tiles from "../../components/Tiles.astro";
 import FaqList from "../../components/FaqList.astro";
 import AccessMap from "../../components/AccessMap.astro";
@@ -11,7 +11,7 @@ import Icon from "../../components/Icon.astro";
 import PartnerLogos from "../../components/PartnerLogos.astro";
 import { activites, allPages, domaines, menu, page, parentOf, photos, reglages, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
-import { mapLinks, pageHref } from "../../lib/links";
+import { asset, mapLinks, pageHref } from "../../lib/links";
 import { pagePhoto } from "../../lib/photos";
 
 export function getStaticPaths() {
@@ -28,7 +28,6 @@ const section = ["centre", "mosque", "activities", "support"].includes(cle) ? me
 const a = r.adresse;
 const links = mapLinks(`${a.rue}, ${a.ville}, ${a.pays}`);
 const mail = (subject: string) => `mailto:${r.email}?subject=${encodeURIComponent(subject)}`;
-const mawaqitPage = `https://mawaqit.net/${languages[locale].mawaqit}/${r.mawaqit}`;
 // Documents liés à chaque page (src/data/documents.yaml)
 const docsFor: Record<string, string[]> = {
   about: ["statuts", "reglement-interieur", "plaquette"],
@@ -79,13 +78,15 @@ const docsFor: Record<string, string[]> = {
 
     {(cle === "prayer" || cle === "jumua") && (
       <div class="prayer-full">
-        <Mawaqit locale={locale} title={t.ui.prayerTitle} />
-        <p><a class="text-link" href={mawaqitPage} rel="noopener" target="_blank">{t.ui.seeOnMawaqit} <Icon name="arrow" size={16} class="flip-rtl" /></a></p>
+        <HorairesPriere locale={locale} t={t} titre={false} />
       </div>
     )}
 
     {cle === "school" && (
       <p class="button-row"><a class="btn btn-outline" href={mail(t.nav.school)}><Icon name="mail" size={18} /> {r.email}</a></p>
+    )}
+    {cle === "maqraa" && (
+      <img class="logo-maqraa logo-maqraa-page" src={asset("images/maqraa-afnane.jpg")} alt="مقرأة أفنان – Maqraat Afnane" width="994" height="1542" loading="lazy" decoding="async" />
     )}
     {cle === "maqraa" && (
       <p class="button-row">

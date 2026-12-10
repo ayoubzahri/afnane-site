@@ -1,6 +1,6 @@
 ---
 title: "Quran maqraa"
-intro: "The maqraa brings small groups together to recite the Quran with a teacher, whatever your level."
+intro: "The maqraa brings adult men together in small groups to recite the Quran with a teacher, whatever your level."
 action: { label: "Sign up by email", href: "mailto:{email}?subject=Maqraa%20registration" }
 ---
 
@@ -10,9 +10,7 @@ Each participant recites in front of the teacher, who corrects pronunciation and
 
 ## Groups
 
-- **Men**
-- **Women**
-- **Children**
+The maqraa is for **adult men** only.
 
 ## Levels
 

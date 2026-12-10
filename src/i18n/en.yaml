@@ -104,7 +104,7 @@ home:
       href: activites/nos-activites
     - kicker: Quran
       title: Learn and recite the Quran
-      text: Groups for men, women and children, all levels.
+      text: For adult men only, all levels.
       cta: "Quran maqraa: sign up"
       href: activites/maqraa
   prayer:
@@ -113,7 +113,7 @@ home:
   mission:
     kicker: Our mission
     title: The centre and its mission
-    text: The Afnane centre welcomes worshippers for prayer, teaches the Quran and Arabic to children and adults alike, and works for solidarity and dialogue in Differdange.
+    text: The Afnane centre welcomes worshippers for prayer, teaches the Quran to children and adults alike, and works for solidarity and dialogue in Differdange.
   domains:
     kicker: What we do
     title: Areas of action
@@ -123,8 +123,8 @@ home:
   education:
     kicker: Education
     title: Quran school and maqraa
-    schoolText: "For children: reading and memorising the Quran, Arabic and Islamic education, by level."
-    maqraaText: "For adults and children: recitation and tajwid in small groups (men, women, children)."
+    schoolText: "For children: reading and memorising the Quran and Islamic education, by level."
+    maqraaText: "For adult men only: recitation and tajwid in small groups."
     cta: How to sign up
   support:
     kicker: Support us
@@ -144,8 +144,8 @@ home:
   access:
     kicker: Getting here
     title: Coming to the mosque
-    bus: "Bus: stop and lines to be added."
-    parking: "Parking: details to be added."
+    bus: "Bus: stops Differdange, Maartplaz and Differdange, Schoul."
+    parking: "Parking: Aalt Stadhaus Differdange and Cactus Marché Differdange."
   affiliations:
     title: Our affiliations
     text: The Afnane centre is a member of the Shoura (Assembly of the Muslim community of the Grand Duchy of Luxembourg) and affiliated with the Waqf Foundation.
@@ -154,7 +154,7 @@ kiswa:
   place: Differdange
   missionValues:
     - [Prayer, The five prayers and Jumu'a]
-    - [Knowledge, "Quran, Arabic, Islamic sciences"]
+    - [Knowledge, "Quran and Islamic sciences"]
     - [Solidarity, Mutual aid and support]
     - [Dialogue, Open doors to all]
   domainsLead: "Six areas of action, one place: the mosque as a shared home in Differdange."
@@ -164,11 +164,11 @@ kiswa:
     - [Access, Open to all]
     - [For, Young people]
     - [For, Sisters]
-  educationLead: Two programmes to pass on the Quran and the Arabic language, from the youngest to adults.
+  educationLead: Two programmes to pass on the Quran, from the youngest to adults.
   ficheLabels: [For, Method, Levels, Languages]
   fiches:
-    - [Children, "Reading, memorisation, Arabic and Islamic education", "By level, from beginner to advanced"]
-    - ["Men, women and children", Recitation and tajwid in small groups, All levels]
+    - [Children, "Reading, memorisation and Islamic education", "By level, from beginner to advanced"]
+    - ["Adult men only", Recitation and tajwid in small groups, All levels]
   signup: Sign up
   verseKicker: Quranic inspiration
   verseCite: "Surah Al-Alaq, 96:1-5 · Sahih International"
@@ -203,3 +203,27 @@ jardin:
   chiffresLatins: Western digits 0123
   versetRef: "Surah Ar-Rahman, 55:48"
   horairesIndispo: Today's times are shown on Mawaqit.
+
+# Revision of 10 December: local prayer times, membership, board
+afnane:
+  jumua: Jumu'ah
+  pdfTitle: Monthly prayer times (PDF)
+  pdfLead: One file per month, to download or print.
+  horairesSource: Prayer times of the Afnane mosque, Differdange.
+  assabil: "The centre does not teach Arabic. To learn Arabic:"
+  memberIntro: Application to become a member of the centre, addressed to the committee.
+  memberFieldsTitle: The form asks for
+  memberFields:
+    - Full name
+    - "Address: street, number, postcode, town"
+    - Phone and email
+    - Date and place of birth
+    - Nationality
+    - Annual membership fee and year
+  memberNoteTitle: Note
+  memberNote: Membership is lost if the articles of association or the internal rules are not respected.
+  memberBank: Membership fee by bank transfer
+  bank: Bank
+  account: Account number
+  boardTitle: Board of directors
+  boardText: The members of the board of directors will be published soon.

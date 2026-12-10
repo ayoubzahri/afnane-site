@@ -1,7 +1,6 @@
 ---
-// IBAN, BIC, référence et QR code de virement SEPA (image générée une fois : npm run qr).
+// IBAN, BIC et référence du virement (le QR code SEPA a été retiré à la demande du centre).
 import { reglages, type Textes } from "../lib/data";
-import { asset } from "../lib/links";
 import Icon from "./Icon.astro";
 interface Props { t: Textes }
 const { t } = Astro.props;
@@ -9,7 +8,7 @@ const b = reglages().banque;
 ---
 <div class="bank">
   <dl class="bank-details">
-    <div><dt>{t.ui.holder}</dt><dd>{b.titulaire}</dd></div>
+    <div><dt>{t.ui.holder}</dt><dd>{b.titulaire}{b.adresse && <small class="titulaire-adresse">{b.adresse}</small>}</dd></div>
     <div><dt>{t.ui.iban}</dt><dd class="iban" dir="ltr">{b.iban}</dd></div>
     <div><dt>{t.ui.bic}</dt><dd dir="ltr">{b.bic}</dd></div>
     <div><dt>{t.ui.reference}</dt><dd>{b.reference}</dd></div>
@@ -19,10 +18,6 @@ const b = reglages().banque;
       <Icon name="copy" size={16} /> <span aria-live="polite">{t.ui.copyIban}</span>
     </button>
   </div>
-  <figure class="qr">
-    <img src={asset("images/qr/virement-sepa.png")} alt={t.ui.sepaQr} width="180" height="180" loading="lazy" />
-    <figcaption>{t.ui.sepaQr}</figcaption>
-  </figure>
 </div>
 <script>
   document.querySelectorAll<HTMLButtonElement>(".copy-iban").forEach((btn) =>

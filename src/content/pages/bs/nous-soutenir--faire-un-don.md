@@ -11,4 +11,4 @@ intro: "Vaše donacije održavaju džamiju. Uplate su moguće isključivo bankov
 
 ## Kako donirati
 
-Uplatite na račun centra ili skenirajte QR kod aplikacijom svoje banke: podaci se popunjavaju automatski. Navedite svrhu uplate ispod kako bi donacija bila pravilno raspoređena.
+Uplatite na račun centra. Navedite svrhu uplate ispod kako bi donacija bila pravilno raspoređena.

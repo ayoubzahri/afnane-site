@@ -1,6 +1,6 @@
 ---
 title: "Maqraa vum Koran"
-intro: "D'Maqraa bréngt kleng Gruppen zesummen, déi de Koran mat engem Enseignant reciteieren, egal op wéi engem Niveau Dir sidd."
+intro: "D'Maqraa bréngt erwuesse Männer a klenge Gruppen zesummen, déi de Koran mat engem Enseignant reciteieren, egal op wéi engem Niveau Dir sidd."
 action: { label: "Per E-Mail aschreiwen", href: "mailto:{email}?subject=Aschreiwung%20Maqraa" }
 ---
 
@@ -10,9 +10,7 @@ All Participant reciteiert virum Enseignant, deen d'Aussprooch an d'Reegele vum 
 
 ## Gruppen
 
-- **Männer**
-- **Fraen**
-- **Kanner**
+D'Maqraa ass nëmme fir **erwuesse Männer**.
 
 ## Niveauen
 

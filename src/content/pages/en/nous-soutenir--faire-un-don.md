@@ -11,4 +11,4 @@ intro: "Your donations keep the mosque alive. Donations are made by bank transfe
 
 ## How to give
 
-Make a transfer to the centre's account, or scan the QR code with your banking app: the details fill in automatically. Please include the reference below so that your donation is allocated correctly.
+Make a transfer to the centre's account. Please include the reference below so that your donation is allocated correctly.

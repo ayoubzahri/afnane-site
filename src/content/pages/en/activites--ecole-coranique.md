@@ -1,6 +1,6 @@
 ---
 title: "Quran school"
-intro: "The Quran school welcomes children to learn to read and memorise the Quran, learn Arabic and the basics of Islamic education."
+intro: "The Quran school welcomes children to learn to read and memorise the Quran and the basics of Islamic education."
 action: { label: "Send the registration form", href: "mailto:{email}?subject=Quran%20school%20registration" }
 ---
 
@@ -11,7 +11,6 @@ Children from *age to be completed*, grouped by level.
 ## How it works
 
 - Reading and memorising the Quran, with the rules of tajwid.
-- Arabic: reading, writing, vocabulary.
 - Islamic education: prayer, good conduct, stories of the prophets.
 
 ## Registration

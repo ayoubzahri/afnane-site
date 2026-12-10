@@ -1,6 +1,6 @@
 ---
 title: "Maqraa Kur'ana"
-intro: "Maqraa okuplja male grupe koje uče Kur'an pred učiteljem, bez obzira na vaš nivo."
+intro: "Maqraa okuplja odrasle muškarce u male grupe koje uče Kur'an pred učiteljem, bez obzira na vaš nivo."
 action: { label: "Prijava e-mailom", href: "mailto:{email}?subject=Prijava%20za%20maqraa" }
 ---
 
@@ -10,9 +10,7 @@ Svaki polaznik uči pred učiteljem, koji ispravlja izgovor i pravila tedžvida.
 
 ## Grupe
 
-- **Muškarci**
-- **Žene**
-- **Djeca**
+Mekra je namijenjena isključivo **odraslim muškarcima**.
 
 ## Nivoi
 

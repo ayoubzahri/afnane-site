@@ -4,4 +4,4 @@ intro: "All Freideg empfänkt d'Moschee d'Gleeweg fir d'Priedegt (Khutba) an d'F
 action: { label: "Infoen op WhatsApp", href: "{whatsapp}" }
 ---
 
-D'Zäit vun der Jumu'a steet am Widget hei drënner. Mir roden Iech, e puer Minutte virum Ufank vun der Priedegt do ze sinn.
+D'Zäit vun der Jumu'a steet hei drënner. Mir roden Iech, e puer Minutte virum Ufank vun der Priedegt do ze sinn.

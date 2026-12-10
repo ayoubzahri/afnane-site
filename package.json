@@ -12,7 +12,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "qr": "node scripts/qr.mjs",
-    "fonts": "node scripts/sync-fonts.mjs"
+    "fonts": "node scripts/sync-fonts.mjs",
+    "horaires": "node scripts/horaires.mjs",
+    "horaires:pdf": "node scripts/horaires-pdf.mjs"
   },
   "dependencies": {
     "@fontsource/amiri-quran": "^5.3.1",

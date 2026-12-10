@@ -104,7 +104,7 @@ home:
       href: activites/nos-activites
     - kicker: Coran
       title: Apprendre et réciter le Coran
-      text: Groupes hommes, femmes et enfants, tous niveaux.
+      text: Pour les hommes adultes uniquement, tous niveaux.
       cta: "Maqraa du Coran : s'inscrire"
       href: activites/maqraa
   prayer:
@@ -113,7 +113,7 @@ home:
   mission:
     kicker: Notre mission
     title: Le centre et sa mission
-    text: Le centre Afnane accueille les fidèles pour la prière, transmet le Coran et la langue arabe aux enfants comme aux adultes, et œuvre pour la solidarité et le dialogue à Differdange.
+    text: Le centre Afnane accueille les fidèles pour la prière, transmet le Coran aux enfants comme aux adultes, et œuvre pour la solidarité et le dialogue à Differdange.
   domains:
     kicker: Ce que nous faisons
     title: Domaines d'action
@@ -123,8 +123,8 @@ home:
   education:
     kicker: Éducation
     title: École coranique et maqraa
-    schoolText: "Pour les enfants : lecture et mémorisation du Coran, langue arabe et éducation islamique, par niveaux."
-    maqraaText: "Pour les adultes et les enfants : récitation et tajwid en petits groupes (hommes, femmes, enfants)."
+    schoolText: "Pour les enfants : lecture et mémorisation du Coran et éducation islamique, par niveaux."
+    maqraaText: "Réservée aux hommes adultes : récitation et tajwid en petits groupes."
     cta: Comment s'inscrire
   support:
     kicker: Nous soutenir
@@ -144,8 +144,8 @@ home:
   access:
     kicker: Accès
     title: Venir à la mosquée
-    bus: "Bus : arrêt à compléter (lignes à compléter)."
-    parking: "Parking : informations à compléter."
+    bus: "Bus : arrêts Differdange, Maartplaz et Differdange, Schoul."
+    parking: "Parking : Aalt Stadhaus Differdange et Cactus Marché Differdange."
   affiliations:
     title: Nos affiliations
     text: Le centre Afnane est membre de la Shoura (Assemblée de la communauté musulmane du Grand-Duché de Luxembourg) et affilié à la Fondation Waqf.
@@ -154,7 +154,7 @@ kiswa:
   place: Differdange
   missionValues:
     - [Prière, Les cinq prières et la Jumu'a]
-    - [Savoir, "Coran, arabe, sciences islamiques"]
+    - [Savoir, "Coran et sciences islamiques"]
     - [Solidarité, Entraide et soutien]
     - [Dialogue, Portes ouvertes à tous]
   domainsLead: "Six champs d'action, un même lieu : la mosquée comme maison commune de Differdange."
@@ -164,11 +164,11 @@ kiswa:
     - [Accès, Ouvert à tous]
     - [Public, Jeunes]
     - [Public, Sœurs]
-  educationLead: Deux programmes pour transmettre le Coran et la langue arabe, des plus jeunes aux adultes.
+  educationLead: Deux programmes pour transmettre le Coran, des plus jeunes aux adultes.
   ficheLabels: [Public, Méthode, Niveaux, Langues]
   fiches:
-    - [Enfants, "Lecture, mémorisation, langue arabe et éducation islamique", "Par niveau, du débutant au confirmé"]
-    - ["Hommes, femmes et enfants", Récitation et tajwid en petits groupes, Tous niveaux]
+    - [Enfants, "Lecture, mémorisation et éducation islamique", "Par niveau, du débutant au confirmé"]
+    - ["Hommes adultes uniquement", Récitation et tajwid en petits groupes, Tous niveaux]
   signup: S'inscrire
   verseKicker: Inspiration coranique
   verseCite: "Sourate Al-Alaq, 96 : 1-5 · trad. Hamidullah"
@@ -203,3 +203,27 @@ jardin:
   chiffresLatins: Chiffres latins 0123
   versetRef: "Sourate Ar-Rahman, 55:48"
   horairesIndispo: Les horaires du jour s'affichent sur Mawaqit.
+
+# Révision du 10 décembre (brief d'Asmae) : horaires locaux, adhésion, conseil d'administration
+afnane:
+  jumua: Joumou'a
+  pdfTitle: Horaires du mois en PDF
+  pdfLead: "Un fichier par mois, à télécharger ou à imprimer."
+  horairesSource: Horaires de la mosquée Afnane, Differdange.
+  assabil: "Le centre ne donne pas de cours d'arabe. Pour apprendre l'arabe :"
+  memberIntro: "Demande d'adhésion en tant que membre adhérent du centre, à l'intention du comité."
+  memberFieldsTitle: Le formulaire demande
+  memberFields:
+    - Nom et prénom
+    - "Adresse : rue, numéro, code postal, localité"
+    - Téléphone et e-mail
+    - Date et lieu de naissance
+    - Nationalité
+    - Montant de la cotisation annuelle et année
+  memberNoteTitle: Remarque
+  memberNote: La qualité de membre se perd par le non-respect des statuts et du règlement intérieur.
+  memberBank: Cotisation par virement
+  bank: Banque
+  account: N° de compte
+  boardTitle: Conseil d'administration
+  boardText: La composition du conseil d'administration sera publiée prochainement.

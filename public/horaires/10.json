@@ -1,0 +1,287 @@
+{
+ "mois": 10,
+ "heure": "UTC+1 (heure d'hiver toute l'année)",
+ "jumua": "13:00",
+ "jumua_ete": "13:00",
+ "jours": [
+  {
+   "jour": 1,
+   "fajr": "05:20",
+   "chourouq": "06:36",
+   "dhuhr": "12:25",
+   "asr": "15:34",
+   "maghrib": "18:16",
+   "isha": "19:29"
+  },
+  {
+   "jour": 2,
+   "fajr": "05:22",
+   "chourouq": "06:37",
+   "dhuhr": "12:24",
+   "asr": "15:32",
+   "maghrib": "18:14",
+   "isha": "19:27"
+  },
+  {
+   "jour": 3,
+   "fajr": "05:23",
+   "chourouq": "06:39",
+   "dhuhr": "12:24",
+   "asr": "15:31",
+   "maghrib": "18:12",
+   "isha": "19:25"
+  },
+  {
+   "jour": 4,
+   "fajr": "05:25",
+   "chourouq": "06:40",
+   "dhuhr": "12:24",
+   "asr": "15:29",
+   "maghrib": "18:10",
+   "isha": "19:23"
+  },
+  {
+   "jour": 5,
+   "fajr": "05:26",
+   "chourouq": "06:42",
+   "dhuhr": "12:24",
+   "asr": "15:28",
+   "maghrib": "18:07",
+   "isha": "19:21"
+  },
+  {
+   "jour": 6,
+   "fajr": "05:28",
+   "chourouq": "06:43",
+   "dhuhr": "12:23",
+   "asr": "15:26",
+   "maghrib": "18:05",
+   "isha": "19:18"
+  },
+  {
+   "jour": 7,
+   "fajr": "05:30",
+   "chourouq": "06:45",
+   "dhuhr": "12:23",
+   "asr": "15:24",
+   "maghrib": "18:03",
+   "isha": "19:16"
+  },
+  {
+   "jour": 8,
+   "fajr": "05:31",
+   "chourouq": "06:46",
+   "dhuhr": "12:23",
+   "asr": "15:23",
+   "maghrib": "18:01",
+   "isha": "19:14"
+  },
+  {
+   "jour": 9,
+   "fajr": "05:33",
+   "chourouq": "06:48",
+   "dhuhr": "12:22",
+   "asr": "15:21",
+   "maghrib": "17:59",
+   "isha": "19:12"
+  },
+  {
+   "jour": 10,
+   "fajr": "05:34",
+   "chourouq": "06:50",
+   "dhuhr": "12:22",
+   "asr": "15:20",
+   "maghrib": "17:57",
+   "isha": "19:10"
+  },
+  {
+   "jour": 11,
+   "fajr": "05:36",
+   "chourouq": "06:51",
+   "dhuhr": "12:22",
+   "asr": "15:18",
+   "maghrib": "17:55",
+   "isha": "19:08"
+  },
+  {
+   "jour": 12,
+   "fajr": "05:37",
+   "chourouq": "06:53",
+   "dhuhr": "12:22",
+   "asr": "15:16",
+   "maghrib": "17:53",
+   "isha": "19:06"
+  },
+  {
+   "jour": 13,
+   "fajr": "05:39",
+   "chourouq": "06:54",
+   "dhuhr": "12:21",
+   "asr": "15:15",
+   "maghrib": "17:51",
+   "isha": "19:04"
+  },
+  {
+   "jour": 14,
+   "fajr": "05:40",
+   "chourouq": "06:56",
+   "dhuhr": "12:21",
+   "asr": "15:13",
+   "maghrib": "17:49",
+   "isha": "19:02"
+  },
+  {
+   "jour": 15,
+   "fajr": "05:42",
+   "chourouq": "06:57",
+   "dhuhr": "12:21",
+   "asr": "15:12",
+   "maghrib": "17:47",
+   "isha": "19:00"
+  },
+  {
+   "jour": 16,
+   "fajr": "05:43",
+   "chourouq": "06:59",
+   "dhuhr": "12:21",
+   "asr": "15:10",
+   "maghrib": "17:45",
+   "isha": "18:58"
+  },
+  {
+   "jour": 17,
+   "fajr": "05:45",
+   "chourouq": "07:00",
+   "dhuhr": "12:20",
+   "asr": "15:09",
+   "maghrib": "17:43",
+   "isha": "18:56"
+  },
+  {
+   "jour": 18,
+   "fajr": "05:46",
+   "chourouq": "07:02",
+   "dhuhr": "12:20",
+   "asr": "15:07",
+   "maghrib": "17:41",
+   "isha": "18:54"
+  },
+  {
+   "jour": 19,
+   "fajr": "05:48",
+   "chourouq": "07:04",
+   "dhuhr": "12:20",
+   "asr": "15:06",
+   "maghrib": "17:39",
+   "isha": "18:53"
+  },
+  {
+   "jour": 20,
+   "fajr": "05:49",
+   "chourouq": "07:05",
+   "dhuhr": "12:20",
+   "asr": "15:04",
+   "maghrib": "17:37",
+   "isha": "18:51"
+  },
+  {
+   "jour": 21,
+   "fajr": "05:51",
+   "chourouq": "07:07",
+   "dhuhr": "12:20",
+   "asr": "15:02",
+   "maghrib": "17:35",
+   "isha": "18:49"
+  },
+  {
+   "jour": 22,
+   "fajr": "05:52",
+   "chourouq": "07:08",
+   "dhuhr": "12:20",
+   "asr": "15:01",
+   "maghrib": "17:33",
+   "isha": "18:47"
+  },
+  {
+   "jour": 23,
+   "fajr": "05:54",
+   "chourouq": "07:10",
+   "dhuhr": "12:19",
+   "asr": "15:00",
+   "maghrib": "17:31",
+   "isha": "18:45"
+  },
+  {
+   "jour": 24,
+   "fajr": "05:55",
+   "chourouq": "07:12",
+   "dhuhr": "12:19",
+   "asr": "14:58",
+   "maghrib": "17:29",
+   "isha": "18:44"
+  },
+  {
+   "jour": 25,
+   "fajr": "05:57",
+   "chourouq": "07:13",
+   "dhuhr": "12:19",
+   "asr": "14:57",
+   "maghrib": "17:27",
+   "isha": "18:42"
+  },
+  {
+   "jour": 26,
+   "fajr": "05:58",
+   "chourouq": "07:15",
+   "dhuhr": "12:19",
+   "asr": "14:55",
+   "maghrib": "17:25",
+   "isha": "18:40"
+  },
+  {
+   "jour": 27,
+   "fajr": "06:00",
+   "chourouq": "07:17",
+   "dhuhr": "12:19",
+   "asr": "14:54",
+   "maghrib": "17:24",
+   "isha": "18:38"
+  },
+  {
+   "jour": 28,
+   "fajr": "06:01",
+   "chourouq": "07:18",
+   "dhuhr": "12:19",
+   "asr": "14:52",
+   "maghrib": "17:22",
+   "isha": "18:37"
+  },
+  {
+   "jour": 29,
+   "fajr": "06:03",
+   "chourouq": "07:20",
+   "dhuhr": "12:19",
+   "asr": "14:51",
+   "maghrib": "17:20",
+   "isha": "18:35"
+  },
+  {
+   "jour": 30,
+   "fajr": "06:04",
+   "chourouq": "07:21",
+   "dhuhr": "12:19",
+   "asr": "14:50",
+   "maghrib": "17:18",
+   "isha": "18:34"
+  },
+  {
+   "jour": 31,
+   "fajr": "06:06",
+   "chourouq": "07:23",
+   "dhuhr": "12:19",
+   "asr": "14:48",
+   "maghrib": "17:17",
+   "isha": "18:32"
+  }
+ ]
+}

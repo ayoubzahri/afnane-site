@@ -104,7 +104,7 @@ home:
       href: activites/nos-activites
     - kicker: Koran
       title: De Koran léieren a reciteieren
-      text: Gruppe fir Männer, Fraen a Kanner, all Niveauen.
+      text: Nëmme fir erwuesse Männer, all Niveauen.
       cta: "Maqraa: aschreiwen"
       href: activites/maqraa
   prayer:
@@ -113,7 +113,7 @@ home:
   mission:
     kicker: Eis Missioun
     title: Den Zenter a seng Missioun
-    text: Den Zenter Afnane empfänkt d'Gleeweg fir d'Gebiet, léiert Kanner an Erwuessenen de Koran an d'arabesch Sprooch, a setzt sech fir Solidaritéit an Dialog zu Déifferdeng an.
+    text: Den Zenter Afnane empfänkt d'Gleeweg fir d'Gebiet, léiert Kanner an Erwuessenen de Koran, a setzt sech fir Solidaritéit an Dialog zu Déifferdeng an.
   domains:
     kicker: Wat mir maachen
     title: Aktiounsberäicher
@@ -123,8 +123,8 @@ home:
   education:
     kicker: Bildung
     title: Koranschoul a Maqraa
-    schoolText: "Fir Kanner: de Koran liesen a memoriséieren, arabesch Sprooch an islamesch Erzéiung, no Niveau."
-    maqraaText: "Fir Erwuessener a Kanner: Rezitatioun an Tajwid a klenge Gruppen (Männer, Fraen, Kanner)."
+    schoolText: "Fir Kanner: de Koran liesen a memoriséieren an islamesch Erzéiung, no Niveau."
+    maqraaText: "Nëmme fir erwuesse Männer: Rezitatioun an Tajwid a klenge Gruppen."
     cta: Wéi ee sech aschreift
   support:
     kicker: Ënnerstëtzt eis
@@ -144,8 +144,8 @@ home:
   access:
     kicker: Zougang
     title: Bei d'Moschee kommen
-    bus: "Bus: Arrêt a Linne ginn nach ergänzt."
-    parking: "Parking: Informatioune ginn nach ergänzt."
+    bus: "Bus: Arrêten Differdange, Maartplaz an Differdange, Schoul."
+    parking: "Parking: Aalt Stadhaus Differdange a Cactus Marché Differdange."
   affiliations:
     title: Eis Affiliatiounen
     text: Den Zenter Afnane ass Member vun der Shoura (Assemblée vun der muslimescher Communautéit vum Groussherzogtum Lëtzebuerg) an der Fondation Waqf ugeschloss.
@@ -154,7 +154,7 @@ kiswa:
   place: Déifferdeng
   missionValues:
     - [Gebiet, Déi fënnef Gebieder an d'Jumu'a]
-    - [Wëssen, "Koran, Arabesch, islamesch Wëssenschaften"]
+    - [Wëssen, "Koran an islamesch Wëssenschaften"]
     - [Solidaritéit, Géigesäiteg Hëllef an Ënnerstëtzung]
     - [Dialog, Oppen Dieren fir jiddereen]
   domainsLead: "Sechs Aktiounsberäicher, eng Plaz: d'Moschee als gemeinsaamt Doheem zu Déifferdeng."
@@ -164,11 +164,11 @@ kiswa:
     - [Zougang, Op fir jiddereen]
     - [Fir, Jugendlecher]
     - [Fir, Schwësteren]
-  educationLead: Zwee Programmer fir de Koran an d'arabesch Sprooch weiderzeginn, vun de Klengsten bis bei d'Erwuessener.
+  educationLead: Zwee Programmer fir de Koran weiderzeginn, vun de Klengsten bis bei d'Erwuessener.
   ficheLabels: [Fir, Method, Niveauen, Sproochen]
   fiches:
-    - [Kanner, "Liesen, Memoriséieren, Arabesch an islamesch Erzéiung", "No Niveau, vum Ufänker bis Fortgeschratt"]
-    - ["Männer, Fraen a Kanner", Rezitatioun an Tajwid a klenge Gruppen, All Niveauen]
+    - [Kanner, "Liesen, Memoriséieren an islamesch Erzéiung", "No Niveau, vum Ufänker bis Fortgeschratt"]
+    - ["Nëmmen erwuesse Männer", Rezitatioun an Tajwid a klenge Gruppen, All Niveauen]
   signup: Aschreiwen
   verseKicker: Inspiratioun aus dem Koran
   verseCite: "Sura Al-Alaq, 96:1-5 · franséisch Iwwersetzung Hamidullah"
@@ -203,3 +203,27 @@ jardin:
   chiffresLatins: Latäinesch Zifferen 0123
   versetRef: "Sura Ar-Rahman, 55:48"
   horairesIndispo: D'Zäite vum Dag stinn op Mawaqit.
+
+# Iwweraarbechtung vum 10. Dezember: lokal Gebietszäiten, Memberschaft, Verwaltungsrot
+afnane:
+  jumua: Jumu'a
+  pdfTitle: Gebietszäite vum Mount (PDF)
+  pdfLead: Ee Fichier pro Mount, fir erofzelueden oder ze drécken.
+  horairesSource: Gebietszäite vun der Moschee Afnane, Déifferdeng.
+  assabil: "Den Zenter gëtt keng Arabeschcoursen. Fir Arabesch ze léieren:"
+  memberIntro: Ufro fir Member vum Zenter ze ginn, un de Comité adresséiert.
+  memberFieldsTitle: De Formulaire freet no
+  memberFields:
+    - Numm a Virnumm
+    - "Adress: Strooss, Nummer, Postcode, Uertschaft"
+    - Telefon an E-Mail
+    - Gebuertsdatum a -plaz
+    - Nationalitéit
+    - Betrag vun der Joresmemberskaart a Joer
+  memberNoteTitle: Bemierkung
+  memberNote: D'Memberschaft geet verluer, wann d'Statuten oder d'internt Reglement net respektéiert ginn.
+  memberBank: Cotisatioun per Iwwerweisung
+  bank: Bank
+  account: Kontonummer
+  boardTitle: Verwaltungsrot
+  boardText: D'Zesummesetzung vum Verwaltungsrot gëtt geschwënn publizéiert.

@@ -9,7 +9,6 @@ The website has no forms, no accounts and no advertising trackers. It does not c
 ## Third-party services
 
 - **Host (LWS)**: like any web server, it keeps technical logs (IP address, date, page requested) for security purposes, for a limited time.
-- **Mawaqit widget**: prayer times are displayed from mawaqit.net, which receives the visitor's IP address in order to display the widget.
 - **OpenStreetMap map**: map tiles are loaded from OpenStreetMap servers, without cookies.
 - **WhatsApp, Facebook, Google Maps and Waze links**: these services are only contacted if you click the link.
 

@@ -9,7 +9,6 @@ Stranica nema obrazaca, korisničkih računa ni reklamnih alata za praćenje. Sa
 ## Vanjske usluge
 
 - **Hosting (LWS)**: kao svaki web-server, čuva tehničke zapise (IP adresa, datum, tražena stranica) iz sigurnosnih razloga, ograničeno vrijeme.
-- **Mawaqit**: vaktija se prikazuje sa stranice mawaqit.net, koja prima IP adresu posjetioca radi prikaza.
 - **Karta OpenStreetMap**: karte se učitavaju sa servera OpenStreetMapa, bez kolačića.
 - **Linkovi na WhatsApp, Facebook, Google Maps i Waze**: ove usluge se kontaktiraju samo ako kliknete na link.
 

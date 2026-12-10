@@ -1,0 +1,96 @@
+---
+// Horaires de prière servis par le site lui-même : public/horaires/MM.json (issus des CSV mensuels du
+// centre, voir scripts/horaires.mjs). Le script lit le mois en cours, ajoute l'heure d'été quand le
+// Luxembourg y est (les CSV sont en heure d'hiver), et met en avant la prochaine prière.
+// Sans JavaScript, les 12 PDF mensuels restent téléchargeables.
+import type { Locale } from "../../lib/i18n";
+import { languages } from "../../lib/i18n";
+import { reglages, textes, type Textes } from "../../lib/data";
+import { asset, pageHref } from "../../lib/links";
+interface Props { locale: Locale; t: Textes; titre?: boolean }
+const { locale, t, titre = true } = Astro.props;
+const r = reglages();
+const j = t.jardin;
+const af = t.afnane;
+const prieresAr: string[] = textes("ar").jardin.prieres;
+const ids = ["fajr", "chourouq", "dhuhr", "asr", "maghrib", "isha"];
+const intl = languages[locale].intl;
+const mois = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat(intl, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2027, i, 15))));
+const arrow = "M5 12h14M13 6l6 6-6 6";
+---
+<section class="j-horaires" id="horaires" aria-labelledby="h-times">
+  <div class="container">
+    {titre && (
+      <header class="j-horaires-tete">
+        {locale !== "ar" && <p class="j-horaires-ar"><span lang="ar" dir="rtl">{textes("ar").nav.prayer}</span></p>}
+        <h2 id="h-times">{t.home.prayer.title}</h2>
+      </header>
+    )}
+    <div class="horaires" data-horaires data-base={asset("horaires/")} data-intl={intl} data-jumua={r.jumua} data-jumua-ete={r.jumua_ete || r.jumua} data-libelles={JSON.stringify({ dans: j.dans, h: j.h, min: j.min })}>
+      <p class="horaires-date" data-date aria-live="polite"></p>
+      <ol class="j-frise-prieres">
+        {j.prieres.map((nom: string, i: number) => (
+          <li class={ids[i]} data-p={ids[i]}>
+            <span class="n">{nom}</span>
+            {locale !== "ar" && <span class="r" lang="ar" dir="rtl">{prieresAr[i]}</span>}
+            <time data-heure>--:--</time>
+          </li>
+        ))}
+        <li class="jumua">
+          <span class="n">{af.jumua}</span>
+          {locale !== "ar" && <span class="r" lang="ar" dir="rtl">{textes("ar").afnane.jumua}</span>}
+          <time data-jumua-heure>{r.jumua}</time>
+        </li>
+      </ol>
+      <p class="horaires-prochaine" data-prochaine hidden><span>{j.prochaine}</span> <b data-nom></b> <span data-dans></span></p>
+    </div>
+    <div class="horaires-pdf">
+      <h3>{af.pdfTitle}</h3>
+      <p>{af.pdfLead}</p>
+      <ul>
+        {mois.map((m, i) => <li><a href={asset(`horaires/pdf/horaires-${String(i + 1).padStart(2, "0")}.pdf`)} download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>{m}</span></a></li>)}
+      </ul>
+      <p class="j-source">{af.horairesSource} <a class="lien" href={pageHref(locale, "mosquee/jumua")}><span>{t.nav.jumua}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a></p>
+    </div>
+  </div>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>("[data-horaires]");
+  if (box) {
+    const TZ = "Europe/Luxembourg";
+    const lib = JSON.parse(box.dataset.libelles || "{}");
+    const intl = box.dataset.intl || "fr-FR";
+    const parts = (d: Date) => Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "shortOffset" }).formatToParts(d).map((p) => [p.type, p.value]));
+    const now = parts(new Date());
+    const ete = /\+2/.test(now.timeZoneName || "");
+    const plus = (h: string, n: number) => { const [a, b] = h.split(":").map(Number); const m = a * 60 + b + n * 60; return `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
+    const date = box.querySelector<HTMLElement>("[data-date]");
+    if (date) date.textContent = new Intl.DateTimeFormat(intl, { timeZone: TZ, weekday: "long", day: "numeric", month: "long" }).format(new Date());
+    const jh = box.querySelector<HTMLElement>("[data-jumua-heure]");
+    if (jh && ete) jh.textContent = box.dataset.jumuaEte || jh.textContent;
+    fetch(`${box.dataset.base}${now.month}.json`)
+      .then((r) => r.json())
+      .then((d) => {
+        const jour = d.jours[Number(now.day) - 1];
+        if (!jour) return;
+        const minutes = Number(now.hour) * 60 + Number(now.minute);
+        let prochaine: HTMLElement | null = null;
+        let reste = 0;
+        box.querySelectorAll<HTMLElement>("[data-p]").forEach((li) => {
+          const h = ete ? plus(jour[li.dataset.p!], 1) : jour[li.dataset.p!];
+          li.querySelector("time")!.textContent = h;
+          const [a, b] = h.split(":").map(Number);
+          if (!prochaine && li.dataset.p !== "chourouq" && a * 60 + b > minutes) { prochaine = li; reste = a * 60 + b - minutes; }
+        });
+        const p = box.querySelector<HTMLElement>("[data-prochaine]");
+        if (prochaine && p) {
+          (prochaine as HTMLElement).classList.add("prochaine");
+          p.querySelector("[data-nom]")!.textContent = (prochaine as HTMLElement).querySelector(".n")!.textContent;
+          const hh = Math.floor(reste / 60), mm = reste % 60;
+          p.querySelector("[data-dans]")!.textContent = `${lib.dans} ${hh ? `${hh} ${lib.h} ` : ""}${mm} ${lib.min}`;
+          p.hidden = false;
+        }
+      })
+      .catch(() => {});
+  }
+</script>

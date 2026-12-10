@@ -1,8 +1,7 @@
 ---
-// Hero « Kiswa × jardin » : soie noire bord à bord, arche de mihrab brodée d'or et encadrée d'un
-// alfiz, où l'emblème officiel du centre (أفنان en coufique carré) s'écrit trait par trait, deux
-// branches d'arabesque qui poussent de chaque côté (les deux jardins de la sourate Ar-Rahman),
-// lumière de moucharabieh qui glisse sur le fond. Aucune photo. Sans animation, tout est en place.
+// Hero : soie noire bord à bord. L'emblème officiel du centre (أفنان en coufique carré) s'écrit trait
+// par trait au centre, et le même emblème, répété en nid d'abeilles, se révèle sur toute la largeur
+// de la page. Aucune photo. Sans animation, tout est en place.
 import type { Locale } from "../../lib/i18n";
 import type { Textes } from "../../lib/data";
 import { pageHref } from "../../lib/links";
@@ -13,41 +12,16 @@ const { locale, t } = Astro.props;
 const slide = t.home.slides[0];
 const j = t.jardin;
 const arrow = "M5 12h14M13 6l6 6-6 6";
-const niche = "M120 700V330A190 190 0 0 1 300 130A190 190 0 0 1 480 330V700Z";
-const perles = "M96 700V330A214 214 0 0 1 300 104A214 214 0 0 1 504 330V700";
 ---
 <section class="j-hero j-champ" aria-labelledby="hero-titre">
+  <figure class="j-hero-scene">
+    <div class="j-hero-alveoles" aria-hidden="true"></div>
+    <svg class="j-embleme" viewBox={embleme.viewBox} role="img" aria-label="أفنان">
+      {embleme.pieces.map((d, i) => <path pathLength="1" d={d} fill-rule="evenodd" style={`--d:${(i * 0.06).toFixed(2)}s`} />)}
+    </svg>
+    <p class="j-hero-verset" lang="ar" dir="rtl">﴿{afnaneVerset.texte} ۝٤٨﴾<small lang={locale}>{j.versetRef}</small></p>
+  </figure>
   <div class="container j-hero-in">
-    <figure class="j-hero-scene">
-      <svg class="j-mihrab" viewBox="0 0 600 700" aria-hidden="true" focusable="false">
-        <defs>
-          <clipPath id="j-niche-clip"><path d={niche} /></clipPath>
-          <pattern id="j-jalousie" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="skewX(-14)">
-            <g fill="none" stroke="#000" stroke-width="4"><path d="M6 6h32v32H6zM22-1l23 23-23 23L-1 22z" /></g>
-          </pattern>
-        </defs>
-        <!-- Alfiz : cadre rectangulaire autour de l'arc, à la manière maghrébine -->
-        <rect x="58" y="62" width="484" height="638" fill="none" class="j-bord" stroke-width="1.2" />
-        <rect x="68" y="72" width="464" height="628" fill="none" class="j-bord" stroke-width=".6" stroke-dasharray="2 6" />
-        <path d={perles} fill="none" class="j-perles" stroke-width="5" stroke-dasharray="0 15" stroke-linecap="round" />
-        <path d={niche} class="j-niche" />
-        <g clip-path="url(#j-niche-clip)">
-          <rect class="j-niche-ombre" x="60" y="100" width="560" height="620" fill="url(#j-jalousie)" />
-        </g>
-        <path d={niche} fill="none" class="j-bord" stroke-width="14" />
-        <path d={niche} fill="none" class="j-bord-creux" stroke-width="8" />
-        <g class="j-or">
-          <use href="#j-etoile" x="86" y="88" width="40" height="40" />
-          <use href="#j-etoile" x="474" y="88" width="40" height="40" />
-          <use href="#j-etoile" x="290" y="78" width="20" height="20" />
-        </g>
-        <g class="j-rubrique"><circle cx="106" cy="108" r="5" /><circle cx="494" cy="108" r="5" /></g>
-        <svg class="j-embleme" x="185" y="232" width="230" height="245" viewBox={embleme.viewBox} role="img" aria-label="أفنان">
-          {embleme.pieces.map((d, i) => <path pathLength="1" d={d} fill-rule="evenodd" style={`--d:${(i * 0.06).toFixed(2)}s`} />)}
-        </svg>
-      </svg>
-      <p class="j-hero-verset" lang="ar" dir="rtl">﴿{afnaneVerset.texte} ۝٤٨﴾<small lang={locale}>{j.versetRef}</small></p>
-    </figure>
     <div class="j-hero-texte">
       {slide.kicker && <p class="eye">{slide.kicker}</p>}
       <h1 id="hero-titre">{slide.title}</h1>

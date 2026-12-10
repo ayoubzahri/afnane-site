@@ -23,11 +23,11 @@ questions:
       bs: Gdje mogu pronaći vaktiju?
       lb: Wou fannen ech d'Gebietszäiten?
     a:
-      fr: "Les horaires du jour et du mois, la Jumu'a, le Ramadan et l'Aïd sont affichés en temps réel par le widget Mawaqit, sur la page Horaires de prière et dans l'application Mawaqit."
-      ar: "تُعرض مواقيت اليوم والشهر والجمعة ورمضان والعيد مباشرة عبر أداة مواقيت، في صفحة مواقيت الصلاة وفي تطبيق مواقيت."
-      en: "Daily and monthly times, Jumu'a, Ramadan and Eid are shown in real time by the Mawaqit widget, on the Prayer times page and in the Mawaqit app."
-      bs: "Dnevna i mjesečna vaktija, džuma, ramazan i bajram prikazuju se u stvarnom vremenu putem Mawaqita, na stranici Vaktija i u aplikaciji Mawaqit."
-      lb: "D'Zäite vum Dag a vum Mount, d'Jumu'a, de Ramadan an den Aïd ginn a Rietzäit vum Mawaqit-Widget gewisen, op der Säit Gebietszäiten an an der App Mawaqit."
+      fr: "Les horaires du jour et du mois et la Jumu'a sont affichés sur la page Horaires de prière, où chaque mois est aussi téléchargeable en PDF."
+      ar: "تُعرض مواقيت اليوم والشهر وموعد الجمعة في صفحة مواقيت الصلاة، ويمكن تحميل مواقيت كل شهر بصيغة PDF."
+      en: "Daily and monthly times and Jumu'a are shown on the Prayer times page, where each month can also be downloaded as a PDF."
+      bs: "Dnevna i mjesečna vaktija i džuma prikazuju se na stranici Vaktija, gdje se svaki mjesec može preuzeti i kao PDF."
+      lb: "D'Zäite vum Dag a vum Mount an d'Jumu'a stinn op der Säit Gebietszäiten, wou all Mount och als PDF erofgeluede ka ginn."
   - theme: priere
     home: true
     q:
@@ -37,11 +37,11 @@ questions:
       bs: U koliko sati je džuma-namaz?
       lb: Wéini ass d'Freidesgebiet?
     a:
-      fr: "L'heure de la Jumu'a est indiquée dans le widget Mawaqit. Nous vous conseillons d'arriver quelques minutes avant le sermon."
-      ar: "يظهر موعد صلاة الجمعة في أداة مواقيت. ننصحكم بالحضور قبل الخطبة ببضع دقائق."
-      en: "The time of Jumu'a is shown in the Mawaqit widget. We recommend arriving a few minutes before the sermon."
-      bs: "Vrijeme džume prikazano je u Mawaqitu. Preporučujemo da dođete nekoliko minuta prije hutbe."
-      lb: "D'Zäit vun der Jumu'a steet am Mawaqit-Widget. Mir roden Iech, e puer Minutte virun der Priedegt do ze sinn."
+      fr: "L'heure de la Jumu'a est indiquée sur la page Horaires de prière. Nous vous conseillons d'arriver quelques minutes avant le sermon."
+      ar: "يظهر موعد صلاة الجمعة في صفحة مواقيت الصلاة. ننصحكم بالحضور قبل الخطبة ببضع دقائق."
+      en: "The time of Jumu'a is shown on the Prayer times page. We recommend arriving a few minutes before the sermon."
+      bs: "Vrijeme džume prikazano je na stranici Vaktija. Preporučujemo da dođete nekoliko minuta prije hutbe."
+      lb: "D'Zäit vun der Jumu'a steet op der Säit Gebietszäiten. Mir roden Iech, e puer Minutte virun der Priedegt do ze sinn."
   - theme: priere
     q:
       fr: Y a-t-il un espace de prière pour les femmes ?
