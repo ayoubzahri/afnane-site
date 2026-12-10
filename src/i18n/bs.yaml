@@ -149,3 +149,42 @@ home:
   affiliations:
     title: Naše članstvo
     text: Centar Afnane je član Šure (Skupštine muslimanske zajednice Velikog Vojvodstva Luksemburg) i povezan je s Fondacijom Waqf.
+# Tekstovi naslovne stranice "Kiswa"
+kiswa:
+  place: Differdange
+  missionValues:
+    - [Namaz, Pet dnevnih namaza i džuma]
+    - [Znanje, "Kur'an, arapski jezik, islamske nauke"]
+    - [Solidarnost, Međusobna pomoć i podrška]
+    - [Dijalog, Otvorena vrata za sve]
+  domainsLead: "Šest oblasti djelovanja, jedno mjesto: džamija kao zajednički dom u Differdangeu."
+  activitiesLead: "Predavanja, tribine, mladi i solidarnost: život centra tokom cijele godine. Datumi i termini objavljuju se na WhatsAppu."
+  activityBadges:
+    - [Za, Odrasle]
+    - [Pristup, Otvoreno za sve]
+    - [Za, Mlade]
+    - [Za, Sestre]
+  educationLead: Dva programa za prenošenje Kur'ana i arapskog jezika, od najmlađih do odraslih.
+  ficheLabels: [Za, Metoda, Nivoi, Jezici]
+  fiches:
+    - [Djecu, "Čitanje, hifz, arapski jezik i islamski odgoj", "Po nivoima, od početnika do naprednih"]
+    - ["Muškarce, žene i djecu", Učenje i tedžvid u malim grupama, Svi nivoi]
+  signup: Prijava
+  verseKicker: Kur'anska inspiracija
+  verseCite: "Sura El-Alek, 96:1-5 · prijevod Besim Korkut"
+  verseText: "Čitaj, u ime Gospodara tvoga koji stvara, stvara čovjeka od ugruška! Čitaj, plemenit je Gospodar tvoj, koji poučava peru, koji čovjeka poučava onome što ne zna."
+  sepa: SEPA uplata
+  ibanCopied: IBAN kopiran
+  memberSteps:
+    - Preuzmite pristupnicu
+    - Popunite je i potpišite
+    - Pošaljite je e-mailom ili je predajte u džamiji
+  downloadForm: Preuzmite pristupnicu (PDF)
+  whatsappTitle: Službeni WhatsApp kanal
+  mawaqitTitle: Službena vaktija (Mawaqit)
+  country: Luksemburg
+  affiliationsTitle: Službene pripadnosti
+  shouraName: Šura
+  shouraSub: Skupština muslimanske zajednice Velikog Vojvodstva Luksemburg
+  waqfName: Fondacija Waqf
+  waqfSub: Fondacija Waqf Luksemburg

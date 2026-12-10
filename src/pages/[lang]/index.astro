@@ -1,19 +1,17 @@
 ---
+// Accueil « Kiswa » : soie noire brodée d'or, pierre chaude et marbre blanc, arches élancées.
+// Ordre du cahier des charges : diaporama, horaires, mission, domaines, activités, école,
+// soutenir, restez informés, FAQ, accès (le pied de page suit). Tous les textes sont écrits
+// dans la page à la compilation ; les scripts n'ajoutent que la date, le verset et la copie de l'IBAN.
 import Base from "../../layouts/Base.astro";
 import Slider from "../../components/Slider.astro";
-import Mawaqit from "../../components/Mawaqit.astro";
-import Tiles from "../../components/Tiles.astro";
-import FaqList from "../../components/FaqList.astro";
 import AccessMap from "../../components/AccessMap.astro";
-import BankDetails from "../../components/BankDetails.astro";
-import DocumentList from "../../components/DocumentList.astro";
 import Icon from "../../components/Icon.astro";
-import PartnerLogos from "../../components/PartnerLogos.astro";
 import { Image } from "astro:assets";
-import Zellige from "../../components/ornament/Zellige.astro";
-import { activites, domaines, reglages, textes } from "../../lib/data";
+import { activites, documentById, domaines, faq, reglages, t as tr, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { asset, mapLinks, pageHref } from "../../lib/links";
+import { sepaQr, whatsappLink, whatsappQr } from "../../lib/qr";
 
 export function getStaticPaths() {
   return enabledLocales.map((lang) => ({ params: { lang } }));
@@ -21,212 +19,281 @@ export function getStaticPaths() {
 const locale = Astro.params.lang as Locale;
 const t = textes(locale);
 const h = t.home;
+const k = t.kiswa;
 const r = reglages();
 const a = r.adresse;
+const b = r.banque;
 const links = mapLinks(`${a.rue}, ${a.ville}, ${a.pays}`);
 const mawaqitPage = `https://mawaqit.net/${languages[locale].mawaqit}/${r.mawaqit}`;
-// Photos de l'accueil (src/assets/photos/) ; une photo absente est simplement omise.
+const mawaqitWidget = `https://mawaqit.net/${languages[locale].mawaqit}/w/${r.mawaqit}?showOnly5PrayerTimes=0`;
+const wa = whatsappLink();
+const [qrSepa, qrWa] = await Promise.all([sepaQr(), whatsappQr()]);
+const bulletin = documentById("bulletin-adhesion");
+const pad = (n: number) => String(n).padStart(2, "0");
 const photoFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/photos/*.{jpg,jpeg,png,webp}", { eager: true });
-const photo = (name: string) => Object.entries(photoFiles).find(([k]) => k.endsWith(`/${name}`))?.[1].default;
+const photo = (name: string) => Object.entries(photoFiles).find(([p]) => p.endsWith(`/${name}`))?.[1].default;
 const missionPhoto = photo("plafond-vitraux.jpg");
-const eduPhotos = [photo("coran.jpg"), photo("lune-mosquee.jpg")];
-const quick = [
-  ["clock", t.nav.prayer, "mosquee/horaires"],
-  ["heart", t.nav.donate, "nous-soutenir/faire-un-don"],
-  ["book", t.nav.school, "activites/ecole-coranique"],
-  ["pin", h.access.title, "contact"],
+const ecolePhoto = photo("coran.jpg");
+const questions = faq().questions.filter((q) => q.home);
+// Pictogrammes sur mesure, tracés à 1,25 px sur l'arche du logo
+const glyphs: Record<string, string> = {
+  culte: "M10 42V20a14 14 0 0 1 28 0v22M4 42h40M20 42V31a4 4 0 0 1 8 0v11M24 6v3",
+  enseignement: "M9 42V19a15 15 0 0 1 30 0v23zM16 22h16M16 28h16M16 34h10",
+  jeunesse: "M5 42V30a5 5 0 0 1 10 0v12M19 42V17a5 5 0 0 1 10 0v25M33 42V24a5 5 0 0 1 10 0v18M3 42h42",
+  solidarite: "M6 42V22a10 10 0 0 1 20 0v20M22 42V22a10 10 0 0 1 20 0v20M3 42h42",
+  integration: "M18 42V18a11 11 0 0 1 22 0v24M3 31h21M18 25l6 6-6 6M3 42h42",
+  dialogue: "M4 38V20a8 8 0 0 1 16 0v18zM28 38V20a8 8 0 0 1 16 0v18zM22 26h4M22 32h4",
+};
+const romans = ["I", "II", "III", "IV", "V", "VI"];
+const arrow = "M5 12h14M13 6l6 6-6 6";
+const programmes = [
+  { title: t.nav.school, text: h.education.schoolText, href: "activites/ecole-coranique", fiche: k.fiches[0] },
+  { title: t.nav.maqraa, text: h.education.maqraaText, href: "activites/maqraa", fiche: k.fiches[1] },
 ];
+// Traduction du verset proposée par AlQuran.cloud dans la langue de la page (l'arabe seul en arabe)
+const verseEdition: Partial<Record<Locale, string>> = { fr: "fr.hamidullah", lb: "fr.hamidullah", en: "en.sahih", bs: "bs.korkut" };
+const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴿١﴾ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ﴿٢﴾ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ﴿٣﴾ الَّذِي عَلَّمَ بِالْقَلَمِ ﴿٤﴾ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ ﴿٥﴾";
 ---
 <Base locale={locale} current="">
-  <h1 class="sr-only">{t.meta.title}</h1>
-
-  <!-- 2. Diaporama d'accueil -->
+  <!-- 2. Diaporama -->
   <Slider locale={locale} t={t} />
 
-  <!-- Accès rapides -->
-  <nav class="quick-links" aria-label={t.ui.menu}>
+  <!-- 3. Horaires (Mawaqit), bandeau charbon -->
+  <section class="dark times" id="horaires" aria-labelledby="h-times">
+    <div class="container times-grid">
+      <div class="rv">
+        <p class="eye">{h.prayer.kicker}</p>
+        <h2 id="h-times">{h.prayer.title}</h2>
+        <p class="dates" data-dates={languages[locale].intl}><b data-date="greg"></b><span data-date="hijri"></span></p>
+        <div class="k-col">
+          <a class="lien" href={mawaqitPage} rel="noopener" target="_blank"><span>{t.ui.monthTimes}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+          <a class="lien" href={pageHref(locale, "mosquee/jumua")}><span>{t.nav.jumua}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+        </div>
+      </div>
+      <div class="mawaqit rv" style="--d:120ms">
+        <iframe src={mawaqitWidget} title={k.mawaqitTitle} loading="lazy" scrolling="no"></iframe>
+        <p class="mawaqit-note">Mawaqit · Afnane Differdange</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Le centre et sa mission : 55 / 45 -->
+  <section class="band" id="mission" aria-labelledby="h-mission">
+    <div class="container mission">
+      {missionPhoto && (
+        <figure class="galerie rv">
+          <Image src={missionPhoto} alt="" widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 45vw" loading="lazy" />
+          <figcaption>{k.place} · {k.country}</figcaption>
+        </figure>
+      )}
+      <div class="rv" style="--d:120ms">
+        <p class="eye">{h.mission.kicker}</p>
+        <h2 id="h-mission">{h.mission.title}</h2>
+        <p class="statement">{h.mission.text}</p>
+        <ol class="valeurs">
+          {k.missionValues.map(([titre, texte]: string[], i: number) => <li><small>{pad(i + 1)}</small><b>{titre}</b><span>{texte}</span></li>)}
+        </ol>
+        <a class="lien" href={pageHref(locale, "le-centre/qui-sommes-nous")}><span>{t.ui.learnMore}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Domaines d'action : index 01 à 06 en deux colonnes -->
+  <section class="band band-suite" id="domaines" aria-labelledby="h-domains">
     <div class="container">
-      <ul>
-        {quick.map(([icon, label, href]) => (
-          <li>
-            <a href={pageHref(locale, href)}>
-              <Icon name={icon} size={22} />
-              <span>{label}</span>
-              <Icon name="arrow" size={16} class="flip-rtl quick-arrow" />
-            </a>
+      <hr class="filet" />
+      <div class="index-head rv">
+        <div><p class="eye">{h.domains.kicker}</p><h2 id="h-domains">{h.domains.title}</h2></div>
+        <p class="lead">{k.domainsLead}</p>
+      </div>
+      <ol class="index">
+        {domaines().map((d, i) => (
+          <li class="rv" style={`--d:${(i % 2) * 90}ms`}>
+            <span class="num" aria-hidden="true">{pad(i + 1)}</span>
+            <h3>
+              {glyphs[d.id] && <span class="glyph" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d={glyphs[d.id]} /></svg></span>}
+              <a href={pageHref(locale, "le-centre/domaines-d-action")}>{tr(d.title, locale)}</a>
+            </h3>
+            <p>{tr(d.text, locale)}</p>
+            <span class="diag" aria-hidden="true">↗</span>
           </li>
         ))}
-      </ul>
-    </div>
-  </nav>
-
-  <!-- 3. Horaires du jour -->
-  <section class="section prayer-band" aria-labelledby="h-prayer">
-    <Zellige class="prayer-pattern" tile={56} />
-    <div class="container two-col">
-      <div class="prayer-intro">
-        <h2 id="h-prayer">{h.prayer.title}</h2>
-        <p class="date-line" data-dates={languages[locale].intl} hidden><span data-date="greg"></span><span data-date="hijri"></span></p>
-        <div class="prayer-links">
-          <a class="text-link" href={pageHref(locale, "mosquee/jumua")}>{t.nav.jumua} <Icon name="arrow" size={16} class="flip-rtl" /></a>
-          <a class="text-link" href={mawaqitPage} rel="noopener" target="_blank">{t.ui.monthTimes} <Icon name="arrow" size={16} class="flip-rtl" /></a>
-        </div>
-      </div>
-      <div class="prayer-frame"><Mawaqit locale={locale} title={t.ui.prayerTitle} /></div>
+      </ol>
     </div>
   </section>
 
-  <!-- 4. Le centre et sa mission, 5. Domaines d'action -->
-  <section class="section" aria-labelledby="h-mission">
+  <!-- 6. Nos activités : diptyque sur noir, colonne titre fixe -->
+  <section class="band dark motif" id="activites" aria-labelledby="h-acts">
+    <div class="container acts">
+      <div class="acts-side rv">
+        <p class="eye">{h.activities.kicker}</p>
+        <h2 id="h-acts">{h.activities.title}</h2>
+        <p class="lead">{k.activitiesLead}</p>
+        <a class="lien" href={pageHref(locale, "activites/nos-activites")}><span>{t.nav.ourActivities}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+      </div>
+      <ol class="romains">
+        {activites().map((d, i) => (
+          <li class="rv" style={`--d:${i * 80}ms`}>
+            <span class="roman" aria-hidden="true">{romans[i]}</span>
+            <div>
+              <h3>{tr(d.title, locale)}</h3>
+              <p>{tr(d.text, locale)}</p>
+              {k.activityBadges[i] && <ul class="badges"><li>{k.activityBadges[i][0]} · <b>{k.activityBadges[i][1]}</b></li></ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. École coranique et maqraa -->
+  <section class="band" id="ecole" aria-labelledby="h-edu">
     <div class="container">
-      <div class:list={["two-col", "mission", { "has-photo": missionPhoto }]}>
-        {missionPhoto && (
-          <figure class="mission-photo">
-            <Image src={missionPhoto} alt="" widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" />
-          </figure>
-        )}
+      <div class="index-head rv">
+        <div><p class="eye">{h.education.kicker}</p><h2 id="h-edu">{h.education.title}</h2></div>
+        <p class="lead">{k.educationLead}</p>
+      </div>
+      <div class="ecole">
+        {ecolePhoto && <figure class="ecole-photo rv"><Image src={ecolePhoto} alt="" widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 30vw" loading="lazy" /></figure>}
+        {programmes.map((p, i) => (
+          <article class="prog rv" style={`--d:${(i + 1) * 100}ms`}>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <dl class="fiche">
+              {p.fiche.map((v: string, j: number) => <div><dt>{k.ficheLabels[j]}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <ul class="badges"><li>{k.ficheLabels[3]} · <b dir="ltr">FR · AR · LB</b></li></ul>
+            <a class="btn btn-sombre" href={pageHref(locale, p.href)}><span>{k.signup}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+          </article>
+        ))}
+      </div>
+      <aside class="verset rv" aria-labelledby="h-verset" data-edition={verseEdition[locale] ?? ""}>
+        <p class="verset-ar" lang="ar" dir="rtl">{verseAr}</p>
         <div>
-          <h2 id="h-mission">{h.mission.title}</h2>
-          <p class="statement">{h.mission.text}</p>
-          <a class="text-link" href={pageHref(locale, "le-centre/qui-sommes-nous")}>{t.ui.learnMore} <Icon name="arrow" size={16} class="flip-rtl" /></a>
+          <p class="eye" id="h-verset">{k.verseKicker}</p>
+          {k.verseText && <p class="verset-tr">{k.verseText}</p>}
+          <cite>{k.verseCite}</cite>
         </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 8. Nous soutenir : adhésion et virement SEPA, 50 / 50 -->
+  <section class="band band-suite" id="soutenir" aria-labelledby="h-support">
+    <div class="container">
+      <div class="index-head rv">
+        <div><p class="eye">{h.support.kicker}</p><h2 id="h-support">{h.support.title}</h2></div>
+        <p class="lead">{h.support.donateText}</p>
       </div>
-      <div role="region" aria-labelledby="h-domains">
-        <h2 id="h-domains" class="sr-only">{h.domains.title}</h2>
-        <Tiles items={domaines()} locale={locale} />
+      <div class="support">
+        <article class="member rv">
+          <h3>{h.support.memberTitle}</h3>
+          <p>{h.support.memberText}</p>
+          <ol class="steps">{k.memberSteps.map((s: string) => <li>{s}</li>)}</ol>
+          <div class="k-row">
+            {bulletin
+              ? <a class="btn btn-sombre" href={asset(`documents/${bulletin.file}`)} download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>{k.downloadForm}</span></a>
+              : <a class="btn btn-sombre" href={pageHref(locale, "nous-soutenir/devenir-adherent")}><span>{t.nav.membership}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>}
+          </div>
+        </article>
+        <article class="sepa rv" style="--d:120ms">
+          <div class="sepa-top">
+            <div><p class="eye">{k.sepa}</p><h3>{h.support.donateTitle}</h3></div>
+            <span class="puce" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="sepa-body">
+            <dl>
+              <div class="field"><dt>{t.ui.holder}</dt><dd>{b.titulaire}</dd></div>
+              <div class="field iban"><dt>{t.ui.iban}</dt><dd dir="ltr" data-iban>{b.iban}</dd></div>
+              <div class="field-pair">
+                <div class="field"><dt>{t.ui.bic}</dt><dd dir="ltr">{b.bic}</dd></div>
+                <div class="field"><dt>{t.ui.reference}</dt><dd>{b.reference}</dd></div>
+              </div>
+            </dl>
+            <figure class="qr-sepa"><span class="qrsvg" role="img" aria-label={t.ui.sepaQr} set:html={qrSepa} /><figcaption>{t.ui.sepaQr}</figcaption></figure>
+          </div>
+          <div class="copy-row">
+            <button class="btn btn-or" type="button" data-copy-iban={b.iban.replace(/\s/g, "")}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="8" y="8" width="12" height="12" /><path d="M16 8V4H4v12h4" /></svg><span>{t.ui.copyIban}</span></button>
+            <span class="copied" role="status"><span>{k.ibanCopied}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 6. Nos activités, 7. École coranique et maqraa -->
-  <section class="section section-alt" aria-labelledby="h-activities">
+  <!-- 9. Restez informés (fond blanc) -->
+  <section class="band blanc" aria-labelledby="h-news">
     <div class="container">
-      <div class="section-top">
-        <h2 id="h-activities">{h.activities.title}</h2>
-        <a class="text-link" href={pageHref(locale, "activites/nos-activites")}>{t.nav.ourActivities} <Icon name="arrow" size={16} class="flip-rtl" /></a>
+      <div class="social rv">
+        <div><p class="eye">{h.news.kicker}</p><h2 id="h-news">{h.news.title}</h2></div>
+        <div class="wa">
+          <div>
+            <h3>{k.whatsappTitle}</h3>
+            <p>{h.news.whatsappText}</p>
+            <a class="btn btn-sombre" href={wa} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /><span>{t.ui.join}</span></a>
+          </div>
+          <figure class="qrbox"><span set:html={qrWa} /><figcaption>{t.ui.scanQr}</figcaption></figure>
+        </div>
+        <div>
+          <h3>{t.ui.facebook}</h3>
+          <p>{h.news.facebookText}</p>
+          <a class="btn btn-bronze" href={r.liens.facebook} rel="noopener" target="_blank"><Icon name="facebook" size={18} /><span>{t.ui.follow}</span></a>
+        </div>
       </div>
-      <Tiles items={activites()} locale={locale} variant="card" />
+    </div>
+  </section>
 
-      <div class="edu-grid" role="region" aria-labelledby="h-education">
-        <h2 id="h-education" class="sr-only">{h.education.title}</h2>
-        {[
-          ["book", t.nav.school, h.education.schoolText, "activites/ecole-coranique"],
-          ["users", t.nav.maqraa, h.education.maqraaText, "activites/maqraa"],
-        ].map(([icon, title, text, href], i) => (
-          <a class:list={["edu-card", { "has-photo": eduPhotos[i] }]} href={pageHref(locale, href)}>
-            {eduPhotos[i] && <Image class="edu-photo" src={eduPhotos[i]!} alt="" widths={[480, 900]} sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" />}
-            <span class="item-icon"><Icon name={icon} size={20} /></span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <span class="text-link">{h.education.cta} <Icon name="arrow" size={16} class="flip-rtl" /></span>
-          </a>
+  <!-- 10. FAQ éditoriale, 35 / 65 -->
+  <section class="band" id="faq" aria-labelledby="h-faq">
+    <div class="container faq">
+      <div class="faq-side rv">
+        <p class="eye">{h.faq.kicker}</p>
+        <h2 id="h-faq">{h.faq.title}</h2>
+        <p class="lead">{t.ui.questionText}</p>
+        <div class="k-col">
+          <a class="btn btn-sombre" href={`mailto:${r.email}`}><span>{r.email}</span></a>
+          <a class="btn btn-bronze" href={r.liens.whatsapp_contact} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /><bdi dir="ltr">{r.telephone}</bdi></a>
+          <a class="lien" href={pageHref(locale, "contact/faq")}><span>{t.ui.allQuestions}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+        </div>
+      </div>
+      <div class="qa rv" style="--d:120ms">
+        {questions.map((q, i) => (
+          <details open={i === 0}>
+            <summary><small>{pad(i + 1)}</small><span>{tr(q.q, locale)}</span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="ans"><div><p>{tr(q.a, locale)}</p></div></div>
+          </details>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 8. Nous soutenir -->
-  <section class="section" aria-labelledby="h-support">
-    <div class="container">
-      <div class="section-top"><h2 id="h-support">{h.support.title}</h2></div>
-      <div class="support-grid">
-        <article>
-          <h3>{h.support.memberTitle}</h3>
-          <p>{h.support.memberText}</p>
-          <DocumentList locale={locale} t={t} ids={["bulletin-adhesion"]} />
-          <p class="button-row"><a class="btn btn-primary" href={pageHref(locale, "nous-soutenir/devenir-adherent")}>{t.nav.membership}</a></p>
-        </article>
-        <article class="support-donate">
-          <h3>{h.support.donateTitle}</h3>
-          <p>{h.support.donateText}</p>
-          <BankDetails t={t} />
-          <p class="button-row"><a class="btn btn-outline" href={pageHref(locale, "nous-soutenir/faire-un-don")}>{t.nav.donate}</a></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Restez informés -->
-  <section class="section section-alt" aria-labelledby="h-news">
-    <div class="container">
-      <div class="section-top"><h2 id="h-news">{h.news.title}</h2></div>
-      <div class="social-grid">
-        <article class="social-card">
-          <img src={asset("images/qr/whatsapp.png")} alt={t.ui.scanQr} width="112" height="112" loading="lazy" />
-          <div>
-            <h3><Icon name="whatsapp" /> {t.ui.whatsapp}</h3>
-            <p>{h.news.whatsappText}</p>
-            <a class="btn btn-primary" href={r.liens.whatsapp_chaine} rel="noopener" target="_blank">{t.ui.join}</a>
-          </div>
-        </article>
-        <article class="social-card">
-          <div>
-            <h3><Icon name="facebook" /> {t.ui.facebook}</h3>
-            <p>{h.news.facebookText}</p>
-            <a class="btn btn-outline" href={r.liens.facebook} rel="noopener" target="_blank">{t.ui.follow}</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. FAQ -->
-  <section class="section" aria-labelledby="h-faq">
-    <div class="container two-col">
-      <div>
-        <h2 id="h-faq">{h.faq.title}</h2>
-        <a class="text-link" href={pageHref(locale, "contact/faq")}>{t.ui.allQuestions} <Icon name="arrow" size={16} class="flip-rtl" /></a>
-      </div>
-      <FaqList locale={locale} homeOnly />
-    </div>
-  </section>
-
-  <!-- 11. Accès -->
-  <section class="section section-alt" aria-labelledby="h-access">
-    <div class="container access">
-      <div>
+  <!-- 11. Accès, 45 / 55 -->
+  <section class="band band-suite" id="acces" aria-labelledby="h-access">
+    <div class="container access-k">
+      <div class="rv">
+        <p class="eye">{h.access.kicker}</p>
         <h2 id="h-access">{h.access.title}</h2>
-        <p class="address-big"><a href={links.google} rel="noopener" target="_blank"><bdi>{a.rue}</bdi><br />{a.ville}</a></p>
-        <ul class="info-list">
+        <p class="addr"><bdi>{a.rue}</bdi><span>{a.code_postal} {a.ville}</span><small>{k.country}</small></p>
+        <ul class="infos">
           <li><Icon name="bus" /><span>{a.bus || h.access.bus}</span></li>
           <li><Icon name="parking" /><span>{a.parking || h.access.parking}</span></li>
+          <li><Icon name="phone" /><a href={`tel:${r.telephone.replace(/\s/g, "")}`}><bdi dir="ltr">{r.telephone}</bdi></a></li>
         </ul>
-        <p class="button-row">
-          <a class="btn btn-primary" href={links.google} rel="noopener" target="_blank">{t.ui.openInGoogleMaps}</a>
-          <a class="btn btn-outline" href={links.waze} rel="noopener" target="_blank">{t.ui.openInWaze}</a>
-        </p>
+        <div class="k-row">
+          <a class="btn btn-sombre" href={links.google} rel="noopener" target="_blank">{t.ui.openInGoogleMaps}</a>
+          <a class="btn btn-bronze" href={links.waze} rel="noopener" target="_blank">{t.ui.openInWaze}</a>
+        </div>
       </div>
-      <AccessMap title={t.ui.mapTitle} />
-    </div>
-  </section>
-
-  <!-- Question ? (comme le dernier bloc de shoura.lu) -->
-  <section class="section question-band" aria-labelledby="h-question">
-    <div class="container question-inner">
-      <div>
-        <h2 id="h-question">{t.ui.questionTitle}</h2>
-        <p>{t.ui.questionText}</p>
+      <div class="plan rv" style="--d:120ms">
+        <AccessMap title={t.ui.mapTitle} />
+        <p class="tag"><b>Afnane</b><bdi>{a.rue}</bdi> · {a.ville}</p>
       </div>
-      <p class="button-row">
-        <a class="btn btn-primary" href={pageHref(locale, "contact")}>{t.ui.contactUs}</a>
-        <a class="btn btn-outline" href={r.liens.whatsapp_contact} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /> {t.ui.whatsapp}</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- 12. Affiliations (le pied de page suit) -->
-  <section class="section affiliations" aria-labelledby="h-affiliations">
-    <div class="container">
-      <h2 id="h-affiliations">{h.affiliations.title}</h2>
-      <p>{h.affiliations.text}</p>
-      <PartnerLogos />
     </div>
   </section>
 </Base>
 
 <script>
-  // Date du jour et date de l'Hégire (calendrier Umm al-Qura), dans la langue de la page.
-  // Calculée par le navigateur : rien à mettre à jour. Reste cachée si le navigateur ne sait pas faire.
+  // Date du jour et date de l'Hégire (calendrier Umm al-Qura du navigateur), dans la langue de la page.
   const line = document.querySelector<HTMLElement>("[data-dates]");
   if (line) {
     try {
@@ -234,9 +301,39 @@ const quick = [
       const now = new Date();
       line.querySelector('[data-date="greg"]')!.textContent = new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
       line.querySelector('[data-date="hijri"]')!.textContent = new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { day: "numeric", month: "long", year: "numeric" }).format(now);
-      line.hidden = false;
     } catch {
-      /* navigateur trop ancien */
+      line.hidden = true;
     }
+  }
+
+  // Copier l'IBAN, avec une coche qui se trace
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-iban]").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      const ok = btn.parentElement?.querySelector<HTMLElement>(".copied");
+      try { await navigator.clipboard.writeText(btn.dataset.copyIban!); } catch { return; }
+      if (!ok) return;
+      ok.classList.remove("on");
+      void ok.offsetWidth;
+      ok.classList.add("on");
+      setTimeout(() => ok.classList.remove("on"), 2800);
+    }),
+  );
+
+  // Verset (Al-Alaq 96 : 1-5) : le texte écrit dans la page reste si AlQuran.cloud ne répond pas.
+  const verset = document.querySelector<HTMLElement>(".verset");
+  if (verset) {
+    const edition = verset.dataset.edition;
+    const chiffres = "١٢٣٤٥";
+    Promise.all([1, 2, 3, 4, 5].map((n) =>
+      fetch(`https://api.alquran.cloud/v1/ayah/96:${n}/editions/quran-uthmani${edition ? "," + edition : ""}`).then((r) => r.json()),
+    ))
+      .then((res) => {
+        const ar = res.map((r, i) => `${r.data[0].text} ﴿${chiffres[i]}﴾`).join(" ");
+        const arEl = verset.querySelector(".verset-ar");
+        if (arEl && ar) arEl.textContent = ar;
+        const trEl = verset.querySelector(".verset-tr");
+        if (trEl && edition) trEl.textContent = res.map((r) => r.data[1].text.trim()).join(" ");
+      })
+      .catch(() => {});
   }
 </script>
