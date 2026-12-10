@@ -3,6 +3,7 @@
 // Fichiers : public/images/partenaires/shoura.svg et waqf.png (fournis par le responsable).
 // Posés sur une plaque claire pour rester lisibles en thème nuit.
 import { reglages } from "../lib/data";
+import fs from "node:fs";
 import { asset } from "../lib/links";
 interface Props { size?: "small" | "large" }
 const { size = "large" } = Astro.props;
@@ -10,10 +11,10 @@ const r = reglages();
 const logos = [
   { href: r.liens.shoura, src: "images/partenaires/shoura.svg", alt: "Shoura – Assemblée de la communauté musulmane du Luxembourg" },
   { href: r.liens.waqf, src: "images/partenaires/waqf.png", alt: "Fondation Waqf Luxembourg" },
-];
+].filter((l) => fs.existsSync(`public/${l.src}`)); // un logo absent n'est pas affiché
 ---
-<ul class:list={["partner-logos", `partner-logos-${size}`]}>
+{logos.length > 0 && <ul class:list={["partner-logos", `partner-logos-${size}`]}>
   {logos.map((l) => (
     <li><a href={l.href} rel="noopener" target="_blank"><img src={asset(l.src)} alt={l.alt} loading="lazy" decoding="async" /></a></li>
   ))}
-</ul>
+</ul>}
