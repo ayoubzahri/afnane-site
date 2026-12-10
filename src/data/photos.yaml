@@ -3,11 +3,11 @@
 # Pour changer une photo : déposer le fichier dans src/assets/photos/ et modifier le nom ici.
 # Pour retirer la photo d'une page : supprimer sa ligne.
 pages:
-  centre: plafond-vitraux.jpg
-  about: plafond-vitraux.jpg
-  mission: plafond-vitraux.jpg
-  domains: plafond-vitraux.jpg
-  affiliations: plafond-vitraux.jpg
+  centre: kaaba-minarets.jpg
+  about: kaaba-minarets.jpg
+  mission: kaaba-minarets.jpg
+  domains: kaaba-minarets.jpg
+  affiliations: kaaba-minarets.jpg
   mosque: kaaba.jpg
   prayer: kaaba.jpg
   jumua: kaaba.jpg
@@ -23,8 +23,7 @@ pages:
 # Crédits (licence gratuite Magnific/Freepik : attribution obligatoire ; Pexels : attribution conseillée).
 # Affichés sur la page Mentions légales.
 credits:
-  - { fichier: "slider/slide-2.jpg, slider/slide-3.jpg", sujet: "La Kaaba et la mosquée sacrée de La Mecque", auteur: "Rushdi Fatani", site: Pexels, url: "https://www.pexels.com/@rushdi-fatani-782816372/" }
+  - { fichier: "slider/slide-2.jpg, slider/slide-3.jpg, photos/kaaba-minarets.jpg", sujet: "La Kaaba et la mosquée sacrée de La Mecque", auteur: "Rushdi Fatani", site: Pexels, url: "https://www.pexels.com/@rushdi-fatani-782816372/" }
   - { fichier: "slider/slide-1.jpg, photos/kaaba.jpg", sujet: "La Kaaba", auteur: "Earth Photart", site: Pexels, url: "https://www.pexels.com/photo/35315920/" }
   - { fichier: "slider/slide-4.jpg, photos/lune-mosquee.jpg", sujet: "Clair de lune dans une mosquée", auteur: "GarryKillian", site: Magnific, url: "https://www.magnific.com/free-photo/moon-light-shine-through-window-into-islamic-mosque-interior_15347313.htm" }
-  - { fichier: "photos/plafond-vitraux.jpg", sujet: "Plafond à vitraux", auteur: "pvproductions", site: Magnific, url: "https://www.magnific.com/free-photo/ceiling-with-stained-glass-windows-many-ornaments-details-traditional-oriental-style-with-sun-highlights_13333622.htm" }
   - { fichier: "photos/coran.jpg", sujet: "Coran, chapelet et douceurs", auteur: "Magnific", site: Magnific, url: "https://www.magnific.com/free-photo/sweets-near-quran-beads_2675703.htm" }
