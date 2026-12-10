@@ -11,7 +11,7 @@ import Icon from "../../components/Icon.astro";
 import PartnerLogos from "../../components/PartnerLogos.astro";
 import { activites, allPages, domaines, menu, page, parentOf, photos, reglages, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
-import { mapLinks, pageHref } from "../../lib/links";
+import { asset, mapLinks, pageHref } from "../../lib/links";
 import { pagePhoto } from "../../lib/photos";
 
 export function getStaticPaths() {
@@ -84,6 +84,9 @@ const docsFor: Record<string, string[]> = {
 
     {cle === "school" && (
       <p class="button-row"><a class="btn btn-outline" href={mail(t.nav.school)}><Icon name="mail" size={18} /> {r.email}</a></p>
+    )}
+    {cle === "maqraa" && (
+      <img class="logo-maqraa logo-maqraa-page" src={asset("images/maqraa-afnane.jpg")} alt="مقرأة أفنان – Maqraat Afnane" width="994" height="1542" loading="lazy" decoding="async" />
     )}
     {cle === "maqraa" && (
       <p class="button-row">

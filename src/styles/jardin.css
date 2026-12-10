@@ -297,3 +297,6 @@ html[lang="ar"] .member-banque dt { letter-spacing: 0; font-size: 0.9rem; }
 /* Carte don sans QR : hauteur du contenu */
 .sepa { align-self: start; }
 .titulaire-adresse { display: block; margin-top: 0.25rem; font-size: 0.85em; font-weight: 400; opacity: 0.75; }
+/* Logo officiel de la Maqraat Afnane, tel quel (aucun filtre) */
+.logo-maqraa { display: block; width: 120px; height: auto; margin: 0 0 1.2rem; }
+.logo-maqraa-page { width: min(220px, 60%); margin: 2rem 0; }
