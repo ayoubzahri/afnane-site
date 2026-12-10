@@ -1,6 +1,6 @@
 ---
 title: "Koranschoul"
-intro: "D'Koranschoul empfänkt Kanner, fir de Koran ze liesen an ze memoriséieren, Arabesch ze léieren an d'Grondlage vun der islamescher Erzéiung."
+intro: "D'Koranschoul empfänkt Kanner, fir de Koran ze liesen an ze memoriséieren an d'Grondlage vun der islamescher Erzéiung."
 action: { label: "Aschreiwungsformulaire schécken", href: "mailto:{email}?subject=Aschreiwung%20Koranschoul" }
 ---
 
@@ -11,7 +11,6 @@ Fir Kanner vun *Alter nach ze ergänzen* un, no Niveau agedeelt.
 ## Wéi et funktionéiert
 
 - De Koran liesen a memoriséieren, mat de Reegele vum Tajwid.
-- Arabesch Sprooch: liesen, schreiwen, Vokabulär.
 - Islamesch Erzéiung: d'Gebiet, gutt Behuelen, d'Geschichte vun de Prophéiten.
 
 ## Aschreiwung

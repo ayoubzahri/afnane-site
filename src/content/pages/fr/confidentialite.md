@@ -9,7 +9,6 @@ Le site ne comporte aucun formulaire, aucun compte et aucun outil de suivi publi
 ## Services tiers
 
 - **Hébergeur (LWS)** : comme tout serveur web, il enregistre des journaux techniques (adresse IP, date, page demandée) pour la sécurité, pendant une durée limitée.
-- **Widget Mawaqit** : les horaires de prière sont affichés depuis mawaqit.net, qui reçoit l'adresse IP du visiteur pour afficher le widget.
 - **Carte OpenStreetMap** : les fonds de carte sont chargés depuis les serveurs d'OpenStreetMap, sans cookie.
 - **Liens WhatsApp, Facebook, Google Maps, Waze** : ces services ne sont contactés que si vous cliquez sur le lien.
 

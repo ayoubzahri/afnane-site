@@ -11,4 +11,4 @@ intro: "Är Donen halen d'Moschee um Liewen. Si ginn ausschliisslech per Bankiww
 
 ## Wéi ee spent
 
-Maacht eng Iwwerweisung op de Kont vum Zenter, oder scannt de QR-Code mat der App vun Ärer Bank: D'Informatioune ginn automatesch ausgefëllt. Gitt w.e.g. d'Referenz hei drënner un, fir datt Ären Don richteg zougedeelt gëtt.
+Maacht eng Iwwerweisung op de Kont vum Zenter. Gitt w.e.g. d'Referenz hei drënner un, fir datt Ären Don richteg zougedeelt gëtt.

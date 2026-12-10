@@ -7,7 +7,7 @@ action: { label: "Member ginn", href: "~/nous-soutenir/devenir-adherent" }
 No senge Statute wëll den Islamesche a kulturellen Zenter Afnane:
 
 - de Gleewegen eng Plaz fir de Gottesdéngscht ubidden an déi deeglech Gebieder, d'Freidesgebiet an d'Gebieder vun den Aïd-Feierdeeg organiséieren;
-- Kanner an Erwuessener de Koran, d'arabesch Sprooch an d'islamesch Wëssenschafte léieren;
+- Kanner an Erwuessener de Koran an d'islamesch Wëssenschafte léieren;
 - kulturell, pädagogesch a sozial Aktivitéiten ubidden, virun allem fir Jugendlecher a Famillen;
 - géigesäiteg Hëllef a Solidaritéit fërderen;
 - zum Dialog an zum Zesummeliewen zu Lëtzebuerg bäidroen.

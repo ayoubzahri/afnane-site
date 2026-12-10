@@ -15,6 +15,6 @@ Den Zenter ass eng Associatioun ouni Gewënnzweck no Lëtzebuerger Recht. E gët
 ## Eis Wäerter
 
 - **Empfang**: D'Moschee ass op fir jiddereen, mat Respekt fir d'Plaz.
-- **Wëssen weiderginn**: de Koran, d'arabesch Sprooch an d'Wäerter vum Islam mat Gedold léieren.
+- **Wëssen weiderginn**: de Koran an d'Wäerter vum Islam mat Gedold léieren.
 - **Solidaritéit**: Famillen a Leit an Nout ënnerstëtzen.
 - **Dialog**: Vertrauen opbaue mat den Awunner, den Institutiounen an aneren Communautéiten.

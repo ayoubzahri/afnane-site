@@ -9,7 +9,6 @@ De Site huet keng Formulairen, keng Konten a keng Reklamm-Tracker. En sammelt se
 ## Servicer vun Drëtten
 
 - **Hosting (LWS)**: Wéi all Webserver späichert e technesch Logbicher (IP-Adress, Datum, ugefrote Säit) aus Sécherheetsgrënn, fir eng begrenzten Zäit.
-- **Mawaqit-Widget**: D'Gebietszäite ginn iwwer mawaqit.net gewisen, dat d'IP-Adress vum Visiteur kritt, fir de Widget unzeweisen.
 - **OpenStreetMap-Kaart**: D'Kaarte ginn ouni Cookien vun de Serveure vun OpenStreetMap gelueden.
 - **Linke fir WhatsApp, Facebook, Google Maps a Waze**: Dës Servicer ginn nëmme kontaktéiert, wann Dir op de Link klickt.
 

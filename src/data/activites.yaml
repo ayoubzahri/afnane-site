@@ -3,11 +3,11 @@
   icon: book
   title: { fr: Cours pour adultes, ar: دروس للكبار, en: Classes for adults, bs: Predavanja za odrasle, lb: Coursen fir Erwuessener }
   text:
-    fr: Cours réguliers de sciences islamiques, de tajwid et de langue arabe.
-    ar: دروس منتظمة في العلوم الشرعية والتجويد واللغة العربية.
-    en: Regular classes in Islamic sciences, tajwid and Arabic.
-    bs: Redovna predavanja iz islamskih nauka, tedžvida i arapskog jezika.
-    lb: Regelméisseg Coursen an islamesche Wëssenschaften, Tajwid an arabescher Sprooch.
+    fr: Cours réguliers de sciences islamiques et de tajwid.
+    ar: دروس منتظمة في العلوم الشرعية والتجويد.
+    en: Regular classes in Islamic sciences and tajwid.
+    bs: Redovna predavanja iz islamskih nauka i tedžvida.
+    lb: Regelméisseg Coursen an islamesche Wëssenschaften an Tajwid.
 - id: conferences
   icon: chat
   title: { fr: Conférences, ar: محاضرات, en: Talks, bs: Predavanja i tribine, lb: Konferenzen }
@@ -21,11 +21,11 @@
   icon: users
   title: { fr: Jeunesse, ar: الشباب, en: Youth, bs: Mladi, lb: Jugend }
   text:
-    fr: Rencontres, sorties et activités sportives pour les jeunes.
-    ar: لقاءات ورحلات وأنشطة رياضية للشباب.
-    en: Meetups, outings and sports activities for young people.
-    bs: Druženja, izleti i sportske aktivnosti za mlade.
-    lb: Treffen, Ausflich a Sportaktivitéite fir Jugendlecher.
+    fr: Rencontres, sorties et activités culturelles pour les jeunes.
+    ar: لقاءات ورحلات وأنشطة ثقافية للشباب.
+    en: Meetups, outings and cultural activities for young people.
+    bs: Druženja, izleti i kulturne aktivnosti za mlade.
+    lb: Treffen, Ausflich a kulturell Aktivitéite fir Jugendlecher.
 - id: soeurs
   icon: heart
   title: { fr: Sœurs et solidarité, ar: الأخوات والتضامن, en: Sisters and solidarity, bs: Sestre i solidarnost, lb: Schwësteren a Solidaritéit }

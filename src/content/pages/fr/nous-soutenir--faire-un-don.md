@@ -11,4 +11,4 @@ intro: "Vos dons font vivre la mosquée. Ils se font uniquement par virement ban
 
 ## Comment donner ?
 
-Faites un virement sur le compte du centre, ou scannez le QR code avec l'application de votre banque : les informations se remplissent automatiquement. Indiquez la référence ci-dessous pour que votre don soit bien affecté.
+Faites un virement sur le compte du centre. Indiquez la référence ci-dessous pour que votre don soit bien affecté.

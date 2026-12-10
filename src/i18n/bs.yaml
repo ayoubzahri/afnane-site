@@ -104,7 +104,7 @@ home:
       href: activites/nos-activites
     - kicker: Kur'an
       title: Naučite čitati i učiti Kur'an
-      text: Grupe za muškarce, žene i djecu, svi nivoi.
+      text: Samo za odrasle muškarce, svi nivoi.
       cta: "Maqraa: prijava"
       href: activites/maqraa
   prayer:
@@ -113,7 +113,7 @@ home:
   mission:
     kicker: Naša misija
     title: Centar i njegova misija
-    text: Centar Afnane okuplja vjernike na namazu, podučava Kur'an i arapski jezik djecu i odrasle, te radi na solidarnosti i dijalogu u Differdangeu.
+    text: Centar Afnane okuplja vjernike na namazu, podučava Kur'an djecu i odrasle, te radi na solidarnosti i dijalogu u Differdangeu.
   domains:
     kicker: Šta radimo
     title: Područja djelovanja
@@ -123,8 +123,8 @@ home:
   education:
     kicker: Obrazovanje
     title: Mekteb i maqraa
-    schoolText: "Za djecu: čitanje i hifz Kur'ana, arapski jezik i islamski odgoj, po nivoima."
-    maqraaText: "Za odrasle i djecu: učenje i tedžvid u malim grupama (muškarci, žene, djeca)."
+    schoolText: "Za djecu: čitanje i hifz Kur'ana i islamski odgoj, po nivoima."
+    maqraaText: "Samo za odrasle muškarce: učenje i tedžvid u malim grupama."
     cta: Kako se prijaviti
   support:
     kicker: Podržite nas
@@ -144,8 +144,8 @@ home:
   access:
     kicker: Pristup
     title: Kako doći do džamije
-    bus: "Autobus: stanica i linije bit će dopunjeni."
-    parking: "Parking: informacije bit će dopunjene."
+    bus: "Autobus: stanice Differdange, Maartplaz i Differdange, Schoul."
+    parking: "Parking: Aalt Stadhaus Differdange i Cactus Marché Differdange."
   affiliations:
     title: Naše članstvo
     text: Centar Afnane je član Šure (Skupštine muslimanske zajednice Velikog Vojvodstva Luksemburg) i povezan je s Fondacijom Waqf.
@@ -154,7 +154,7 @@ kiswa:
   place: Differdange
   missionValues:
     - [Namaz, Pet dnevnih namaza i džuma]
-    - [Znanje, "Kur'an, arapski jezik, islamske nauke"]
+    - [Znanje, "Kur'an i islamske nauke"]
     - [Solidarnost, Međusobna pomoć i podrška]
     - [Dijalog, Otvorena vrata za sve]
   domainsLead: "Šest oblasti djelovanja, jedno mjesto: džamija kao zajednički dom u Differdangeu."
@@ -164,11 +164,11 @@ kiswa:
     - [Pristup, Otvoreno za sve]
     - [Za, Mlade]
     - [Za, Sestre]
-  educationLead: Dva programa za prenošenje Kur'ana i arapskog jezika, od najmlađih do odraslih.
+  educationLead: Dva programa za prenošenje Kur'ana, od najmlađih do odraslih.
   ficheLabels: [Za, Metoda, Nivoi, Jezici]
   fiches:
-    - [Djecu, "Čitanje, hifz, arapski jezik i islamski odgoj", "Po nivoima, od početnika do naprednih"]
-    - ["Muškarce, žene i djecu", Učenje i tedžvid u malim grupama, Svi nivoi]
+    - [Djecu, "Čitanje, hifz i islamski odgoj", "Po nivoima, od početnika do naprednih"]
+    - ["Samo odrasle muškarce", Učenje i tedžvid u malim grupama, Svi nivoi]
   signup: Prijava
   verseKicker: Kur'anska inspiracija
   verseCite: "Sura El-Alek, 96:1-5 · prijevod Besim Korkut"
@@ -203,3 +203,27 @@ jardin:
   chiffresLatins: Latinične brojke 0123
   versetRef: "Sura Er-Rahman, 55:48"
   horairesIndispo: Današnja vaktija prikazana je na Mawaqitu.
+
+# Izmjene od 10. decembra: lokalna namaska vremena, članstvo, upravni odbor
+afnane:
+  jumua: Džuma
+  pdfTitle: Namaska vremena za mjesec (PDF)
+  pdfLead: Jedan dokument po mjesecu, za preuzimanje ili štampanje.
+  horairesSource: Namaska vremena džamije Afnane, Differdange.
+  assabil: "Centar ne održava časove arapskog jezika. Za učenje arapskog:"
+  memberIntro: Zahtjev za članstvo u centru, upućen odboru.
+  memberFieldsTitle: Pristupnica traži
+  memberFields:
+    - Ime i prezime
+    - "Adresa: ulica, broj, poštanski broj, mjesto"
+    - Telefon i e-mail
+    - Datum i mjesto rođenja
+    - Državljanstvo
+    - Iznos godišnje članarine i godina
+  memberNoteTitle: Napomena
+  memberNote: Članstvo se gubi nepoštivanjem statuta i internog pravilnika.
+  memberBank: Članarina putem bankovne uplate
+  bank: Banka
+  account: Broj računa
+  boardTitle: Upravni odbor
+  boardText: Sastav upravnog odbora bit će uskoro objavljen.

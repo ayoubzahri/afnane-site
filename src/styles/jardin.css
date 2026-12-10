@@ -108,39 +108,32 @@
 @keyframes j-glisse { to { translate: -120px 50px; } }
 :root[data-theme="nuit"] .j-lumiere::before { opacity: 0.05; }
 
-/* ---------- Hero : le mihrab brodé d'or, où l'emblème du centre s'écrit ---------- */
-.j-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--champ); color: var(--champ-texte); padding-block: calc(var(--mast-h) + clamp(1.5rem, 3vw, 2.5rem)) clamp(2.5rem, 5vw, 4rem); }
+/* ---------- Hero : l'emblème du centre s'écrit, et se répète en nid d'abeilles sur toute la largeur ---------- */
+.j-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--champ); color: var(--champ-texte); padding-block: var(--mast-h) clamp(2.5rem, 5vw, 4rem); }
 .j-hero::before { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: 0.025; mix-blend-mode: screen; pointer-events: none; z-index: -1; }
-.j-hero::after { content: ""; position: absolute; inset: calc(var(--mast-h) + 8px) 14px 14px; border: 1px solid var(--filet-or); pointer-events: none; z-index: -1; }
-.j-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "texte mihrab actions"; align-items: end; gap: 2rem clamp(3rem, 7vw, 7rem); }
-.j-hero-scene { grid-area: mihrab; position: relative; width: min(38vw, calc(min(64svh, 620px) * 0.86)); margin: 0; }
-.j-branches { position: absolute; inset: -4% -30% 0; width: 160%; height: 104%; color: var(--champ-or); pointer-events: none; }
-.j-mihrab { position: relative; display: block; width: 100%; height: auto; }
-.j-mihrab .j-niche { fill: var(--niche); }
-.j-mihrab .j-bord { stroke: var(--champ-or); }
-.j-mihrab .j-bord-creux { stroke: var(--champ); }
-.j-mihrab .j-perles { stroke: var(--champ-or); }
-.j-mihrab .j-or { fill: var(--champ-or); }
-.j-mihrab .j-rubrique { fill: var(--or-clair); }
-.j-niche-ombre { opacity: 0.35; }
+.j-hero-scene { position: relative; display: grid; justify-items: center; width: 100%; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); padding-block: clamp(1.5rem, 3vw, 2.5rem) 0; border-block-end: 1px solid var(--filet-or); }
+.j-hero-alveoles { position: absolute; inset: 0; background: var(--motif) center 0 / 104px 180px; opacity: 0.16; pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, #000 60%, transparent 100%); mask-image: radial-gradient(closest-side, #000 0%, #000 60%, transparent 100%);
+  -webkit-mask-size: 160% 220%; mask-size: 160% 220%; -webkit-mask-position: center; mask-position: center; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.j-embleme { position: relative; display: block; height: min(52svh, 520px); width: auto; max-width: 100%; overflow: visible; }
 .j-embleme path { fill: var(--broderie); stroke: var(--or-clair); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.j-hero-verset { position: absolute; inset-inline: 20%; bottom: 9%; margin: 0; text-align: center; color: var(--or-clair); font-family: var(--police-coran); font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.9; }
+.j-hero-verset { position: relative; margin: 1rem 0 clamp(1.2rem, 2.5vw, 2rem); text-align: center; color: var(--or-clair); font-family: var(--police-coran); font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.9; }
 .j-hero-verset small { display: block; font-family: var(--police-latin); font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.04em; color: var(--gris-pierre); }
 html[lang="ar"] .j-hero-verset small { font-family: var(--police-arabe); font-size: 0.85rem; letter-spacing: 0; }
-.j-hero-texte { grid-area: texte; padding-bottom: 0.5rem; }
-.j-hero h1 { margin: 0 0 1.1rem; font-size: clamp(2rem, 3.3vw, 3.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--champagne); max-width: 13ch; }
-html[lang="ar"] .j-hero h1 { line-height: 1.45; letter-spacing: 0; max-width: 14ch; }
+.j-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem clamp(3rem, 7vw, 7rem); }
+.j-hero-texte { padding-bottom: 0.5rem; }
+.j-hero h1 { margin: 0 0 1.1rem; font-size: clamp(2rem, 3.3vw, 3.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--champagne); max-width: 22ch; }
+html[lang="ar"] .j-hero h1 { line-height: 1.45; letter-spacing: 0; }
 .j-hero .eye { color: var(--or); margin-bottom: 1rem; }
-.j-hero .lead { margin: 0; color: var(--gris-pierre); max-width: 30ch; }
-.j-hero-actions { grid-area: actions; display: flex; flex-direction: column; align-items: flex-end; gap: 0.9rem; padding-bottom: 0.5rem; }
+.j-hero .lead { margin: 0; color: var(--gris-pierre); max-width: 46ch; }
+.j-hero-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 0.9rem; padding-bottom: 0.5rem; }
 .j-hero-actions .btn { min-width: 15rem; justify-content: center; }
 
-/* Séquence d'ouverture courte : le texte est là tout de suite, l'emblème s'écrit en 1,6 s (trait par trait,
-   de droite à gauche), les branches poussent autour. État de repos = état final : sans animation, tout est là. */
+/* Séquence d'ouverture courte : le texte est là tout de suite, l'emblème s'écrit trait par trait de droite
+   à gauche, et le nid d'abeilles s'ouvre du centre vers les bords. Sans animation, tout est là. */
 @media (prefers-reduced-motion: no-preference) {
   .j-embleme path { animation: j-ecrit 1.1s var(--ease-plume) var(--d, 0.05s) backwards; }
-  .j-branches .j-trace { animation: j-pousse 1.6s var(--ease-plume) 0.35s backwards; }
-  .j-branches .j-feuille { animation: j-eclot 0.7s var(--ease-plume) 1.1s backwards; transform-box: fill-box; transform-origin: 0 50%; }
+  .j-hero-alveoles { animation: j-ouvre 1.8s var(--ease-plume) 0.3s backwards; }
   .j-hero-texte, .j-hero-actions { animation: j-monte 0.6s var(--ease-plume) var(--d, 0.1s) backwards; }
   .j-hero-verset { animation: j-monte 0.6s var(--ease-plume) 0.9s backwards; }
   .j-hero-actions { --d: 0.2s; }
@@ -150,19 +143,14 @@ html[lang="ar"] .j-hero h1 { line-height: 1.45; letter-spacing: 0; max-width: 14
   65% { stroke-dashoffset: 0; fill-opacity: 0; }
   to { stroke-dashoffset: 0; fill-opacity: 1; }
 }
-@keyframes j-pousse { from { stroke-dashoffset: 1; } }
-@keyframes j-eclot { from { opacity: 0; transform: scale(0.15); } }
+@keyframes j-ouvre { from { -webkit-mask-size: 0% 0%; mask-size: 0% 0%; } }
 @keyframes j-monte { from { opacity: 0; translate: 0 16px; } }
 
-@media (max-width: 1180px) {
-  .j-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mihrab mihrab" "texte actions"; }
-  .j-hero-scene { justify-self: center; width: min(62vw, 420px); }
-}
-@media (max-width: 640px) {
-  .j-hero-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mihrab" "texte" "actions"; gap: 1.6rem; }
-  .j-hero-scene { width: min(70vw, 340px); }
+@media (max-width: 760px) {
+  .j-hero-in { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .j-hero-actions { align-items: stretch; }
   .j-hero-actions .btn { min-width: 0; }
+  .j-embleme { height: auto; width: min(78vw, 360px); }
 }
 
 /* ---------- Horaires : widget officiel Mawaqit, sur charbon ---------- */
@@ -172,7 +160,6 @@ html[lang="ar"] .j-hero h1 { line-height: 1.45; letter-spacing: 0; max-width: 14
 .j-horaires .mawaqit { border-color: var(--filet-or); background: var(--noir); }
 .j-horaires .mawaqit-note, .j-horaires .mawaqit-note a { color: var(--gris-pierre); }
 [dir="rtl"] .j-lumiere { --lumiere-x: 32%; }
-@media (max-width: 640px) { .j-hero-verset { inset-inline: 10%; bottom: 7%; } }
 
 /* ---------- Accueil, suite : mission, école, don, accès ---------- */
 /* Mission */
@@ -258,3 +245,54 @@ main > *, .site-footer, .page-hero { overflow-x: hidden; }
 .mission-simple .valeurs { margin: 0; }
 .mission-simple .valeurs li { grid-template-columns: minmax(0, 1fr) auto; padding-block: 1.3rem; }
 @media (max-width: 900px) { .mission-simple { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Horaires locaux (CSV du centre → JSON), Joumou'a, PDF mensuels ---------- */
+.horaires-date { margin: 0 0 1rem; color: var(--or-clair); font-size: 1.05rem; text-transform: capitalize; }
+.j-frise-prieres { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--filet-or); }
+.j-frise-prieres li { position: relative; display: grid; gap: 0.15rem; justify-items: center; padding: 1.1rem 0.4rem; text-align: center; }
+.j-frise-prieres li + li { border-inline-start: 1px solid var(--filet-or); }
+.j-frise-prieres .n { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne); }
+html[lang="ar"] .j-frise-prieres .n { font: 700 1.05rem / 1.6 var(--police-arabe); letter-spacing: 0; text-transform: none; }
+.j-frise-prieres .r { font-family: var(--police-arabe); font-size: 0.95rem; line-height: 1.5; color: var(--or); }
+.j-frise-prieres time { font-size: 1.75rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--champagne); }
+.j-frise-prieres li.chourouq time { color: var(--gris-pierre); font-weight: 400; }
+.j-frise-prieres li.prochaine { background: rgba(179, 139, 81, 0.12); }
+.j-frise-prieres li.prochaine::before { content: ""; position: absolute; inset: -1px 18% auto; height: 2px; background: var(--or-vif); }
+.j-frise-prieres li.prochaine :is(.n, time) { color: var(--or-clair); }
+.j-frise-prieres li.jumua { background: rgba(179, 139, 81, 0.06); }
+.j-frise-prieres li.jumua time { color: var(--or-vif); }
+.horaires-prochaine { margin: 1rem 0 0; color: var(--gris-pierre); }
+.horaires-prochaine b { color: var(--or-clair); font-weight: 600; }
+.horaires-pdf { margin-top: 2.6rem; padding-top: 2rem; border-top: 1px solid var(--filet-or); }
+.horaires-pdf h3 { margin: 0 0 0.3rem; color: var(--or-clair); font-size: 1.15rem; }
+.horaires-pdf > p { margin: 0 0 1.2rem; color: var(--gris-pierre); font-size: 0.92rem; }
+.horaires-pdf ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; margin: 0 0 1.6rem; padding: 0; list-style: none; }
+.horaires-pdf a { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 0.8rem; border: 1px solid var(--filet-or); color: var(--champagne); text-decoration: none; text-transform: capitalize; font-size: 0.9rem; transition: border-color 0.4s, color 0.4s; }
+.horaires-pdf a:hover { border-color: var(--or-vif); color: var(--or-clair); }
+.horaires-pdf .j-source { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.6rem; margin: 0; color: var(--gris-pierre); font-size: 0.88rem; }
+@media (max-width: 1000px) { .horaires-pdf ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .j-frise-prieres { grid-template-columns: minmax(0, 1fr); border-block: 0; }
+  .j-frise-prieres li { grid-template-columns: minmax(0, 1fr) auto; justify-items: start; text-align: start; padding: 0.9rem 1rem; border-bottom: 1px solid var(--filet-or); }
+  .j-frise-prieres li + li { border-inline-start: 0; }
+  .j-frise-prieres .r { grid-column: 1; grid-row: 2; }
+  .j-frise-prieres time { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .j-frise-prieres li.prochaine::before { inset-block: 0; inset-inline: 0 auto; width: 2px; height: auto; }
+  .horaires-pdf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.page-body > .prayer-full { max-width: none; }
+
+/* Adhésion (fiche du centre) */
+.member h4 { margin: 1.4rem 0 0.5rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--or-texte); }
+html[lang="ar"] .member h4 { letter-spacing: 0; font-size: 0.95rem; }
+.member-champs { margin: 0; padding-inline-start: 1.1rem; color: var(--texte-2); font-size: 0.95rem; line-height: 1.75; }
+.member-note { margin: 1.2rem 0; padding: 0.8rem 1rem; border-inline-start: 2px solid var(--or); background: var(--fond-2); font-size: 0.92rem; }
+.member-banque { display: grid; gap: 0.6rem; margin: 0 0 1.2rem; }
+.member-banque dt { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--or-texte); }
+html[lang="ar"] .member-banque dt { letter-spacing: 0; font-size: 0.9rem; }
+.member-banque dd { margin: 0.15rem 0 0; font-weight: 500; }
+.assabil { margin: 2rem 0 0; padding: 1rem 1.2rem; border: 1px solid var(--ligne); color: var(--texte-2); }
+.assabil a { color: var(--or-texte); font-weight: 600; }
+
+/* Carte don sans QR : hauteur du contenu */
+.sepa { align-self: start; }

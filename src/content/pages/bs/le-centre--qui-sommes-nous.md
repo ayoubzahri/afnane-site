@@ -15,6 +15,6 @@ Centar je neprofitno udruženje prema luksemburškom zakonu. Vodi ga upravni odb
 ## Naše vrijednosti
 
 - **Gostoprimstvo**: džamija je otvorena za sve, uz poštivanje mjesta.
-- **Prenošenje znanja**: podučavanje Kur'ana, arapskog jezika i islamskih vrijednosti s blagošću.
+- **Prenošenje znanja**: podučavanje Kur'ana i islamskih vrijednosti s blagošću.
 - **Solidarnost**: podrška porodicama i ljudima u potrebi.
 - **Dijalog**: građenje povjerenja sa stanovnicima, institucijama i drugim zajednicama.

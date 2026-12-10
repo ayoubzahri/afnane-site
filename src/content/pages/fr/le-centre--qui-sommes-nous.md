@@ -16,6 +16,6 @@ Le centre est constitué en association sans but lucratif de droit luxembourgeoi
 ## Nos valeurs
 
 - **Accueil** : la mosquée est ouverte à toutes et à tous, dans le respect des lieux.
-- **Transmission** : enseigner le Coran, la langue arabe et les valeurs de l'islam avec bienveillance.
+- **Transmission** : enseigner le Coran et les valeurs de l'islam avec bienveillance.
 - **Solidarité** : soutenir les familles et les personnes dans le besoin.
 - **Dialogue** : entretenir des liens de confiance avec les habitants, les institutions et les autres communautés.

@@ -1,6 +1,6 @@
 ---
 title: "Mekteb"
-intro: "Mekteb okuplja djecu kako bi naučila čitati i pamtiti Kur'an, arapski jezik i osnove islamskog odgoja."
+intro: "Mekteb okuplja djecu kako bi naučila čitati i pamtiti Kur'an i osnove islamskog odgoja."
 action: { label: "Pošaljite prijavu", href: "mailto:{email}?subject=Prijava%20za%20mekteb" }
 ---
 
@@ -11,7 +11,6 @@ Za djecu od *uzrast se dopunjava*, raspoređenu po nivoima.
 ## Kako radi
 
 - Čitanje i hifz Kur'ana, uz pravila tedžvida.
-- Arapski jezik: čitanje, pisanje, rječnik.
 - Islamski odgoj: namaz, lijepo ponašanje, kazivanja o poslanicima.
 
 ## Prijava

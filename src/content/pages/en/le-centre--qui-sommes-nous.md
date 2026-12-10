@@ -15,6 +15,6 @@ The centre is a non-profit association (ASBL) under Luxembourg law. It is run by
 ## Our values
 
 - **Welcome**: the mosque is open to everyone, with respect for the place.
-- **Passing on knowledge**: teaching the Quran, Arabic and the values of Islam with kindness.
+- **Passing on knowledge**: teaching the Quran and the values of Islam with kindness.
 - **Solidarity**: supporting families and people in need.
 - **Dialogue**: building trust with residents, institutions and other communities.

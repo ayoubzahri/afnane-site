@@ -5,7 +5,7 @@
 // dans la page à la compilation ; les scripts n'ajoutent que la date, le verset et la copie de l'IBAN.
 import Base from "../../layouts/Base.astro";
 import Hero from "../../components/jardin/Hero.astro";
-import CadranPriere from "../../components/jardin/CadranPriere.astro";
+import HorairesPriere from "../../components/jardin/HorairesPriere.astro";
 import Frise from "../../components/jardin/Frise.astro";
 import Unwan from "../../components/jardin/Unwan.astro";
 import { alAlaq } from "../../lib/coran";
@@ -15,7 +15,7 @@ import { Image } from "astro:assets";
 import { activites, documentById, domaines, faq, reglages, t as tr, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { asset, mapLinks, pageHref } from "../../lib/links";
-import { sepaQr, whatsappLink, whatsappQr } from "../../lib/qr";
+import { whatsappLink, whatsappQr } from "../../lib/qr";
 
 export function getStaticPaths() {
   return enabledLocales.map((lang) => ({ params: { lang } }));
@@ -30,7 +30,9 @@ const a = r.adresse;
 const b = r.banque;
 const links = mapLinks(`${a.rue}, ${a.ville}, ${a.pays}`);
 const wa = whatsappLink();
-const [qrSepa, qrWa] = await Promise.all([sepaQr(), whatsappQr()]);
+const qrWa = await whatsappQr();
+const af = t.afnane;
+const inscriptionEcole = documentById("inscription-ecole");
 const bulletin = documentById("bulletin-adhesion");
 const pad = (n: number) => String(n).padStart(2, "0");
 const photoFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/photos/*.{jpg,jpeg,png,webp}", { eager: true });
@@ -57,8 +59,8 @@ const programmes = [
   <!-- 2. Hero « jardin enluminé » : le mihrab, le nom qui s'écrit, les deux jardins -->
   <Hero locale={locale} t={t} />
 
-  <!-- 3. Horaires : widget officiel Mawaqit -->
-  <CadranPriere locale={locale} t={t} />
+  <!-- 3. Horaires : fichiers locaux public/horaires/MM.json, PDF mensuels -->
+  <HorairesPriere locale={locale} t={t} />
   <Frise type="cartouche" />
 
   <!-- 4. Nous soutenir (remonté juste après les horaires, demande d'Asmae) : adhésion et virement SEPA, 50 / 50 -->
@@ -71,12 +73,17 @@ const programmes = [
       <div class="support">
         <article class="member rv">
           <h3>{h.support.memberTitle}</h3>
-          <p>{h.support.memberText}</p>
+          <p>{af.memberIntro}</p>
+          <h4>{af.memberFieldsTitle}</h4>
+          <ul class="member-champs">{af.memberFields.map((f: string) => <li>{f}</li>)}</ul>
+          <p class="member-note"><b>{af.memberNoteTitle} :</b> {af.memberNote}</p>
+          <dl class="member-banque">
+            <div><dt>{af.memberBank}</dt><dd>{b.banque} · BIC <bdi dir="ltr">{b.bic}</bdi></dd></div>
+            <div><dt>{af.account}</dt><dd dir="ltr">{b.iban}</dd></div>
+          </dl>
           <ol class="steps">{k.memberSteps.map((s: string) => <li>{s}</li>)}</ol>
           <div class="k-row">
-            {bulletin
-              ? <a class="btn btn-sombre" href={asset(`documents/${bulletin.file}`)} download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>{k.downloadForm}</span></a>
-              : <a class="btn btn-sombre" href={pageHref(locale, "nous-soutenir/devenir-adherent")}><span>{t.nav.membership}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>}
+            {bulletin && <a class="btn btn-sombre" href={asset(`documents/${bulletin.file}`)} download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>{k.downloadForm}</span></a>}
           </div>
         </article>
         <article class="sepa rv" style="--d:120ms">
@@ -86,13 +93,13 @@ const programmes = [
           <div class="sepa-body">
             <dl>
               <div class="field"><dt>{t.ui.holder}</dt><dd>{b.titulaire}</dd></div>
+              {b.banque && <div class="field"><dt>{af.bank}</dt><dd>{b.banque}</dd></div>}
               <div class="field iban"><dt>{t.ui.iban}</dt><dd dir="ltr" data-iban>{b.iban}</dd></div>
               <div class="field-pair">
                 <div class="field"><dt>{t.ui.bic}</dt><dd dir="ltr">{b.bic}</dd></div>
                 <div class="field"><dt>{t.ui.reference}</dt><dd>{b.reference}</dd></div>
               </div>
             </dl>
-            <figure class="qr-sepa"><span class="qrsvg" role="img" aria-label={t.ui.sepaQr} set:html={qrSepa} /><figcaption>{t.ui.sepaQr}</figcaption></figure>
           </div>
           <div class="copy-row">
             <button class="btn btn-or" type="button" data-copy-iban={b.iban.replace(/\s/g, "")}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="8" y="8" width="12" height="12" /><path d="M16 8V4H4v12h4" /></svg><span>{t.ui.copyIban}</span></button>
@@ -119,15 +126,23 @@ const programmes = [
     </div>
   </section>
 
+  <!-- Conseil d'administration : en attente de la liste validée par chaque membre -->
+  <section class="band band-suite" id="conseil" aria-labelledby="h-conseil">
+    <div class="container index-head rv">
+      <Unwan id="h-conseil" ar={textes("ar").afnane.boardTitle} locale={locale}>{af.boardTitle}</Unwan>
+      <p class="lead">{af.boardText}</p>
+    </div>
+  </section>
+
   <Frise type="cartouche" />
 
-  <!-- 5. Domaines d'action : index 01 à 06 en deux colonnes -->
-  <section class="band band-suite" id="domaines" aria-labelledby="h-domains">
+  <!-- 6. Nos activités : domaines d'action et activités réunis (ils se répétaient) -->
+  <section class="band band-suite" id="activites" aria-labelledby="h-acts">
     <div class="container">
       <hr class="filet" />
       <div class="index-head rv">
-        <Unwan id="h-domains" ar={arH.domains.title} locale={locale}>{h.domains.title}</Unwan>
-        <p class="lead">{k.domainsLead}</p>
+        <Unwan id="h-acts" ar={arH.activities.title} locale={locale}>{h.activities.title}</Unwan>
+        <p class="lead">{k.activitiesLead}</p>
       </div>
       <ol class="index">
         {domaines().map((d, i) => (
@@ -135,33 +150,10 @@ const programmes = [
             <span class="num" aria-hidden="true">{pad(i + 1)}</span>
             <h3>
               {glyphs[d.id] && <span class="glyph" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d={glyphs[d.id]} /></svg></span>}
-              <a href={pageHref(locale, "le-centre/domaines-d-action")}>{tr(d.title, locale)}</a>
+              <a href={pageHref(locale, "activites/nos-activites")}>{tr(d.title, locale)}</a>
             </h3>
             <p>{tr(d.text, locale)}</p>
             <span class="diag" aria-hidden="true">↗</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- 6. Nos activités : diptyque sur noir, colonne titre fixe -->
-  <section class="band dark motif" id="activites" aria-labelledby="h-acts">
-    <div class="container acts">
-      <div class="acts-side rv">
-        <Unwan id="h-acts" ar={arH.activities.title} locale={locale}>{h.activities.title}</Unwan>
-        <p class="lead">{k.activitiesLead}</p>
-        <a class="lien" href={pageHref(locale, "activites/nos-activites")}><span>{t.nav.ourActivities}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
-      </div>
-      <ol class="romains">
-        {activites().map((d, i) => (
-          <li class="rv" style={`--d:${i * 80}ms`}>
-            <span class="roman" aria-hidden="true">{romans[i]}</span>
-            <div>
-              <h3>{tr(d.title, locale)}</h3>
-              <p>{tr(d.text, locale)}</p>
-              {k.activityBadges[i] && <ul class="badges"><li>{k.activityBadges[i][0]} · <b>{k.activityBadges[i][1]}</b></li></ul>}
-            </div>
           </li>
         ))}
       </ol>
@@ -184,11 +176,11 @@ const programmes = [
             <dl class="fiche">
               {p.fiche.map((v: string, j: number) => <div><dt>{k.ficheLabels[j]}</dt><dd>{v}</dd></div>)}
             </dl>
-            <ul class="badges"><li>{k.ficheLabels[3]} · <b dir="ltr">FR · AR · LB</b></li></ul>
-            <a class="btn btn-sombre" href={pageHref(locale, p.href)}><span>{k.signup}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+            <a class="btn btn-sombre" href={i === 0 && inscriptionEcole ? asset(`documents/${inscriptionEcole.file}`) : pageHref(locale, p.href)} download={i === 0 && inscriptionEcole ? "" : undefined}><span>{k.signup}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
           </article>
         ))}
       </div>
+      <p class="assabil rv">{af.assabil} <a href="https://assabil.lu" rel="noopener" target="_blank">assabil.lu</a></p>
       <aside class="mushaf rv" aria-labelledby="h-verset">
         <div class="mushaf-page" lang="ar" dir="rtl">
           <p class="mushaf-sourate"><span>سُورَةُ العَلَقِ</span></p>

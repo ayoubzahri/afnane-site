@@ -1,6 +1,6 @@
 ---
 title: "École coranique"
-intro: "L'école coranique accueille les enfants pour apprendre à lire et mémoriser le Coran, la langue arabe et les bases de l'éducation islamique."
+intro: "L'école coranique accueille les enfants pour apprendre à lire et mémoriser le Coran et les bases de l'éducation islamique."
 action: { label: Envoyer la fiche d'inscription, href: "mailto:{email}?subject=Inscription%20%C3%A9cole%20coranique" }
 ---
 
@@ -12,7 +12,6 @@ Les enfants à partir de *âge à compléter*, répartis par niveaux.
 ## Principe
 
 - Lecture et mémorisation du Coran, avec les règles de tajwid.
-- Langue arabe : lecture, écriture, vocabulaire.
 - Éducation islamique : prière, comportement, histoire des prophètes.
 
 ## Inscription

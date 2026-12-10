@@ -1,6 +1,6 @@
 ---
 title: "Maqraa du Coran"
-intro: "La maqraa réunit de petits groupes pour réciter le Coran sous la conduite d'un enseignant, quel que soit votre niveau."
+intro: "La maqraa réunit les hommes adultes en petits groupes pour réciter le Coran sous la conduite d'un enseignant, quel que soit votre niveau."
 action: { label: "S'inscrire par e-mail", href: "mailto:{email}?subject=Inscription%20maqraa" }
 ---
 
@@ -10,9 +10,7 @@ Chaque participant récite devant l'enseignant, qui corrige la prononciation et 
 
 ## Groupes
 
-- **Hommes**
-- **Femmes**
-- **Enfants**
+La maqraa est réservée aux **hommes adultes** uniquement.
 
 ## Niveaux
 
@@ -20,4 +18,4 @@ Débutants (apprentissage de la lecture), intermédiaires (récitation et tajwid
 
 ## Inscription
 
-Téléchargez la fiche d'inscription, ou écrivez-nous par e-mail ou sur WhatsApp en précisant le groupe souhaité.
+Téléchargez la fiche d'inscription, ou écrivez-nous par e-mail ou sur WhatsApp en précisant votre niveau.

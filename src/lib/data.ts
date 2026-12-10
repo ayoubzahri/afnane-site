@@ -29,8 +29,12 @@ export interface Reglages {
   telephone: string;
   adresse: { rue: string; code_postal: string; ville: string; pays: string; latitude: number; longitude: number; bus?: string; parking?: string };
   liens: { whatsapp_chaine: string; whatsapp_contact: string; facebook: string; shoura: string; waqf: string };
-  mawaqit: string;
-  banque: { titulaire: string; iban: string; bic: string; reference: string };
+  /** Heure fixe de la Joumou'a */
+  jumua: string;
+  jumua_ete?: string;
+  /** Paiement en ligne (SumUp) pour le bouton « Faire un don » */
+  don_en_ligne: string;
+  banque: { titulaire: string; banque?: string; iban: string; bic: string; reference: string };
   legal: { rcs: string; siege: string; responsable: string; hebergeur: string };
   langues: Partial<Record<Locale, boolean>>;
   slider: string[];
@@ -74,6 +78,8 @@ export type Textes = {
   kiswa: Record<string, any>;
   /** Charte « jardin enluminé » : horaires (arc du cadran) et hero */
   jardin: Record<string, any>;
+  /** Révision du 10 décembre : horaires locaux, adhésion, conseil d'administration */
+  afnane: Record<string, any>;
 };
 export function textes(locale: Locale): Textes {
   const fr = readYaml<Textes>("i18n/fr.yaml");
