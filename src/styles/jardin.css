@@ -89,14 +89,6 @@
 .j-frise-wrap { padding-block: 0.5rem; }
 [dir="rtl"] .j-frise.miroir { transform: scaleX(-1); }
 
-/* Rosace : se dessine puis tourne imperceptiblement */
-.j-rosace { width: 100%; height: auto; color: var(--or-texte); }
-.j-rosace .j-tourne { transform-origin: 0 0; transform-box: view-box; /* viewBox centré sur 0,0 */ }
-@media (prefers-reduced-motion: no-preference) {
-  .j-rosace .j-tourne { animation: j-tourne 240s linear infinite; }
-}
-@keyframes j-tourne { to { transform: rotate(360deg); } }
-
 /* Lumière de moucharabieh qui glisse lentement */
 .j-lumiere { position: absolute; inset: -20%; pointer-events: none; z-index: -1; overflow: hidden; }
 .j-lumiere::before {
@@ -183,26 +175,8 @@ html[lang="ar"] .j-hero h1 { line-height: 1.45; letter-spacing: 0; max-width: 14
 @media (max-width: 640px) { .j-hero-verset { inset-inline: 10%; bottom: 7%; } }
 
 /* ---------- Accueil, suite : mission, école, don, accès ---------- */
-/* Mission : rosace à douze branches, les quatre piliers posés aux points cardinaux */
-.mission { grid-template-columns: 42fr 58fr; }
-@media (max-width: 900px) { .mission { grid-template-columns: minmax(0, 1fr); } .rosace-piliers { order: 2; } }
-.rosace-piliers { position: relative; aspect-ratio: 1; max-width: 480px; width: 100%; justify-self: center; display: grid; place-items: center; }
-.rosace-piliers .j-rosace { width: 74%; color: var(--or-texte); }
-.pilier { position: absolute; min-height: 44px; padding: 0.45rem 1.1rem; border: 1px solid var(--ligne); background: var(--fond); color: var(--texte); font: 500 0.9rem/1.2 var(--police-latin); cursor: pointer; transition: border-color 0.4s, background-color 0.4s, color 0.4s; }
-html[lang="ar"] .pilier { font-family: var(--police-arabe); font-size: 1rem; }
-.pilier:hover { border-color: var(--or); }
-.pilier[aria-pressed="true"] { background: var(--noir); color: var(--or-clair); border-color: var(--noir); }
-:root[data-theme="nuit"] .pilier[aria-pressed="true"] { background: var(--or); color: var(--noir); border-color: var(--or); }
-.pilier.p0 { top: 0; inset-inline-start: 50%; translate: -50% 0; }
-.pilier.p1 { top: 50%; inset-inline-end: 0; translate: 0 -50%; }
-.pilier.p2 { bottom: 0; inset-inline-start: 50%; translate: -50% 0; }
-.pilier.p3 { top: 50%; inset-inline-start: 0; translate: 0 -50%; }
-[dir="rtl"] .pilier.p0, [dir="rtl"] .pilier.p2 { translate: 50% 0; }
-.valeurs small { color: var(--or); display: grid; place-items: center; }
-.valeurs small svg { fill: currentColor; opacity: 0.45; transition: opacity 0.4s, transform 0.6s var(--ease-plume); }
-.valeurs li { transition: background-color 0.5s; }
-.valeurs li.on small svg { opacity: 1; transform: rotate(45deg); }
-.valeurs li.on b { color: var(--or-texte); }
+/* Mission */
+@media (max-width: 900px) { .mission { grid-template-columns: minmax(0, 1fr); } }
 
 /* Verset : une page de mushaf, cadre enluminé, numéros de versets en rosettes */
 .mushaf { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 3.5rem; }
@@ -249,8 +223,6 @@ html[lang="ar"] .mushaf-glose cite { letter-spacing: 0; font-size: 0.9rem; }
 .page-unwan .j-unwan-medaillon { color: var(--or); flex: none; }
 .page-unwan h1 { margin: 0; }
 .page-filet { display: block; height: 5px; margin: 1.4rem 0 1.2rem; border-block: 1px solid var(--or); opacity: 0.6; max-width: 520px; }
-@media (max-width: 760px) { .rosace-piliers { max-width: 380px; } }
-
 
 /* Téléphone et tablette (vérification du 10 déc.) */
 .page-unwan h1, .j-unwan h2 { overflow-wrap: break-word; hyphens: auto; min-width: 0; }
@@ -280,3 +252,9 @@ main > *, .site-footer, .page-hero { overflow-x: hidden; }
 .j-horaires .mawaqit iframe { height: 520px; }
 @media (max-width: 760px) { .j-horaires-grille { grid-template-columns: minmax(0, 1fr); } .j-horaires .mawaqit iframe { height: 600px; } }
 .widget-mawaqit { display: block; width: 100%; height: 560px; border: 1px solid var(--filet-or); background: var(--noir); }
+
+/* Mission sans rosace (Asmae, 10 déc. soir) : texte à gauche, les quatre piliers à droite */
+.mission-simple { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.mission-simple .valeurs { margin: 0; }
+.mission-simple .valeurs li { grid-template-columns: minmax(0, 1fr) auto; padding-block: 1.3rem; }
+@media (max-width: 900px) { .mission-simple { grid-template-columns: minmax(0, 1fr); } }

@@ -15,39 +15,10 @@ const j = t.jardin;
 const arrow = "M5 12h14M13 6l6 6-6 6";
 const niche = "M120 700V330A190 190 0 0 1 300 130A190 190 0 0 1 480 330V700Z";
 const perles = "M96 700V330A214 214 0 0 1 300 104A214 214 0 0 1 504 330V700";
-// Une branche (côté gauche) ; l'autre est son miroir.
-const tige = "M40 700C80 630 20 570 84 506S206 440 160 364 82 262 168 212 268 168 252 118c-6-24-38-26-44-6-4 15 12 25 22 15";
-const vrilles = [
-  { d: "M84 506c-34-6-52 22-38 40 11 14 32 6 26-9", delay: "2.2s" },
-  { d: "M160 364c36-8 56 18 44 38-9 15-30 10-27-4", delay: "2.5s" },
-  { d: "M120 252c-30-16-58 0-52 22 4 16 26 17 30 4", delay: "2.8s" },
-];
-const feuilles = [
-  { s: "j-feuille", x: 104, y: 456, w: 40, h: 16, r: -35, d: "2.6s" },
-  { s: "j-feuille", x: 132, y: 300, w: 36, h: 14, r: -60, d: "2.9s" },
-  { s: "j-feuille", x: 30, y: 600, w: 34, h: 14, r: 200, d: "2.4s" },
-  { s: "j-palmette", x: 196, y: 150, w: 26, h: 28, r: 30, d: "3.2s" },
-];
 ---
 <section class="j-hero j-champ" aria-labelledby="hero-titre">
-  <div class="j-lumiere" aria-hidden="true" data-lumiere></div>
   <div class="container j-hero-in">
     <figure class="j-hero-scene">
-      <svg class="j-branches" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
-        {[0, 1].map((cote) => (
-          <g transform={`${cote ? "matrix(-1 0 0 1 1000 0) " : ""}translate(50 210) scale(.7)`} style={`--decal:${cote * 0.35}s`}>
-            <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-              <path class="j-trace" pathLength="1" d={tige} style={`--d:calc(1.4s + var(--decal))`} />
-              {vrilles.map((v) => <path class="j-trace" pathLength="1" d={v.d} stroke-width="2" style={`--d:calc(${v.delay} + var(--decal))`} />)}
-            </g>
-            <g fill="currentColor">
-              {feuilles.map((f) => <use class="j-feuille" href={`#${f.s}`} x={f.x} y={f.y} width={f.w} height={f.h} transform={`rotate(${f.r} ${f.x + f.w / 2} ${f.y + f.h / 2})`} style={`--d:calc(${f.d} + var(--decal))`} />)}
-            </g>
-            <use class="j-feuille" href="#j-fleur" x="54" y="430" width="18" height="18" fill="var(--vermillon)" style="--d:calc(3s + var(--decal))" />
-            <use class="j-feuille" href="#j-feuille" x="210" y="380" width="22" height="9" fill="var(--malachite)" transform="rotate(-20 221 384)" style="--d:calc(3.1s + var(--decal))" />
-          </g>
-        ))}
-      </svg>
       <svg class="j-mihrab" viewBox="0 0 600 700" aria-hidden="true" focusable="false">
         <defs>
           <clipPath id="j-niche-clip"><path d={niche} /></clipPath>
