@@ -1,6 +1,7 @@
 ---
 title: "Maqraat Afnane – Quran school"
 intro: "Maqraat Afnane is the centre's Quran school: children learn to read and memorise the Quran, and adult men recite in small groups."
+action: { label: "Sign up: registration form (PDF)", href: "/documents/education/inscription-ecole.pdf" }
 ---
 
 ## For children

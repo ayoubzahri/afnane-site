@@ -14,21 +14,29 @@ const b = reglages().banque;
     <div><dt>{t.ui.reference}</dt><dd>{b.reference}</dd></div>
   </dl>
   <div class="bank-actions">
-    <button type="button" class="btn btn-secondary btn-small copy-iban" data-value={b.iban.replace(/\s/g, "")} data-done={t.ui.copied}>
+    <button type="button" class="btn btn-copie copy-iban" data-value={b.iban.replace(/\s/g, "")} data-done={t.ui.copied}>
       <Icon name="copy" size={16} /> <span aria-live="polite">{t.ui.copyIban}</span>
     </button>
   </div>
 </div>
 <script>
+  async function copier(texte: string) {
+    // Presse-papiers : API moderne, sinon repli pour Safari iOS et les navigateurs intégrés (WhatsApp, Facebook)
+    try { await navigator.clipboard.writeText(texte); return true; } catch {}
+    const zone = document.createElement("textarea");
+    zone.value = texte; zone.setAttribute("readonly", ""); zone.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.appendChild(zone); zone.focus(); zone.setSelectionRange(0, texte.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch {}
+    zone.remove(); return ok;
+  }
   document.querySelectorAll<HTMLButtonElement>(".copy-iban").forEach((btn) =>
     btn.addEventListener("click", async () => {
       const label = btn.querySelector("span")!;
       const before = label.textContent;
-      try {
-        await navigator.clipboard.writeText(btn.dataset.value!);
+      if (await copier(btn.dataset.value!)) {
         label.textContent = btn.dataset.done!;
         setTimeout(() => (label.textContent = before), 2000);
-      } catch {}
+      }
     }),
   );
 </script>

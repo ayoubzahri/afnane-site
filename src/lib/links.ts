@@ -13,7 +13,8 @@ export function pageHref(locale: Locale, adresse: string): string {
 export const asset = (p: string) => `${base}/${p.replace(/^\//, "")}`;
 
 /** Résout un lien d'action : "~/page" interne, sinon externe (mailto:, https:). */
-export const actionHref = (locale: Locale, href: string) => (href.startsWith("~/") ? pageHref(locale, href) : href);
+export const actionHref = (locale: Locale, href: string) =>
+  href.startsWith("~/") ? pageHref(locale, href.slice(2)) : /^\/(documents|images)\//.test(href) ? `${base}${href}` : href;
 
 /** Réécrit les liens du Markdown : "~/page" et "/documents/…", "/images/…". */
 export function rewriteLinks(html: string, locale: Locale): string {
