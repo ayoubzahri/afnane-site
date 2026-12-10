@@ -72,7 +72,7 @@ const feuilles = [
         </g>
         <g class="j-rubrique"><circle cx="106" cy="108" r="5" /><circle cx="494" cy="108" r="5" /></g>
         <svg class="j-embleme" x="185" y="232" width="230" height="245" viewBox={embleme.viewBox} role="img" aria-label="أفنان">
-          {embleme.pieces.map((d, i) => <path pathLength="1" d={d} fill-rule="evenodd" style={`--d:${(0.2 + i * 0.22).toFixed(2)}s`} />)}
+          {embleme.pieces.map((d, i) => <path pathLength="1" d={d} fill-rule="evenodd" style={`--d:${(i * 0.06).toFixed(2)}s`} />)}
         </svg>
       </svg>
       <p class="j-hero-verset" lang="ar" dir="rtl">﴿{afnaneVerset.texte} ۝٤٨﴾<small lang={locale}>{j.versetRef}</small></p>

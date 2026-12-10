@@ -8,10 +8,11 @@ pages:
   mission: lune-mosquee.jpg
   domains: lune-mosquee.jpg
   affiliations: lune-mosquee.jpg
-  mosque: kaaba.jpg
-  prayer: kaaba.jpg
-  jumua: kaaba.jpg
-  services: kaaba.jpg
+  # Pas de photo de La Mecque ni de la Kaaba (charte « jardin ») : lumière dans une mosquée à la place
+  mosque: lune-mosquee.jpg
+  prayer: lune-mosquee.jpg
+  jumua: lune-mosquee.jpg
+  services: lune-mosquee.jpg
   activities: coran.jpg
   ourActivities: coran.jpg
   school: coran.jpg

@@ -77,9 +77,11 @@ if (box) {
         if (prochain) svg.append(el("circle", { class: "halo", cx: f(px), cy: f(py), r: 22 }));
         svg.append(el("circle", { class: `point${prochain ? " prochain" : x <= n.t ? " passe" : ""}`, cx: f(px), cy: f(py), r: prochain ? 10 : 7 }));
       }
-      const [lx, ly] = pt(x, R + 40);
+      const [lx, ly] = pt(x, R + 46);
       const anchor = Math.abs(lx - cx) < 60 ? "middle" : lx < cx ? "end" : "start";
-      svg.append(el("text", { class: `nom${prochain ? " prochain" : ""}`, x: f(lx), y: f(ly + 7), "text-anchor": anchor }, lib.prieres[i]));
+      const haut = ly < cy - R * 0.6; // étiquettes du haut de l'arc : nom au-dessus de l'heure
+      svg.append(el("text", { class: `nom${prochain ? " prochain" : ""}`, x: f(lx), y: f(haut ? ly - 14 : ly - 4), "text-anchor": anchor }, lib.prieres[i]));
+      svg.append(el("text", { class: `heure${prochain ? " prochain" : ""}`, x: f(lx), y: f(haut ? ly + 12 : ly + 22), "text-anchor": anchor }, chiffres(auj[i])));
     });
     if (n.t >= t0 && n.t <= t1) {
       const [sx, sy] = pt(n.t);

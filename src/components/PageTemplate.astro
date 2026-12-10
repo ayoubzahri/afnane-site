@@ -24,7 +24,11 @@ const { locale, t, title, intro, parent, fallback, action, photo } = Astro.props
         <a href={pageHref(locale, "")}>{t.nav.home}</a><span aria-hidden="true"> / </span><a href={pageHref(locale, parent.adresse)}>{parent.label}</a>
       </nav>
     )}
-    <h1>{title}</h1>
+    <div class="page-unwan">
+      <svg class="j-unwan-medaillon" viewBox="-40 -40 80 80" aria-hidden="true" focusable="false"><use href="#j-medaillon" x="-40" y="-40" width="80" height="80" /></svg>
+      <h1>{title}</h1>
+    </div>
+    <span class="page-filet" aria-hidden="true"></span>
     {intro && <p class="lead">{intro}</p>}
     </div>
     {photo && <Image src={photo} alt="" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 40vw" class="page-photo" loading="eager" />}

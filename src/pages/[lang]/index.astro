@@ -7,6 +7,9 @@ import Base from "../../layouts/Base.astro";
 import Hero from "../../components/jardin/Hero.astro";
 import CadranPriere from "../../components/jardin/CadranPriere.astro";
 import Frise from "../../components/jardin/Frise.astro";
+import Unwan from "../../components/jardin/Unwan.astro";
+import Rosace from "../../components/jardin/Rosace.astro";
+import { alAlaq } from "../../lib/coran";
 import AccessMap from "../../components/AccessMap.astro";
 import Icon from "../../components/Icon.astro";
 import { Image } from "astro:assets";
@@ -22,6 +25,7 @@ const locale = Astro.params.lang as Locale;
 const t = textes(locale);
 const h = t.home;
 const k = t.kiswa;
+const arH = textes("ar").home;
 const r = reglages();
 const a = r.adresse;
 const b = r.banque;
@@ -32,7 +36,6 @@ const bulletin = documentById("bulletin-adhesion");
 const pad = (n: number) => String(n).padStart(2, "0");
 const photoFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/photos/*.{jpg,jpeg,png,webp}", { eager: true });
 const photo = (name: string) => Object.entries(photoFiles).find(([p]) => p.endsWith(`/${name}`))?.[1].default;
-const missionPhoto = photo("lune-mosquee.jpg");
 const ecolePhoto = photo("coran.jpg");
 const questions = faq().questions.filter((q) => q.home);
 // Pictogrammes sur mesure, tracés à 1,25 px sur l'arche du logo
@@ -50,9 +53,6 @@ const programmes = [
   { title: t.nav.school, text: h.education.schoolText, href: "activites/ecole-coranique", fiche: k.fiches[0] },
   { title: t.nav.maqraa, text: h.education.maqraaText, href: "activites/maqraa", fiche: k.fiches[1] },
 ];
-// Traduction du verset proposée par AlQuran.cloud dans la langue de la page (l'arabe seul en arabe)
-const verseEdition: Partial<Record<Locale, string>> = { fr: "fr.hamidullah", lb: "fr.hamidullah", en: "en.sahih", bs: "bs.korkut" };
-const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴿١﴾ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ﴿٢﴾ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ﴿٣﴾ الَّذِي عَلَّمَ بِالْقَلَمِ ﴿٤﴾ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ ﴿٥﴾";
 ---
 <Base locale={locale} current="">
   <!-- 2. Hero « jardin enluminé » : le mihrab, le nom qui s'écrit, les deux jardins -->
@@ -65,30 +65,31 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
   <!-- 4. Le centre et sa mission : 55 / 45 -->
   <section class="band" id="mission" aria-labelledby="h-mission">
     <div class="container mission">
-      {missionPhoto && (
-        <figure class="galerie rv">
-          <Image src={missionPhoto} alt="" widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 45vw" loading="lazy" />
-          <figcaption>{k.place} · {k.country}</figcaption>
-        </figure>
-      )}
+      <div class="rosace-piliers rv" data-piliers>
+        <Rosace branches={12} />
+        {k.missionValues.map(([titre]: string[], i: number) => (
+          <button type="button" class={`pilier p${i}`} aria-pressed={i === 0 ? "true" : "false"} aria-controls={`valeur-${i}`} data-pilier={i}>{titre}</button>
+        ))}
+      </div>
       <div class="rv" style="--d:120ms">
-        <p class="eye">{h.mission.kicker}</p>
-        <h2 id="h-mission">{h.mission.title}</h2>
+        <Unwan id="h-mission" ar={arH.mission.title} locale={locale}>{h.mission.title}</Unwan>
         <p class="statement">{h.mission.text}</p>
         <ol class="valeurs">
-          {k.missionValues.map(([titre, texte]: string[], i: number) => <li><small>{pad(i + 1)}</small><b>{titre}</b><span>{texte}</span></li>)}
+          {k.missionValues.map(([titre, texte]: string[], i: number) => <li id={`valeur-${i}`} class:list={{ on: i === 0 }}><small aria-hidden="true"><svg viewBox="-10 -10 20 20" width="14" height="14"><use href="#j-etoile" x="-10" y="-10" width="20" height="20" /></svg></small><b>{titre}</b><span>{texte}</span></li>)}
         </ol>
         <a class="lien" href={pageHref(locale, "le-centre/qui-sommes-nous")}><span>{t.ui.learnMore}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
       </div>
     </div>
   </section>
 
+  <Frise type="entrelacs" />
+
   <!-- 5. Domaines d'action : index 01 à 06 en deux colonnes -->
   <section class="band band-suite" id="domaines" aria-labelledby="h-domains">
     <div class="container">
       <hr class="filet" />
       <div class="index-head rv">
-        <div><p class="eye">{h.domains.kicker}</p><h2 id="h-domains">{h.domains.title}</h2></div>
+        <Unwan id="h-domains" ar={arH.domains.title} locale={locale}>{h.domains.title}</Unwan>
         <p class="lead">{k.domainsLead}</p>
       </div>
       <ol class="index">
@@ -111,8 +112,7 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
   <section class="band dark motif" id="activites" aria-labelledby="h-acts">
     <div class="container acts">
       <div class="acts-side rv">
-        <p class="eye">{h.activities.kicker}</p>
-        <h2 id="h-acts">{h.activities.title}</h2>
+        <Unwan id="h-acts" ar={arH.activities.title} locale={locale}>{h.activities.title}</Unwan>
         <p class="lead">{k.activitiesLead}</p>
         <a class="lien" href={pageHref(locale, "activites/nos-activites")}><span>{t.nav.ourActivities}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
       </div>
@@ -135,7 +135,7 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
   <section class="band" id="ecole" aria-labelledby="h-edu">
     <div class="container">
       <div class="index-head rv">
-        <div><p class="eye">{h.education.kicker}</p><h2 id="h-edu">{h.education.title}</h2></div>
+        <Unwan id="h-edu" ar={arH.education.title} locale={locale}>{h.education.title}</Unwan>
         <p class="lead">{k.educationLead}</p>
       </div>
       <div class="ecole">
@@ -152,9 +152,12 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
           </article>
         ))}
       </div>
-      <aside class="verset rv" aria-labelledby="h-verset" data-edition={verseEdition[locale] ?? ""}>
-        <p class="verset-ar" lang="ar" dir="rtl">{verseAr}</p>
-        <div>
+      <aside class="mushaf rv" aria-labelledby="h-verset">
+        <div class="mushaf-page" lang="ar" dir="rtl">
+          <p class="mushaf-sourate"><span>سُورَةُ العَلَقِ</span></p>
+          <p class="mushaf-texte">{alAlaq.versets.map((v, i) => <><span>{v}</span> <span class="ayah" aria-label={`${i + 1}`}>{"\u06DD" + "١٢٣٤٥"[i]}</span> </>)}</p>
+        </div>
+        <div class="mushaf-glose">
           <p class="eye" id="h-verset">{k.verseKicker}</p>
           {k.verseText && <p class="verset-tr">{k.verseText}</p>}
           <cite>{k.verseCite}</cite>
@@ -163,11 +166,13 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
     </div>
   </section>
 
+  <Frise type="cartouche" />
+
   <!-- 8. Nous soutenir : adhésion et virement SEPA, 50 / 50 -->
   <section class="band band-suite" id="soutenir" aria-labelledby="h-support">
     <div class="container">
       <div class="index-head rv">
-        <div><p class="eye">{h.support.kicker}</p><h2 id="h-support">{h.support.title}</h2></div>
+        <Unwan id="h-support" ar={arH.support.title} locale={locale}>{h.support.title}</Unwan>
         <p class="lead">{h.support.donateText}</p>
       </div>
       <div class="support">
@@ -184,7 +189,7 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
         <article class="sepa rv" style="--d:120ms">
           <div class="sepa-top">
             <div><p class="eye">{k.sepa}</p><h3>{h.support.donateTitle}</h3></div>
-            <span class="puce" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <svg class="zellige" viewBox="0 0 120 80" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <use href="#j-etoile" x={(i % 6) * 20} y={Math.floor(i / 6) * 20} width="20" height="20" class={`tuile t${i % 3}`} style={`--i:${i}`} />)}</svg>
           </div>
           <div class="sepa-body">
             <dl>
@@ -199,7 +204,7 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
           </div>
           <div class="copy-row">
             <button class="btn btn-or" type="button" data-copy-iban={b.iban.replace(/\s/g, "")}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="8" y="8" width="12" height="12" /><path d="M16 8V4H4v12h4" /></svg><span>{t.ui.copyIban}</span></button>
-            <span class="copied" role="status"><span>{k.ibanCopied}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+            <span class="copied" role="status"><svg class="feuille-or" viewBox="0 -6 30 12" width="28" height="12" aria-hidden="true"><use href="#j-feuille" x="0" y="-6" width="30" height="12" /></svg><span>{k.ibanCopied}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
           </div>
         </article>
       </div>
@@ -210,7 +215,7 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
   <section class="band blanc" aria-labelledby="h-news">
     <div class="container">
       <div class="social rv">
-        <div><p class="eye">{h.news.kicker}</p><h2 id="h-news">{h.news.title}</h2></div>
+        <Unwan id="h-news" ar={arH.news.title} locale={locale}>{h.news.title}</Unwan>
         <div class="wa">
           <div>
             <h3>{k.whatsappTitle}</h3>
@@ -228,12 +233,13 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
     </div>
   </section>
 
+  <Frise type="rinceau" />
+
   <!-- 10. FAQ éditoriale, 35 / 65 -->
   <section class="band" id="faq" aria-labelledby="h-faq">
     <div class="container faq">
       <div class="faq-side rv">
-        <p class="eye">{h.faq.kicker}</p>
-        <h2 id="h-faq">{h.faq.title}</h2>
+        <Unwan id="h-faq" ar={arH.faq.title} locale={locale}>{h.faq.title}</Unwan>
         <p class="lead">{t.ui.questionText}</p>
         <div class="k-col">
           <a class="btn btn-sombre" href={`mailto:${r.email}`}><span>{r.email}</span></a>
@@ -256,8 +262,7 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
   <section class="band band-suite" id="acces" aria-labelledby="h-access">
     <div class="container access-k">
       <div class="rv">
-        <p class="eye">{h.access.kicker}</p>
-        <h2 id="h-access">{h.access.title}</h2>
+        <Unwan id="h-access" ar={arH.access.title} locale={locale}>{h.access.title}</Unwan>
         <p class="addr"><bdi>{a.rue}</bdi><span>{a.code_postal} {a.ville}</span><small>{k.country}</small></p>
         <ul class="infos">
           <li><Icon name="bus" /><span>{a.bus || h.access.bus}</span></li>
@@ -304,21 +309,12 @@ const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خ�
     }),
   );
 
-  // Verset (Al-Alaq 96 : 1-5) : le texte écrit dans la page reste si AlQuran.cloud ne répond pas.
-  const verset = document.querySelector<HTMLElement>(".verset");
-  if (verset) {
-    const edition = verset.dataset.edition;
-    const chiffres = "١٢٣٤٥";
-    Promise.all([1, 2, 3, 4, 5].map((n) =>
-      fetch(`https://api.alquran.cloud/v1/ayah/96:${n}/editions/quran-uthmani${edition ? "," + edition : ""}`).then((r) => r.json()),
-    ))
-      .then((res) => {
-        const ar = res.map((r, i) => `${r.data[0].text} ﴿${chiffres[i]}﴾`).join(" ");
-        const arEl = verset.querySelector(".verset-ar");
-        if (arEl && ar) arEl.textContent = ar;
-        const trEl = verset.querySelector(".verset-tr");
-        if (trEl && edition) trEl.textContent = res.map((r) => r.data[1].text.trim()).join(" ");
-      })
-      .catch(() => {});
-  }
+  // Mission : chaque branche de la rosace est un pilier ; un clic met sa valeur en lumière.
+  document.querySelectorAll<HTMLElement>("[data-piliers]").forEach((box) => {
+    const btns = box.querySelectorAll<HTMLButtonElement>("[data-pilier]");
+    btns.forEach((b) => b.addEventListener("click", () => {
+      btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.querySelectorAll(".valeurs li").forEach((li, i) => li.classList.toggle("on", String(i) === b.dataset.pilier));
+    }));
+  });
 </script>
