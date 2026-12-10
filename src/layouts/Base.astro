@@ -2,9 +2,11 @@
 import "../styles/fonts.css";
 import "../styles/globals.css";
 import "../styles/kiswa.css";
+import "../styles/jardin.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import LanguageSuggest from "../components/LanguageSuggest.astro";
+import JardinDefs from "../components/jardin/Defs.astro";
 import { enabledLocales, languages, type Locale } from "../lib/i18n";
 import { reglages, textes } from "../lib/data";
 import { asset } from "../lib/links";
@@ -23,7 +25,7 @@ const noindex = process.env.NOINDEX === "1";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description || t.meta.description} />
-    <meta name="theme-color" content="#0F0E0C" />
+    <meta name="theme-color" content="#1D3B86" />
     <!-- Thème jour par défaut ; le thème nuit choisi par le visiteur est retenu (avant l'affichage, sans flash). -->
     <script is:inline>try{if(localStorage.getItem("afnane-theme")==="nuit"){document.documentElement.dataset.theme="nuit"}}catch(e){}</script>
     <link rel="icon" href={asset("images/logo.png")} />
@@ -37,6 +39,7 @@ const noindex = process.env.NOINDEX === "1";
     {noindex && <meta name="robots" content="noindex, nofollow" />}
   </head>
   <body>
+    <JardinDefs />
     <a href="#contenu" class="skip-link">{t.ui.skipToContent}</a>
     <LanguageSuggest locale={locale} current={current} />
     <Header locale={locale} t={t} current={current} />
@@ -45,6 +48,6 @@ const noindex = process.env.NOINDEX === "1";
     <a href="#contenu" class="back-to-top" aria-label={t.ui.backToTop}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <!-- Jamais d'image brisée : une image qui ne charge pas laisse place à un dégradé sombre -->
     <script is:inline>document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"){t.classList.add("ko");t.parentElement&&t.parentElement.classList.add("ko-bg")}},true)</script>
-    <script>import "../scripts/animations";</script>
+    <script>import "../scripts/animations"; import "../scripts/jardin";</script>
   </body>
 </html>

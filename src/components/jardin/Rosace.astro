@@ -1,0 +1,33 @@
+---
+// Rosace géométrique construite par le calcul : étoile {n/k} (8, 12 ou 16 branches),
+// polygone intérieur et anneau. Se dessine quand elle entre à l'écran, puis tourne très
+// lentement (240 s par tour). Les « piliers » (liens) seront posés sur les branches dans la
+// section Mission. Décorative : aria-hidden.
+interface Props { branches?: 8 | 12 | 16; class?: string }
+const { branches = 12, class: cls } = Astro.props;
+const n = branches;
+const k = n === 8 ? 3 : n === 12 ? 5 : 6;
+const R = 100;
+const pt = (i: number, r: number) => {
+  const a = (2 * Math.PI * i) / n - Math.PI / 2;
+  return `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
+};
+// Étoile : on relie chaque sommet au k-ième suivant
+let etoile = "";
+for (let i = 0; i < n; i++) etoile += `M${pt(i, R)}L${pt(i + k, R)}`;
+// Polygone intérieur (intersection des cordes) : rayon r = R cos(πk/n) / cos(π(k-1)/n)
+const ri = (R * Math.cos((Math.PI * k) / n)) / Math.cos((Math.PI * (k - 1)) / n);
+let inner = "";
+for (let i = 0; i < n; i++) inner += `${i ? "L" : "M"}${pt(i + 0.5, ri)}`;
+inner += "Z";
+---
+<svg class:list={["j-rosace", cls]} viewBox="-112 -112 224 224" aria-hidden="true" focusable="false" data-pousse>
+  <g class="j-tourne" fill="none" stroke="currentColor" stroke-linecap="round">
+    <circle r="108" stroke-width=".8" stroke="var(--or-feuille)" />
+    <circle r="104" stroke-width=".5" stroke="var(--or-feuille)" stroke-dasharray="1 4" />
+    <path class="j-trace" pathLength="1" d={etoile} stroke-width="1.3" />
+    <path class="j-trace" pathLength="1" d={inner} stroke-width="1" style="--d:.8s" />
+    <circle r={(ri * 0.55).toFixed(1)} stroke="var(--or-feuille)" stroke-width="1" />
+    <use href="#j-etoile" x="-9" y="-9" width="18" height="18" fill="var(--vermillon)" stroke="none" />
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+---
+// Unwan : ouverture de section comme le cartouche de titre d'une sourate enluminée.
+// Médaillon doré, rubrique arabe (sur les pages non arabes), titre, puis double filet d'or
+// terminé par une palmette. Props : id du titre, rubrique arabe, niveau (h2 par défaut).
+import type { Locale } from "../../lib/i18n";
+interface Props { id: string; ar?: string; locale: Locale; level?: "h1" | "h2" }
+const { id, ar, locale, level = "h2" } = Astro.props;
+const Titre = level;
+---
+<header class="j-unwan">
+  <svg class="j-unwan-medaillon" viewBox="-40 -40 80 80" aria-hidden="true" focusable="false"><use href="#j-medaillon" x="-40" y="-40" width="80" height="80" /></svg>
+  <div class="j-unwan-texte">
+    {ar && locale !== "ar" && <p class="j-unwan-ar" lang="ar" dir="rtl">{ar}</p>}
+    <Titre id={id}><slot /></Titre>
+  </div>
+  <div class="j-unwan-filet" aria-hidden="true">
+    <svg viewBox="0 0 46 18" fill="currentColor"><path d="M0 9h24" stroke="currentColor" fill="none" /><use href="#j-etoile" x="26" y="0" width="18" height="18" /></svg>
+  </div>
+</header>

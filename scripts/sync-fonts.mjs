@@ -9,15 +9,20 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const outDir = path.join(root, "src/styles/fonts");
 fs.mkdirSync(outDir, { recursive: true });
 
+// Charte « jardin enluminé » : serif humaniste pour le latin, naskh pour l'arabe, Amiri Quran pour le Coran.
 const families = [
-  { pkg: "poppins", subsets: ["latin", "latin-ext"] },
-  { pkg: "tajawal", subsets: ["arabic", "latin"] },
+  { pkg: "cormorant-garamond", subsets: ["latin", "latin-ext"], files: ["500", "600", "500-italic"] },
+  { pkg: "source-serif-4", subsets: ["latin", "latin-ext"], files: ["400", "600", "400-italic"] },
+  { pkg: "noto-naskh-arabic", subsets: ["arabic"], files: ["400", "600"] },
+  { pkg: "amiri-quran", subsets: ["arabic"], files: ["400"] },
 ];
 
 let css = "/* Généré par scripts/sync-fonts.mjs — ne pas modifier à la main. */\n";
-for (const { pkg, subsets } of families) {
+fs.rmSync(outDir, { recursive: true, force: true });
+fs.mkdirSync(outDir, { recursive: true });
+for (const { pkg, subsets, files } of families) {
   const dir = path.join(root, "node_modules/@fontsource", pkg);
-  const cssFiles = fs.readdirSync(dir).filter((f) => /^\d{3}(-italic)?\.css$/.test(f)).sort();
+  const cssFiles = fs.readdirSync(dir).filter((f) => files.includes(f.replace(/\.css$/, ""))).sort();
   for (const file of cssFiles) {
     const blocks = fs.readFileSync(path.join(dir, file), "utf8").split("/* ").slice(1);
     for (const block of blocks) {

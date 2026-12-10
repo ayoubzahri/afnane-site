@@ -1,0 +1,75 @@
+---
+// Horaires de prière comme une œuvre (croquis A validé) : un arc de cadran solaire de Fajr à
+// 'Isha, l'horizon passe par le lever et le coucher du soleil, chaque prière est un point,
+// le soleil avance à l'heure réelle de Differdange, la prochaine prière brille en or avec son
+// compte à rebours. À côté : phase de la lune et date de l'Hégire. Sur mobile : frise verticale.
+// Les heures viennent UNIQUEMENT de Mawaqit (calendrier public de la mosquée, lu à la compilation
+// par scripts/mawaqit.mjs). Si elles manquent, le widget officiel Mawaqit s'affiche à la place.
+import type { Locale } from "../../lib/i18n";
+import { languages } from "../../lib/i18n";
+import { reglages, type Textes } from "../../lib/data";
+import { pageHref } from "../../lib/links";
+import Unwan from "./Unwan.astro";
+import Arabesque from "./Arabesque.astro";
+import { textes } from "../../lib/data";
+interface Props { locale: Locale; t: Textes }
+const { locale, t } = Astro.props;
+const j = t.jardin;
+const r = reglages();
+const mawaqitPage = `https://mawaqit.net/${languages[locale].mawaqit}/${r.mawaqit}`;
+const mawaqitWidget = `https://mawaqit.net/${languages[locale].mawaqit}/w/${r.mawaqit}?showOnly5PrayerTimes=0`;
+const genere = import.meta.glob<{ ok: boolean; calendrier?: Record<string, string[]>[] }>("../../data/generated/mawaqit.json", { eager: true, import: "default" });
+const data = Object.values(genere)[0];
+const calendrier = data?.ok ? data.calendrier : null;
+const prieresAr: string[] = textes("ar").jardin.prieres;
+const arrow = "M5 12h14M13 6l6 6-6 6";
+const ids = ["fajr", "chourouq", "dhuhr", "asr", "maghrib", "isha"];
+---
+<section class="j-horaires" id="horaires" aria-labelledby="h-times">
+  <Arabesque class="j-horaires-tige" />
+  <div class="container">
+    <Unwan id="h-times" ar={textes("ar").nav.prayer} locale={locale}>{t.home.prayer.title}</Unwan>
+    {calendrier ? (
+      <div class="j-cadran" data-cadran data-intl={languages[locale].intl} data-dir={languages[locale].dir}>
+        <figure class="j-arc-fig">
+          <svg class="j-arc" viewBox="0 0 800 450" aria-hidden="true" focusable="false" data-arc></svg>
+          <p class="j-prochaine" aria-live="polite">
+            <span>{j.prochaine}</span>
+            <b data-prochaine-nom>{j.prieres[0]}</b>
+            <span data-dans></span>
+          </p>
+        </figure>
+        <aside class="j-ciel">
+          <svg class="j-lune" viewBox="0 0 64 64" aria-hidden="true" data-lune><circle class="disque" cx="32" cy="32" r="28" /></svg>
+          <p class="j-hijri" data-hijri></p>
+          {locale !== "ar" && <p class="j-hijri-ar" lang="ar" dir="rtl" data-hijri-ar></p>}
+          <p class="j-greg" data-greg></p>
+          <p class="j-lune-txt" data-lune-txt data-modele={j.lune}></p>
+          <div class="k-col">
+            <a class="lien" href={pageHref(locale, "mosquee/jumua")}><span>{t.nav.jumua}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+            <a class="lien" href={mawaqitPage} rel="noopener" target="_blank"><span>{t.ui.monthTimes}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+            {locale === "ar" && <button type="button" class="j-chiffres" aria-pressed="false" data-chiffres data-on={j.chiffresLatins} data-off={j.chiffres}>{j.chiffres}</button>}
+          </div>
+        </aside>
+        <ol class="j-frise-prieres" data-frise>
+          {j.prieres.map((nom: string, i: number) => (
+            <li class={ids[i]} data-i={i}>
+              <span class="n">{nom}</span>
+              {locale !== "ar" && <span class="r" lang="ar" dir="rtl">{prieresAr[i]}</span>}
+              <time data-heure>--:--</time>
+            </li>
+          ))}
+        </ol>
+        <p class="j-source"><a href={mawaqitPage} rel="noopener" target="_blank">{j.source}</a></p>
+        <script type="application/json" data-calendrier set:html={JSON.stringify(calendrier)} />
+        <script type="application/json" data-libelles set:html={JSON.stringify({ dans: j.dans, demain: j.demain, prieres: j.prieres, h: j.h, min: j.min })} />
+      </div>
+    ) : (
+      <div class="mawaqit">
+        <iframe src={mawaqitWidget} title={t.kiswa.mawaqitTitle} loading="lazy" scrolling="no"></iframe>
+        <p class="mawaqit-note"><a href={mawaqitPage} rel="noopener" target="_blank">{j.source}</a></p>
+      </div>
+    )}
+  </div>
+</section>
+<script>import "../../scripts/cadran";</script>
