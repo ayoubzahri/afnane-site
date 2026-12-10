@@ -1,6 +1,11 @@
 meta:
   title: Islameschen a kulturellen Zenter Afnane · Déifferdeng
   description: "Moschee Afnane zu Déifferdeng (Lëtzebuerg): Gebietszäiten, Koranschoul, Maqraa, Aktivitéiten, Memberschaft an Donen."
+  siteName: "Moschee Afnane Déifferdeng"
+  imageAlt: "De Logo vum Zenter Afnane zu Déifferdeng"
+  photoAlt:
+    lune-mosquee: "Moundliicht an engem Gebietsraum"
+    coran: "E Koran op an e Gebietsketten"
 nav:
   home: Startsäit
   centre: Den Zenter

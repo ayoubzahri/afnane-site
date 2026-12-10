@@ -1,7 +1,7 @@
 ---
 // Gabarit commun : titre, introduction, contenu, bouton d'action en bas.
 import type { Locale } from "../lib/i18n";
-import type { Textes } from "../lib/data";
+import { photoAlt, type Textes } from "../lib/data";
 import { actionHref, pageHref } from "../lib/links";
 import { Image } from "astro:assets";
 interface Props {
@@ -31,7 +31,7 @@ const { locale, t, title, intro, parent, fallback, action, photo } = Astro.props
     <span class="page-filet" aria-hidden="true"></span>
     {intro && <p class="lead">{intro}</p>}
     </div>
-    {photo && <Image src={photo} alt="" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 40vw" class="page-photo" loading="eager" />}
+    {photo && <Image src={photo} alt={photoAlt(t, photo)} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 40vw" class="page-photo" loading="eager" />}
   </div>
 </header>
 <div class="section">

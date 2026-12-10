@@ -15,8 +15,37 @@ const { locale, current, title, description } = Astro.props;
 const t = textes(locale);
 const r = reglages();
 const suffix = current ? `${current}/` : "";
-const fullTitle = title ? `${title} · Afnane` : t.meta.title;
-const noindex = process.env.NOINDEX === "1";
+// Référencement (cahier des charges : titres et descriptions par langue, hreflang, plan du site).
+const fullTitle = title ? `${title} · ${t.meta.siteName}` : t.meta.title;
+const desc = description || (title ? `${title}. ${t.meta.description}` : t.meta.description);
+const noindex = process.env.NOINDEX === "1"; // recette GitHub Pages : jamais indexée
+const url = `${r.domaine}/${locale}/${suffix}`;
+const ogLocale: Record<string, string> = { fr: "fr_FR", ar: "ar_AR", en: "en_GB", bs: "bs_BA", lb: "lb_LU" };
+const image = `${r.domaine}/images/partage-afnane.jpg`;
+// Données structurées (schema.org) sur l'accueil de chaque langue : la mosquée et le site.
+const a = r.adresse;
+const jsonLd = current ? null : [
+  {
+    "@context": "https://schema.org",
+    "@type": "Mosque",
+    "@id": `${r.domaine}/#mosquee`,
+    name: r.nom,
+    alternateName: ["Mosquée Afnane", "مسجد أفنان", "Afnane Differdange"],
+    url: `${r.domaine}/${locale}/`,
+    logo: `${r.domaine}/images/logo.png`,
+    image,
+    description: t.meta.description,
+    telephone: r.telephone.replace(/\s/g, ""),
+    email: r.email,
+    address: { "@type": "PostalAddress", streetAddress: a.rue, postalCode: a.code_postal.replace(/^L-/, ""), addressLocality: a.ville, addressCountry: "LU" },
+    geo: { "@type": "GeoCoordinates", latitude: a.latitude, longitude: a.longitude },
+    hasMap: `https://www.openstreetmap.org/?mlat=${a.latitude}&mlon=${a.longitude}#map=18/${a.latitude}/${a.longitude}`,
+    isAccessibleForFree: true,
+    publicAccess: true,
+    sameAs: [r.liens.facebook, r.liens.whatsapp_chaine].filter((l) => l && !/A-COMPLETER/i.test(l)),
+  },
+  { "@context": "https://schema.org", "@type": "WebSite", "@id": `${r.domaine}/#site`, name: t.meta.siteName, url: `${r.domaine}/${locale}/`, inLanguage: locale, publisher: { "@id": `${r.domaine}/#mosquee` } },
+];
 ---
 <!doctype html>
 <html lang={locale} dir={languages[locale].dir} data-theme="jour">
@@ -24,18 +53,32 @@ const noindex = process.env.NOINDEX === "1";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description || t.meta.description} />
+    <meta name="description" content={desc} />
     <meta name="theme-color" content="#0F0E0C" />
     <!-- Thème jour par défaut ; le thème nuit choisi par le visiteur est retenu (avant l'affichage, sans flash). -->
     <script is:inline>try{if(localStorage.getItem("afnane-theme")==="nuit"){document.documentElement.dataset.theme="nuit"}}catch(e){}</script>
     <link rel="icon" href={asset("images/logo.png")} />
-    <link rel="canonical" href={`${r.domaine}/${locale}/${suffix}`} />
+    <link rel="apple-touch-icon" href={asset("images/logo.png")} />
+    <link rel="canonical" href={url} />
     {enabledLocales.map((l) => <link rel="alternate" hreflang={l} href={`${r.domaine}/${l}/${suffix}`} />)}
     <link rel="alternate" hreflang="x-default" href={`${r.domaine}/fr/${suffix}`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description || t.meta.description} />
-    <meta property="og:image" content={`${r.domaine}/images/logo.png`} />
-    <meta property="og:locale" content={locale} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.imageAlt} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {enabledLocales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={t.meta.imageAlt} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
   </head>
   <body>

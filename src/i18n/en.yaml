@@ -1,6 +1,11 @@
 meta:
   title: Afnane Islamic and Cultural Centre · Differdange
   description: "Afnane Mosque in Differdange (Luxembourg): prayer times, Quran school, maqraa, activities, membership and donations."
+  siteName: "Afnane Mosque Differdange"
+  imageAlt: "Logo of the Afnane centre in Differdange"
+  photoAlt:
+    lune-mosquee: "Moonlight in a prayer hall"
+    coran: "An open Quran and prayer beads"
 nav:
   home: Home
   centre: The centre

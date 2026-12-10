@@ -8,7 +8,7 @@ export function GET() {
   const urls = enabledLocales.flatMap((l) =>
     paths.map((p) => {
       const s = p ? `${p}/` : "";
-      const alt = enabledLocales.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${d}/${a}/${s}"/>`).join("");
+      const alt = enabledLocales.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${d}/${a}/${s}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${d}/fr/${s}"/>`;
       return `<url><loc>${d}/${l}/${s}</loc>${alt}</url>`;
     }),
   );
