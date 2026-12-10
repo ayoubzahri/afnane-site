@@ -1,6 +1,11 @@
 meta:
   title: Islamski i kulturni centar Afnane · Differdange
   description: "Džamija Afnane u Differdangeu (Luksemburg): vaktija, mekteb, maqraa, aktivnosti, članstvo i donacije."
+  siteName: "Džamija Afnane Differdange"
+  imageAlt: "Logo centra Afnane u Differdangeu"
+  photoAlt:
+    lune-mosquee: "Mjesečina u molitvenom prostoru"
+    coran: "Otvoreni Kur'an i tespih"
 nav:
   home: Početna
   centre: Centar

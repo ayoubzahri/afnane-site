@@ -67,7 +67,7 @@ export const parentOf = (adresse: string) => menu().principal.find((s) => s.sous
 
 // Textes de l'interface et de l'accueil
 export type Textes = {
-  meta: { title: string; description: string };
+  meta: { title: string; description: string; siteName: string; imageAlt: string; photoAlt?: Record<string, string> };
   nav: Record<string, string>;
   ui: Record<string, string> & { sizeUnit: { b: string; kb: string; mb: string } };
   home: {
@@ -162,3 +162,10 @@ export function page(locale: Locale, adresse: string): Page | null {
 // Photos des pages intérieures et crédits (src/data/photos.yaml)
 export interface Credit { fichier: string; sujet: string; auteur: string; site: string; url: string }
 export const photos = () => readYaml<{ pages: Record<string, string>; credits: Credit[] }>("data/photos.yaml");
+
+/** Texte alternatif d'une photo (src/assets/photos/<nom>.jpg), d'après meta.photoAlt de la langue. */
+export function photoAlt(t: Textes, img?: { src: string }) {
+  if (!img) return "";
+  const cle = Object.keys(t.meta.photoAlt ?? {}).find((k) => img.src.includes(k));
+  return cle ? t.meta.photoAlt![cle] : "";
+}

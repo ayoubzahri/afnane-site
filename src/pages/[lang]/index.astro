@@ -12,7 +12,7 @@ import { alAlaq } from "../../lib/coran";
 import AccessMap from "../../components/AccessMap.astro";
 import Icon from "../../components/Icon.astro";
 import { Image } from "astro:assets";
-import { activites, documentById, domaines, faq, reglages, t as tr, textes } from "../../lib/data";
+import { activites, documentById, domaines, photoAlt, faq, reglages, t as tr, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { asset, mapLinks, pageHref } from "../../lib/links";
 import { whatsappLink, whatsappQr } from "../../lib/qr";
@@ -168,7 +168,7 @@ const programmes = [
         <p class="lead">{k.educationLead}</p>
       </div>
       <div class="ecole">
-        {ecolePhoto && <figure class="ecole-photo rv"><Image src={ecolePhoto} alt="" widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 30vw" loading="lazy" /></figure>}
+        {ecolePhoto && <figure class="ecole-photo rv"><Image src={ecolePhoto} alt={photoAlt(t, ecolePhoto)} widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 30vw" loading="lazy" /></figure>}
         {programmes.map((p, i) => (
           <article class="prog rv" style={`--d:${(i + 1) * 100}ms`}>
             {i === 1 && <img class="logo-maqraa" src={asset("images/maqraa-afnane.jpg")} alt="مقرأة أفنان – Maqraat Afnane" width="994" height="1542" loading="lazy" decoding="async" />}
