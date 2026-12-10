@@ -188,3 +188,18 @@ kiswa:
   shouraSub: Assembly of the Muslim community of the Grand Duchy of Luxembourg
   waqfName: Waqf Foundation
   waqfSub: Waqf Foundation Luxembourg
+
+# "Illuminated garden" theme: prayer-times arc and hero labels
+jardin:
+  h: "h"
+  min: "min"
+  prieres: [Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha]
+  prochaine: Next prayer
+  dans: in
+  demain: tomorrow
+  source: Times published by the mosque on Mawaqit
+  lune: "Moon {p} % illuminated"
+  chiffres: Eastern Arabic digits ٠١٢٣
+  chiffresLatins: Western digits 0123
+  versetRef: "Surah Ar-Rahman, 55:48"
+  horairesIndispo: Today's times are shown on Mawaqit.

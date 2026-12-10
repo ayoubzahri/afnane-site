@@ -188,3 +188,18 @@ kiswa:
   shouraSub: مجلس الجالية المسلمة في دوقية لوكسمبورغ الكبرى
   waqfName: مؤسسة الوقف
   waqfSub: مؤسسة الوقف لوكسمبورغ
+
+# Charte « jardin enluminé » : libellés des horaires (arc du cadran) et du hero
+jardin:
+  h: "س"
+  min: "د"
+  prieres: [الفجر, الشروق, الظهر, العصر, المغرب, العشاء]
+  prochaine: الصلاة القادمة
+  dans: بعد
+  demain: غدًا
+  source: المواقيت كما ينشرها المسجد على منصة Mawaqit
+  lune: "القمر مضاء بنسبة {p}٪"
+  chiffres: الأرقام المشرقية ٠١٢٣
+  chiffresLatins: الأرقام اللاتينية 0123
+  versetRef: "سورة الرحمن، الآية 48"
+  horairesIndispo: تظهر مواقيت اليوم على منصة Mawaqit.

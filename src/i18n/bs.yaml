@@ -188,3 +188,18 @@ kiswa:
   shouraSub: Skupština muslimanske zajednice Velikog Vojvodstva Luksemburg
   waqfName: Fondacija Waqf
   waqfSub: Fondacija Waqf Luksemburg
+
+# Tema „osvijetljeni vrt": vaktija (luk) i naslovni dio
+jardin:
+  h: "h"
+  min: "min"
+  prieres: [Sabah, Izlazak sunca, Podne, Ikindija, Akšam, Jacija]
+  prochaine: Sljedeći namaz
+  dans: za
+  demain: sutra
+  source: Vremena koja džamija objavljuje na Mawaqitu
+  lune: "Mjesec osvijetljen {p} %"
+  chiffres: Istočnoarapske brojke ٠١٢٣
+  chiffresLatins: Latinične brojke 0123
+  versetRef: "Sura Er-Rahman, 55:48"
+  horairesIndispo: Današnja vaktija prikazana je na Mawaqitu.

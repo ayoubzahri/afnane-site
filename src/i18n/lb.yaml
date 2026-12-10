@@ -188,3 +188,18 @@ kiswa:
   shouraSub: Assemblée vun der muslimescher Gemeinschaft vum Groussherzogtum Lëtzebuerg
   waqfName: Waqf-Fondatioun
   waqfSub: Fondation Waqf Luxembourg
+
+# Thema „beliichte Gaart": Gebietszäiten (Bou) an Entrée
+jardin:
+  h: "h"
+  min: "min"
+  prieres: [Fajr, Sonnenopgang, Dhuhr, Asr, Maghrib, Isha]
+  prochaine: Nächst Gebiet
+  dans: an
+  demain: muer
+  source: Zäiten, déi d'Moschee op Mawaqit publizéiert
+  lune: "Mound zu {p} % beliicht"
+  chiffres: Ostarabesch Zifferen ٠١٢٣
+  chiffresLatins: Latäinesch Zifferen 0123
+  versetRef: "Sura Ar-Rahman, 55:48"
+  horairesIndispo: D'Zäite vum Dag stinn op Mawaqit.

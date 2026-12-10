@@ -72,6 +72,8 @@ export type Textes = {
   };
   /** Accueil « Kiswa » : textes des sections éditoriales */
   kiswa: Record<string, any>;
+  /** Charte « jardin enluminé » : horaires (arc du cadran) et hero */
+  jardin: Record<string, any>;
 };
 export function textes(locale: Locale): Textes {
   const fr = readYaml<Textes>("i18n/fr.yaml");

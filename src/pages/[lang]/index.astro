@@ -1,10 +1,12 @@
 ---
-// Accueil « Kiswa » : soie noire brodée d'or, pierre chaude et marbre blanc, arches élancées.
+// Accueil (hero et horaires : charte « jardin enluminé » ; sections suivantes : « Kiswa » en cours de refonte) : soie noire brodée d'or, pierre chaude et marbre blanc, arches élancées.
 // Ordre du cahier des charges : diaporama, horaires, mission, domaines, activités, école,
 // soutenir, restez informés, FAQ, accès (le pied de page suit). Tous les textes sont écrits
 // dans la page à la compilation ; les scripts n'ajoutent que la date, le verset et la copie de l'IBAN.
 import Base from "../../layouts/Base.astro";
-import Slider from "../../components/Slider.astro";
+import Hero from "../../components/jardin/Hero.astro";
+import CadranPriere from "../../components/jardin/CadranPriere.astro";
+import Frise from "../../components/jardin/Frise.astro";
 import AccessMap from "../../components/AccessMap.astro";
 import Icon from "../../components/Icon.astro";
 import { Image } from "astro:assets";
@@ -24,8 +26,6 @@ const r = reglages();
 const a = r.adresse;
 const b = r.banque;
 const links = mapLinks(`${a.rue}, ${a.ville}, ${a.pays}`);
-const mawaqitPage = `https://mawaqit.net/${languages[locale].mawaqit}/${r.mawaqit}`;
-const mawaqitWidget = `https://mawaqit.net/${languages[locale].mawaqit}/w/${r.mawaqit}?showOnly5PrayerTimes=0`;
 const wa = whatsappLink();
 const [qrSepa, qrWa] = await Promise.all([sepaQr(), whatsappQr()]);
 const bulletin = documentById("bulletin-adhesion");
@@ -55,27 +55,12 @@ const verseEdition: Partial<Record<Locale, string>> = { fr: "fr.hamidullah", lb:
 const verseAr = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴿١﴾ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ﴿٢﴾ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ﴿٣﴾ الَّذِي عَلَّمَ بِالْقَلَمِ ﴿٤﴾ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ ﴿٥﴾";
 ---
 <Base locale={locale} current="">
-  <!-- 2. Diaporama -->
-  <Slider locale={locale} t={t} />
+  <!-- 2. Hero « jardin enluminé » : le mihrab, le nom qui s'écrit, les deux jardins -->
+  <Hero locale={locale} t={t} />
 
-  <!-- 3. Horaires (Mawaqit), bandeau charbon -->
-  <section class="dark times" id="horaires" aria-labelledby="h-times">
-    <div class="container times-grid">
-      <div class="rv">
-        <p class="eye">{h.prayer.kicker}</p>
-        <h2 id="h-times">{h.prayer.title}</h2>
-        <p class="dates" data-dates={languages[locale].intl}><b data-date="greg"></b><span data-date="hijri"></span></p>
-        <div class="k-col">
-          <a class="lien" href={mawaqitPage} rel="noopener" target="_blank"><span>{t.ui.monthTimes}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
-          <a class="lien" href={pageHref(locale, "mosquee/jumua")}><span>{t.nav.jumua}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
-        </div>
-      </div>
-      <div class="mawaqit rv" style="--d:120ms">
-        <iframe src={mawaqitWidget} title={k.mawaqitTitle} loading="lazy" scrolling="no"></iframe>
-        <p class="mawaqit-note">Mawaqit · Afnane Differdange</p>
-      </div>
-    </div>
-  </section>
+  <!-- 3. Horaires : l'arc du cadran (heures Mawaqit) -->
+  <CadranPriere locale={locale} t={t} />
+  <Frise type="cartouche" />
 
   <!-- 4. Le centre et sa mission : 55 / 45 -->
   <section class="band" id="mission" aria-labelledby="h-mission">

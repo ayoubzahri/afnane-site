@@ -188,3 +188,18 @@ kiswa:
   shouraSub: Assemblée de la communauté musulmane du Grand-Duché de Luxembourg
   waqfName: Fondation Waqf
   waqfSub: Fondation Waqf Luxembourg
+
+# Charte « jardin enluminé » : libellés des horaires (arc du cadran) et du hero
+jardin:
+  h: "h"
+  min: "min"
+  prieres: [Fajr, Chourouq, Dhuhr, Asr, Maghrib, Icha]
+  prochaine: Prochaine prière
+  dans: dans
+  demain: demain
+  source: Horaires publiés par la mosquée sur Mawaqit
+  lune: "Lune éclairée à {p} %"
+  chiffres: Chiffres orientaux ٠١٢٣
+  chiffresLatins: Chiffres latins 0123
+  versetRef: "Sourate Ar-Rahman, 55:48"
+  horairesIndispo: Les horaires du jour s'affichent sur Mawaqit.

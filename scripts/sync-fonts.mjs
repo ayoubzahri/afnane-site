@@ -12,6 +12,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const families = [
   { pkg: "poppins", subsets: ["latin", "latin-ext"] },
   { pkg: "tajawal", subsets: ["arabic", "latin"] },
+  // Texte coranique uniquement (versets présentés comme dans un mushaf)
+  { pkg: "amiri-quran", subsets: ["arabic"] },
 ];
 
 let css = "/* Généré par scripts/sync-fonts.mjs — ne pas modifier à la main. */\n";
