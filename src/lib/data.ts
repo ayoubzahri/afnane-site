@@ -70,6 +70,8 @@ export type Textes = {
     slides: { kicker: string; title: string; text: string; cta: string; href: string }[];
     [section: string]: any;
   };
+  /** Accueil « Kiswa » : textes des sections éditoriales */
+  kiswa: Record<string, any>;
 };
 export function textes(locale: Locale): Textes {
   const fr = readYaml<Textes>("i18n/fr.yaml");

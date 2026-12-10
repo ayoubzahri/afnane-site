@@ -149,3 +149,42 @@ home:
   affiliations:
     title: Our affiliations
     text: The Afnane centre is a member of the Shoura (Assembly of the Muslim community of the Grand Duchy of Luxembourg) and affiliated with the Waqf Foundation.
+# Home page "Kiswa" texts (editorial sections)
+kiswa:
+  place: Differdange
+  missionValues:
+    - [Prayer, The five prayers and Jumu'a]
+    - [Knowledge, "Quran, Arabic, Islamic sciences"]
+    - [Solidarity, Mutual aid and support]
+    - [Dialogue, Open doors to all]
+  domainsLead: "Six areas of action, one place: the mosque as a shared home in Differdange."
+  activitiesLead: "Classes, talks, youth and solidarity: the life of the centre all year round. Dates and times are announced on WhatsApp."
+  activityBadges:
+    - [For, Adults]
+    - [Access, Open to all]
+    - [For, Young people]
+    - [For, Sisters]
+  educationLead: Two programmes to pass on the Quran and the Arabic language, from the youngest to adults.
+  ficheLabels: [For, Method, Levels, Languages]
+  fiches:
+    - [Children, "Reading, memorisation, Arabic and Islamic education", "By level, from beginner to advanced"]
+    - ["Men, women and children", Recitation and tajwid in small groups, All levels]
+  signup: Sign up
+  verseKicker: Quranic inspiration
+  verseCite: "Surah Al-Alaq, 96:1-5 · Sahih International"
+  verseText: "Recite in the name of your Lord who created, created man from a clinging substance. Recite, and your Lord is the most Generous, who taught by the pen, taught man that which he knew not."
+  sepa: SEPA transfer
+  ibanCopied: IBAN copied
+  memberSteps:
+    - Download the membership form
+    - Fill it in and sign it
+    - Send it by email or drop it off at the mosque
+  downloadForm: Download the form (PDF)
+  whatsappTitle: Official WhatsApp channel
+  mawaqitTitle: Official Mawaqit prayer times
+  country: Luxembourg
+  affiliationsTitle: Official affiliations
+  shouraName: Shoura
+  shouraSub: Assembly of the Muslim community of the Grand Duchy of Luxembourg
+  waqfName: Waqf Foundation
+  waqfSub: Waqf Foundation Luxembourg

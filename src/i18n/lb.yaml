@@ -149,3 +149,42 @@ home:
   affiliations:
     title: Eis Affiliatiounen
     text: Den Zenter Afnane ass Member vun der Shoura (Assemblée vun der muslimescher Communautéit vum Groussherzogtum Lëtzebuerg) an der Fondation Waqf ugeschloss.
+# Texter vun der Haaptsäit "Kiswa"
+kiswa:
+  place: Déifferdeng
+  missionValues:
+    - [Gebiet, Déi fënnef Gebieder an d'Jumu'a]
+    - [Wëssen, "Koran, Arabesch, islamesch Wëssenschaften"]
+    - [Solidaritéit, Géigesäiteg Hëllef an Ënnerstëtzung]
+    - [Dialog, Oppen Dieren fir jiddereen]
+  domainsLead: "Sechs Aktiounsberäicher, eng Plaz: d'Moschee als gemeinsaamt Doheem zu Déifferdeng."
+  activitiesLead: "Coursen, Konferenzen, Jugend a Solidaritéit: d'Liewen am Zentrum d'ganzt Joer iwwer. Datumer an Zäite ginn op WhatsApp matgedeelt."
+  activityBadges:
+    - [Fir, Erwuessener]
+    - [Zougang, Op fir jiddereen]
+    - [Fir, Jugendlecher]
+    - [Fir, Schwësteren]
+  educationLead: Zwee Programmer fir de Koran an d'arabesch Sprooch weiderzeginn, vun de Klengsten bis bei d'Erwuessener.
+  ficheLabels: [Fir, Method, Niveauen, Sproochen]
+  fiches:
+    - [Kanner, "Liesen, Memoriséieren, Arabesch an islamesch Erzéiung", "No Niveau, vum Ufänker bis Fortgeschratt"]
+    - ["Männer, Fraen a Kanner", Rezitatioun an Tajwid a klenge Gruppen, All Niveauen]
+  signup: Aschreiwen
+  verseKicker: Inspiratioun aus dem Koran
+  verseCite: "Sura Al-Alaq, 96:1-5 · franséisch Iwwersetzung Hamidullah"
+  verseText: "Lis, au nom de ton Seigneur qui a créé, qui a créé l'homme d'une adhérence. Lis ! Ton Seigneur est le Très Noble, qui a enseigné par la plume, a enseigné à l'homme ce qu'il ne savait pas."
+  sepa: SEPA-Iwwerweisung
+  ibanCopied: IBAN kopéiert
+  memberSteps:
+    - De Bäitrëttsformular eroflueden
+    - Ausfëllen an ënnerschreiwen
+    - Per E-Mail schécken oder an der Moschee ofginn
+  downloadForm: Formular eroflueden (PDF)
+  whatsappTitle: Offiziellen WhatsApp-Kanal
+  mawaqitTitle: Offiziell Gebietszäiten (Mawaqit)
+  country: Lëtzebuerg
+  affiliationsTitle: Offiziell Affiliatiounen
+  shouraName: Shoura
+  shouraSub: Assemblée vun der muslimescher Gemeinschaft vum Groussherzogtum Lëtzebuerg
+  waqfName: Waqf-Fondatioun
+  waqfSub: Fondation Waqf Luxembourg

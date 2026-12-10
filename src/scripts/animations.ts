@@ -10,7 +10,7 @@ if (!reduce && "IntersectionObserver" in window) {
 
   // 1. Titres de section : lettre par lettre (mot par mot en arabe)
   const parWord = root.lang === "ar";
-  document.querySelectorAll<HTMLElement>("main section h2:not(.sr-only), .page-hero h1").forEach((h) => {
+  document.querySelectorAll<HTMLElement>(".page-hero h1, .page-body h2").forEach((h) => {
     const text = h.textContent ?? "";
     if (!text.trim() || h.children.length) return;
     h.setAttribute("aria-label", text);
@@ -36,25 +36,13 @@ if (!reduce && "IntersectionObserver" in window) {
 
   // 2. Blocs : montée en fondu, décalée entre éléments voisins
   const cibles = [
-    ".quick-links li",
-    ".prayer-frame",
-    ".prayer-links",
-    ".statement",
     ".domain-grid li",
     ".activity-list li",
-    ".edu-card",
-    ".support-grid > article",
-    ".social-card",
     ".accordion details",
-    ".address-big",
-    ".info-list",
-    ".access-map",
-    ".question-inner > *",
-    ".affiliations p",
-    ".section-top .text-link",
     ".page-body > *",
     ".grid > *",
-    ".footer-grid > div",
+    ".etage2 > div",
+    ".affil a",
   ].join(",");
   const blocs = [...document.querySelectorAll<HTMLElement>(cibles)];
   blocs.forEach((el) => {
@@ -73,7 +61,8 @@ if (!reduce && "IntersectionObserver" in window) {
     },
     { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
   );
-  document.querySelectorAll(".reveal, .reveal-title").forEach((el) => io.observe(el));
+  // Accueil : blocs marqués .rv (décalage propre à chaque bloc, variable --d)
+  document.querySelectorAll(".reveal, .reveal-title, .rv").forEach((el) => io.observe(el));
 }
 
 // 3. Bouton « haut de page », comme sur shoura.lu

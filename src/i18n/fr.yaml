@@ -149,3 +149,42 @@ home:
   affiliations:
     title: Nos affiliations
     text: Le centre Afnane est membre de la Shoura (Assemblée de la communauté musulmane du Grand-Duché de Luxembourg) et affilié à la Fondation Waqf.
+# Textes de l'accueil « Kiswa » (sections éditoriales)
+kiswa:
+  place: Differdange
+  missionValues:
+    - [Prière, Les cinq prières et la Jumu'a]
+    - [Savoir, "Coran, arabe, sciences islamiques"]
+    - [Solidarité, Entraide et soutien]
+    - [Dialogue, Portes ouvertes à tous]
+  domainsLead: "Six champs d'action, un même lieu : la mosquée comme maison commune de Differdange."
+  activitiesLead: "Cours, conférences, jeunesse et solidarité : la vie du centre, toute l'année. Les dates et horaires sont annoncés sur WhatsApp."
+  activityBadges:
+    - [Public, Adultes]
+    - [Accès, Ouvert à tous]
+    - [Public, Jeunes]
+    - [Public, Sœurs]
+  educationLead: Deux programmes pour transmettre le Coran et la langue arabe, des plus jeunes aux adultes.
+  ficheLabels: [Public, Méthode, Niveaux, Langues]
+  fiches:
+    - [Enfants, "Lecture, mémorisation, langue arabe et éducation islamique", "Par niveau, du débutant au confirmé"]
+    - ["Hommes, femmes et enfants", Récitation et tajwid en petits groupes, Tous niveaux]
+  signup: S'inscrire
+  verseKicker: Inspiration coranique
+  verseCite: "Sourate Al-Alaq, 96 : 1-5 · trad. Hamidullah"
+  verseText: "Lis, au nom de ton Seigneur qui a créé, qui a créé l'homme d'une adhérence. Lis ! Ton Seigneur est le Très Noble, qui a enseigné par la plume, a enseigné à l'homme ce qu'il ne savait pas."
+  sepa: Virement SEPA
+  ibanCopied: IBAN copié
+  memberSteps:
+    - Télécharger le bulletin d'adhésion
+    - Le remplir et le signer
+    - L'envoyer par e-mail ou le déposer à la mosquée
+  downloadForm: Télécharger le bulletin (PDF)
+  whatsappTitle: Chaîne WhatsApp officielle
+  mawaqitTitle: Horaires officiels Mawaqit
+  country: Luxembourg
+  affiliationsTitle: Affiliations officielles
+  shouraName: Shoura
+  shouraSub: Assemblée de la communauté musulmane du Grand-Duché de Luxembourg
+  waqfName: Fondation Waqf
+  waqfSub: Fondation Waqf Luxembourg

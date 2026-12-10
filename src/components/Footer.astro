@@ -1,55 +1,88 @@
 ---
+// Pied de page « Kiswa », noir #0F0E0C de jour comme de nuit, en trois étages :
+// 1. logo et devise ; 2. visite, contact, s'informer, réseaux ; 3. affiliations officielles
+// (logos Shoura et Fondation Waqf sur cartouches sombres, jamais sur fond blanc), puis mentions.
+import fs from "node:fs";
 import type { Locale } from "../lib/i18n";
 import { menu, reglages, type Textes } from "../lib/data";
 import { asset, pageHref } from "../lib/links";
-import Icon from "./Icon.astro";
-import ZelligeBand from "./ornament/ZelligeBand.astro";
-import PartnerLogos from "./PartnerLogos.astro";
+import { whatsappLink } from "../lib/qr";
 interface Props { locale: Locale; t: Textes }
 const { locale, t } = Astro.props;
 const r = reglages();
+const k = t.kiswa;
 const tel = r.telephone.replace(/\s/g, "");
 const infos: [string, string][] = [
   ["prayer", "mosquee/horaires"],
   ["ourActivities", "activites/nos-activites"],
+  ["school", "activites/ecole-coranique"],
+  ["donate", "nous-soutenir/faire-un-don"],
   ["faq", "contact/faq"],
   ["documents", "le-centre/documents"],
 ];
+// Un logo absent (public/images/partenaires/) laisse place au nom écrit en capitales dorées.
+const hasLogo = (f: string) => fs.existsSync(`public/images/partenaires/${f}`);
+const affiliations = [
+  { href: r.liens.shoura, file: "shoura.svg", name: k.shouraName, sub: k.shouraSub, word: "SHOURA" },
+  { href: r.liens.waqf, file: "waqf.png", name: k.waqfName, sub: k.waqfSub, word: "WAQF" },
+];
 ---
-<footer class="site-footer">
-  <ZelligeBand />
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <img src={asset("images/logo.png")} alt="" width="70" height="84" class="footer-logo logo-jour" /><img src={asset("images/logo-sombre.png")} alt="" width="70" height="84" class="footer-logo logo-nuit" />
-      <p class="muted">{t.ui.footerTagline}</p>
-      <PartnerLogos size="small" />
+<footer class="site-footer dark motif">
+  <div class="container">
+    <div class="etage etage1">
+      <img src={asset("images/logo-sombre.png")} alt={r.nom} width="94" height="118" loading="lazy" />
+      <p class="devise">{t.ui.footerTagline}</p>
     </div>
-    <div>
-      <h2 class="footer-title">{t.ui.footerVisit}</h2>
-      <address><bdi>{r.adresse.rue}</bdi><br />{r.adresse.code_postal} {r.adresse.ville}</address>
-      <ul class="footer-links">
-        <li><a href={`tel:${tel}`}><bdi dir="ltr">{r.telephone}</bdi></a></li>
-        <li><a href={`mailto:${r.email}`}>{r.email}</a></li>
-      </ul>
+    <hr class="filet" />
+    <div class="etage etage2">
+      <div>
+        <h2 class="foot-title">{t.ui.footerVisit}</h2>
+        <address><bdi>{r.adresse.rue}</bdi><br />{r.adresse.code_postal} {r.adresse.ville}<br />{r.adresse.pays}</address>
+      </div>
+      <div>
+        <h2 class="foot-title">{t.nav.contact}</h2>
+        <ul>
+          <li><a href={`tel:${tel}`}><bdi dir="ltr">{r.telephone}</bdi></a></li>
+          <li><a href={`mailto:${r.email}`}>{r.email}</a></li>
+          <li><a href={pageHref(locale, "contact")}>{t.ui.contactUs}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">{t.ui.footerInfo}</h2>
+        <ul>{infos.map(([cle, href]) => <li><a href={pageHref(locale, href)}>{t.nav[cle]}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="foot-title">{t.ui.footerSocial}</h2>
+        <ul>
+          <li><a href={whatsappLink()} rel="noopener" target="_blank">{t.ui.whatsapp}</a></li>
+          <li><a href={r.liens.facebook} rel="noopener" target="_blank">{t.ui.facebook}</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h2 class="footer-title">{t.ui.footerInfo}</h2>
-      <ul class="footer-links">
-        {infos.map(([cle, href]) => <li><a href={pageHref(locale, href)}>{t.nav[cle]}</a></li>)}
-      </ul>
+    <hr class="filet" />
+    <div class="etage etage3">
+      <div>
+        <h2 class="foot-title">{k.affiliationsTitle}</h2>
+        <p>{t.home.affiliations.text}</p>
+      </div>
+      <div class="affil">
+        {affiliations.map((af) => (
+          <a href={af.href} rel="noopener" target="_blank">
+            <span class="plaque">
+              {hasLogo(af.file)
+                ? <img src={asset(`images/partenaires/${af.file}`)} alt={af.name} loading="lazy" decoding="async" />
+                : <span class="plaque-mot" aria-hidden="true">{af.word}<small>LUXEMBOURG</small></span>}
+            </span>
+            <b>{af.name}</b>
+            <small>{af.sub}</small>
+          </a>
+        ))}
+      </div>
     </div>
-    <div>
-      <h2 class="footer-title">{t.ui.footerSocial}</h2>
-      <ul class="footer-links">
-        <li><a href={r.liens.whatsapp_chaine} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /> {t.ui.whatsapp}</a></li>
-        <li><a href={r.liens.facebook} rel="noopener" target="_blank"><Icon name="facebook" size={18} /> {t.ui.facebook}</a></li>
-      </ul>
+    <hr class="filet" />
+    <div class="foot-bottom">
+      <span>© {new Date().getFullYear()} {r.nom} ASBL</span>
+      <ul>{menu().pied_de_page.map((item) => <li><a href={pageHref(locale, item.adresse)}>{t.nav[item.cle]}</a></li>)}</ul>
     </div>
-  </div>
-  <div class="container footer-bottom">
-    <p class="small muted">© {new Date().getFullYear()} {r.nom} ASBL · {t.ui.memberOf} : <a href={r.liens.shoura} rel="noopener" target="_blank">shoura.lu</a>, <a href={r.liens.waqf} rel="noopener" target="_blank">waqf.lu</a></p>
-    <ul class="legal-links">
-      {menu().pied_de_page.map((item) => <li><a href={pageHref(locale, item.adresse)}>{t.nav[item.cle]}</a></li>)}
-    </ul>
   </div>
 </footer>
