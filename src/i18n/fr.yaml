@@ -22,7 +22,7 @@ nav:
   activities: Activités et éducation
   ourActivities: Nos activités
   school: École coranique
-  maqraa: Maqraa du Coran
+  maqraa: "Maqraat Afnane (école coranique)"
   support: Nous soutenir
   membership: Devenir adhérent
   donate: Faire un don
@@ -110,7 +110,7 @@ home:
     - kicker: Coran
       title: Apprendre et réciter le Coran
       text: Pour les hommes adultes uniquement, tous niveaux.
-      cta: "Maqraa du Coran : s'inscrire"
+      cta: "Maqraat Afnane : s'inscrire"
       href: activites/maqraa
   prayer:
     kicker: Horaires du jour
@@ -127,7 +127,7 @@ home:
     title: Nos activités
   education:
     kicker: Éducation
-    title: École coranique et maqraa
+    title: "Maqraat Afnane – école coranique"
     schoolText: "Pour les enfants : lecture et mémorisation du Coran et éducation islamique, par niveaux."
     maqraaText: "Réservée aux hommes adultes : récitation et tajwid en petits groupes."
     cta: Comment s'inscrire
@@ -169,7 +169,7 @@ kiswa:
     - [Accès, Ouvert à tous]
     - [Public, Jeunes]
     - [Public, Sœurs]
-  educationLead: Deux programmes pour transmettre le Coran, des plus jeunes aux adultes.
+  educationLead: "La Maqraat Afnane, l'école coranique du centre, transmet le Coran aux enfants et aux hommes adultes."
   ficheLabels: [Public, Méthode, Niveaux, Langues]
   fiches:
     - [Enfants, "Lecture, mémorisation et éducation islamique", "Par niveau, du débutant au confirmé"]
@@ -178,7 +178,7 @@ kiswa:
   verseKicker: Inspiration coranique
   verseCite: "Sourate Al-Alaq, 96 : 1-5 · trad. Hamidullah"
   verseText: "Lis, au nom de ton Seigneur qui a créé, qui a créé l'homme d'une adhérence. Lis ! Ton Seigneur est le Très Noble, qui a enseigné par la plume, a enseigné à l'homme ce qu'il ne savait pas."
-  sepa: Virement SEPA
+  sepa: "SumUp · virement"
   ibanCopied: IBAN copié
   memberSteps:
     - Télécharger le bulletin d'adhésion
@@ -211,8 +211,10 @@ jardin:
 
 # Révision du 10 décembre (brief d'Asmae) : horaires locaux, adhésion, conseil d'administration
 afnane:
+  groupeEnfants: "Enfants"
+  groupeHommes: "Hommes adultes"
   donEnLigne: "Donner en ligne (SumUp)"
-  jumua: Joumou'a
+  jumua: Jumu'a
   pdfTitle: Horaires du mois en PDF
   pdfLead: "Un fichier par mois, à télécharger ou à imprimer."
   horairesSource: Horaires de la mosquée Afnane, Differdange.

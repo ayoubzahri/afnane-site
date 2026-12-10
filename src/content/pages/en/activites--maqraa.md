@@ -1,21 +1,24 @@
 ---
-title: "Quran maqraa"
-intro: "The maqraa brings adult men together in small groups to recite the Quran with a teacher, whatever your level."
-action: { label: "Sign up by email", href: "mailto:{email}?subject=Maqraa%20registration" }
+title: "Maqraat Afnane – Quran school"
+intro: "Maqraat Afnane is the centre's Quran school: children learn to read and memorise the Quran, and adult men recite in small groups."
 ---
 
-## How it works
+## For children
 
-Each participant recites in front of the teacher, who corrects pronunciation and the rules of tajwid. The pace adapts to each person's level.
+<!-- À COMPLÉTER : âges et niveaux. -->
+Children from *age to be confirmed*, grouped by level.
 
-## Groups
+- Reading and memorising the Quran, with the rules of tajwid.
+- Islamic education: prayer, good conduct, stories of the prophets.
 
-The maqraa is for **adult men** only.
+## For adult men
 
-## Levels
-
-Beginners (learning to read), intermediate (recitation and tajwid) and advanced (memorisation and revision).
+Recitation and tajwid in small groups, for **adult men** only. Each participant recites in front of the teacher, who corrects pronunciation; the pace adapts to each level: beginners, intermediate and advanced.
 
 ## Registration
 
-Download the registration form, or contact us by email or WhatsApp stating which group you would like to join.
+1. Download the registration form (times and fees are on it).
+2. Fill it in on screen or by hand.
+3. Send it to contact@afnane.lu or drop it off at the mosque.
+
+Adult men can also write to us by email or on WhatsApp, stating their level.

@@ -22,7 +22,7 @@ nav:
   activities: Activities and education
   ourActivities: Our activities
   school: Quran school
-  maqraa: Quran maqraa
+  maqraa: "Maqraat Afnane (Quran school)"
   support: Support us
   membership: Become a member
   donate: Donate
@@ -110,7 +110,7 @@ home:
     - kicker: Quran
       title: Learn and recite the Quran
       text: For adult men only, all levels.
-      cta: "Quran maqraa: sign up"
+      cta: "Maqraat Afnane: sign up"
       href: activites/maqraa
   prayer:
     kicker: Today's times
@@ -127,7 +127,7 @@ home:
     title: Our activities
   education:
     kicker: Education
-    title: Quran school and maqraa
+    title: "Maqraat Afnane – Quran school"
     schoolText: "For children: reading and memorising the Quran and Islamic education, by level."
     maqraaText: "For adult men only: recitation and tajwid in small groups."
     cta: How to sign up
@@ -169,7 +169,7 @@ kiswa:
     - [Access, Open to all]
     - [For, Young people]
     - [For, Sisters]
-  educationLead: Two programmes to pass on the Quran, from the youngest to adults.
+  educationLead: "Maqraat Afnane, the centre's Quran school, teaches the Quran to children and adult men."
   ficheLabels: [For, Method, Levels, Languages]
   fiches:
     - [Children, "Reading, memorisation and Islamic education", "By level, from beginner to advanced"]
@@ -178,7 +178,7 @@ kiswa:
   verseKicker: Quranic inspiration
   verseCite: "Surah Al-Alaq, 96:1-5 · Sahih International"
   verseText: "Recite in the name of your Lord who created, created man from a clinging substance. Recite, and your Lord is the most Generous, who taught by the pen, taught man that which he knew not."
-  sepa: SEPA transfer
+  sepa: "SumUp · transfer"
   ibanCopied: IBAN copied
   memberSteps:
     - Download the membership form
@@ -211,8 +211,10 @@ jardin:
 
 # Revision of 10 December: local prayer times, membership, board
 afnane:
+  groupeEnfants: "Children"
+  groupeHommes: "Adult men"
   donEnLigne: "Give online (SumUp)"
-  jumua: Jumu'ah
+  jumua: Jumu'a
   pdfTitle: Monthly prayer times (PDF)
   pdfLead: One file per month, to download or print.
   horairesSource: Prayer times of the Afnane mosque, Differdange.

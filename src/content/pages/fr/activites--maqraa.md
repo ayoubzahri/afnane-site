@@ -1,21 +1,24 @@
 ---
-title: "Maqraa du Coran"
-intro: "La maqraa réunit les hommes adultes en petits groupes pour réciter le Coran sous la conduite d'un enseignant, quel que soit votre niveau."
-action: { label: "S'inscrire par e-mail", href: "mailto:{email}?subject=Inscription%20maqraa" }
+title: "Maqraat Afnane – école coranique"
+intro: "La Maqraat Afnane est l'école coranique du centre : les enfants y apprennent à lire et mémoriser le Coran, et les hommes adultes y récitent en petits groupes."
 ---
 
-## Principe
+## Pour les enfants
 
-Chaque participant récite devant l'enseignant, qui corrige la prononciation et les règles de tajwid. Le rythme s'adapte au niveau de chacun.
+<!-- À COMPLÉTER : âges et niveaux. -->
+Les enfants à partir de *âge à compléter*, répartis par niveaux.
 
-## Groupes
+- Lecture et mémorisation du Coran, avec les règles de tajwid.
+- Éducation islamique : prière, comportement, histoire des prophètes.
 
-La maqraa est réservée aux **hommes adultes** uniquement.
+## Pour les hommes adultes
 
-## Niveaux
-
-Débutants (apprentissage de la lecture), intermédiaires (récitation et tajwid) et avancés (mémorisation et révision).
+Récitation et tajwid en petits groupes, réservés aux **hommes adultes**. Chaque participant récite devant l'enseignant, qui corrige la prononciation ; le rythme s'adapte au niveau de chacun : débutants, intermédiaires et avancés.
 
 ## Inscription
 
-Téléchargez la fiche d'inscription, ou écrivez-nous par e-mail ou sur WhatsApp en précisant votre niveau.
+1. Téléchargez la fiche d'inscription (les horaires et les tarifs y figurent).
+2. Remplissez-la à l'écran ou à la main.
+3. Renvoyez-la à contact@afnane.lu ou déposez-la à la mosquée.
+
+Pour les hommes adultes, vous pouvez aussi nous écrire par e-mail ou sur WhatsApp en précisant votre niveau.

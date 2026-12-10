@@ -74,13 +74,18 @@ const arrow = "M5 12h14M13 6l6 6-6 6";
         const jour = d.jours[Number(now.day) - 1];
         if (!jour) return;
         const minutes = Number(now.hour) * 60 + Number(now.minute);
+        const vendredi = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short" }).format(new Date()) === "Fri";
+        const jumuaLi = jh?.closest<HTMLElement>("li") ?? null;
         let prochaine: HTMLElement | null = null;
         let reste = 0;
         box.querySelectorAll<HTMLElement>("[data-p]").forEach((li) => {
           const h = ete ? plus(jour[li.dataset.p!], 1) : jour[li.dataset.p!];
           li.querySelector("time")!.textContent = h;
           const [a, b] = h.split(":").map(Number);
-          if (!prochaine && li.dataset.p !== "chourouq" && a * 60 + b > minutes) { prochaine = li; reste = a * 60 + b - minutes; }
+          // Le vendredi, la Jumu'a remplace le Dhuhr
+          const cible = vendredi && li.dataset.p === "dhuhr" && jumuaLi ? jumuaLi : li;
+          const [ca, cb] = cible === li ? [a, b] : (jh?.textContent || h).split(":").map(Number);
+          if (!prochaine && li.dataset.p !== "chourouq" && ca * 60 + cb > minutes) { prochaine = cible; reste = ca * 60 + cb - minutes; }
         });
         const p = box.querySelector<HTMLElement>("[data-prochaine]");
         if (prochaine && p) {

@@ -1,21 +1,24 @@
 ---
-title: "Maqraa Kur'ana"
-intro: "Maqraa okuplja odrasle muškarce u male grupe koje uče Kur'an pred učiteljem, bez obzira na vaš nivo."
-action: { label: "Prijava e-mailom", href: "mailto:{email}?subject=Prijava%20za%20maqraa" }
+title: "Maqraat Afnane – mekteb"
+intro: "Maqraat Afnane je mekteb centra: djeca uče čitati i pamtiti Kur'an, a odrasli muškarci uče u malim grupama."
 ---
 
-## Kako radi
+## Za djecu
 
-Svaki polaznik uči pred učiteljem, koji ispravlja izgovor i pravila tedžvida. Tempo se prilagođava nivou svakog polaznika.
+<!-- À COMPLÉTER : âges et niveaux. -->
+Djeca od *dob će biti potvrđena*, raspoređena po nivoima.
 
-## Grupe
+- Čitanje i hifz Kur'ana, uz pravila tedžvida.
+- Islamski odgoj: namaz, lijepo ponašanje, kazivanja o poslanicima.
 
-Mekra je namijenjena isključivo **odraslim muškarcima**.
+## Za odrasle muškarce
 
-## Nivoi
-
-Početnici (učenje čitanja), srednji nivo (učenje i tedžvid) i napredni (hifz i ponavljanje).
+Učenje i tedžvid u malim grupama, isključivo za **odrasle muškarce**. Svaki polaznik uči pred učiteljem, koji ispravlja izgovor; tempo se prilagođava nivou: početni, srednji i napredni.
 
 ## Prijava
 
-Preuzmite prijavni obrazac ili nam pišite e-mailom ili na WhatsApp i navedite željenu grupu.
+1. Preuzmite prijavni obrazac (termini i cijene su navedeni u njemu).
+2. Popunite ga na ekranu ili rukom.
+3. Pošaljite ga na contact@afnane.lu ili ga predajte u džamiji.
+
+Odrasli muškarci nam mogu pisati i e-mailom ili na WhatsApp, uz navođenje svog nivoa.

@@ -22,7 +22,7 @@ nav:
   activities: Aktivitéiten a Bildung
   ourActivities: Eis Aktivitéiten
   school: Koranschoul
-  maqraa: Maqraa vum Koran
+  maqraa: "Maqraat Afnane (Koranschoul)"
   support: Ënnerstëtzt eis
   membership: Member ginn
   donate: En Don maachen
@@ -110,7 +110,7 @@ home:
     - kicker: Koran
       title: De Koran léieren a reciteieren
       text: Nëmme fir erwuesse Männer, all Niveauen.
-      cta: "Maqraa: aschreiwen"
+      cta: "Maqraat Afnane: aschreiwen"
       href: activites/maqraa
   prayer:
     kicker: Zäite vum Dag
@@ -127,7 +127,7 @@ home:
     title: Eis Aktivitéiten
   education:
     kicker: Bildung
-    title: Koranschoul a Maqraa
+    title: "Maqraat Afnane – Koranschoul"
     schoolText: "Fir Kanner: de Koran liesen a memoriséieren an islamesch Erzéiung, no Niveau."
     maqraaText: "Nëmme fir erwuesse Männer: Rezitatioun an Tajwid a klenge Gruppen."
     cta: Wéi ee sech aschreift
@@ -169,7 +169,7 @@ kiswa:
     - [Zougang, Op fir jiddereen]
     - [Fir, Jugendlecher]
     - [Fir, Schwësteren]
-  educationLead: Zwee Programmer fir de Koran weiderzeginn, vun de Klengsten bis bei d'Erwuessener.
+  educationLead: "D'Maqraat Afnane, d'Koranschoul vum Zenter, bréngt Kanner an erwuessene Männer de Koran bäi."
   ficheLabels: [Fir, Method, Niveauen, Sproochen]
   fiches:
     - [Kanner, "Liesen, Memoriséieren an islamesch Erzéiung", "No Niveau, vum Ufänker bis Fortgeschratt"]
@@ -178,7 +178,7 @@ kiswa:
   verseKicker: Inspiratioun aus dem Koran
   verseCite: "Sura Al-Alaq, 96:1-5 · franséisch Iwwersetzung Hamidullah"
   verseText: "Lis, au nom de ton Seigneur qui a créé, qui a créé l'homme d'une adhérence. Lis ! Ton Seigneur est le Très Noble, qui a enseigné par la plume, a enseigné à l'homme ce qu'il ne savait pas."
-  sepa: SEPA-Iwwerweisung
+  sepa: "SumUp · Iwwerweisung"
   ibanCopied: IBAN kopéiert
   memberSteps:
     - De Bäitrëttsformular eroflueden
@@ -211,6 +211,8 @@ jardin:
 
 # Iwweraarbechtung vum 10. Dezember: lokal Gebietszäiten, Memberschaft, Verwaltungsrot
 afnane:
+  groupeEnfants: "Kanner"
+  groupeHommes: "Erwuesse Männer"
   donEnLigne: "Online ginn (SumUp)"
   jumua: Jumu'a
   pdfTitle: Gebietszäite vum Mount (PDF)

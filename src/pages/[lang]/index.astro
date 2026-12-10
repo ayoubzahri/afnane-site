@@ -51,8 +51,8 @@ const glyphs: Record<string, string> = {
 const romans = ["I", "II", "III", "IV", "V", "VI"];
 const arrow = "M5 12h14M13 6l6 6-6 6";
 const programmes = [
-  { title: t.nav.school, text: h.education.schoolText, href: "activites/ecole-coranique", fiche: k.fiches[0] },
-  { title: t.nav.maqraa, text: h.education.maqraaText, href: "activites/maqraa", fiche: k.fiches[1] },
+  { title: t.afnane.groupeEnfants, text: h.education.schoolText, href: "activites/maqraa", fiche: k.fiches[0] },
+  { title: t.afnane.groupeHommes, text: h.education.maqraaText, href: "activites/maqraa", fiche: k.fiches[1] },
 ];
 ---
 <Base locale={locale} current="">
@@ -74,13 +74,18 @@ const programmes = [
         <article class="member rv">
           <h3>{h.support.memberTitle}</h3>
           <p>{af.memberIntro}</p>
-          <h4>{af.memberFieldsTitle}</h4>
-          <ul class="member-champs">{af.memberFields.map((f: string) => <li>{f}</li>)}</ul>
-          <p class="member-note"><b>{af.memberNoteTitle} :</b> {af.memberNote}</p>
-          <dl class="member-banque">
-            <div><dt>{af.memberBank}</dt><dd>{b.banque} · BIC <bdi dir="ltr">{b.bic}</bdi></dd></div>
-            <div><dt>{af.account}</dt><dd dir="ltr">{b.iban}</dd></div>
-          </dl>
+          <div class="member-banque">
+            <dl>
+              <div><dt>{af.memberBank}</dt><dd>{b.banque} · BIC <bdi dir="ltr">{b.bic}</bdi></dd></div>
+              <div><dt>{af.account}</dt><dd dir="ltr">{b.iban}</dd></div>
+            </dl>
+            <button class="btn btn-copie" type="button" data-done={t.ui.copied} data-copy-iban={b.iban.replace(/\s/g, "")}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="8" y="8" width="12" height="12" /><path d="M16 8V4H4v12h4" /></svg><span>{t.ui.copyIban}</span></button>
+          </div>
+          <details class="member-details">
+            <summary>{af.memberFieldsTitle}</summary>
+            <ul class="member-champs">{af.memberFields.map((f: string) => <li>{f}</li>)}</ul>
+            <p class="member-note"><b>{af.memberNoteTitle} :</b> {af.memberNote}</p>
+          </details>
           <ol class="steps">{k.memberSteps.map((s: string) => <li>{s}</li>)}</ol>
           <div class="k-row">
             {bulletin && <a class="btn btn-sombre" href={asset(`documents/${bulletin.file}`)} download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>{k.downloadForm}</span></a>}
@@ -103,7 +108,7 @@ const programmes = [
           </div>
           <div class="copy-row">
             <a class="btn btn-or" href={r.don_en_ligne} rel="noopener" target="_blank"><span>{af.donEnLigne}</span></a>
-            <button class="btn btn-ligne" type="button" data-copy-iban={b.iban.replace(/\s/g, "")}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="8" y="8" width="12" height="12" /><path d="M16 8V4H4v12h4" /></svg><span>{t.ui.copyIban}</span></button>
+            <button class="btn btn-copie btn-copie-sombre" type="button" data-done={t.ui.copied} data-copy-iban={b.iban.replace(/\s/g, "")}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="8" y="8" width="12" height="12" /><path d="M16 8V4H4v12h4" /></svg><span>{t.ui.copyIban}</span></button>
             <span class="copied" role="status"><span>{k.ibanCopied}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
           </div>
         </article>
@@ -166,13 +171,12 @@ const programmes = [
     <div class="container">
       <div class="index-head rv">
         <Unwan id="h-edu" ar={arH.education.title} locale={locale}>{h.education.title}</Unwan>
-        <p class="lead">{k.educationLead}</p>
+        <div class="edu-lead"><img class="logo-maqraa" src={asset("images/maqraa-afnane.jpg")} alt="مقرأة أفنان – Maqraat Afnane" width="994" height="1542" loading="lazy" decoding="async" /><p class="lead">{k.educationLead}</p></div>
       </div>
       <div class="ecole">
         {ecolePhoto && <figure class="ecole-photo rv"><Image src={ecolePhoto} alt={photoAlt(t, ecolePhoto)} widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 30vw" loading="lazy" /></figure>}
         {programmes.map((p, i) => (
           <article class="prog rv" style={`--d:${(i + 1) * 100}ms`}>
-            {i === 1 && <img class="logo-maqraa" src={asset("images/maqraa-afnane.jpg")} alt="مقرأة أفنان – Maqraat Afnane" width="994" height="1542" loading="lazy" decoding="async" />}
             <h3>{p.title}</h3>
             <p>{p.text}</p>
             <dl class="fiche">
@@ -287,13 +291,12 @@ const programmes = [
   // Copier l'IBAN, avec une coche qui se trace
   document.querySelectorAll<HTMLButtonElement>("[data-copy-iban]").forEach((btn) =>
     btn.addEventListener("click", async () => {
-      const ok = btn.parentElement?.querySelector<HTMLElement>(".copied");
       try { await navigator.clipboard.writeText(btn.dataset.copyIban!); } catch { return; }
-      if (!ok) return;
-      ok.classList.remove("on");
-      void ok.offsetWidth;
-      ok.classList.add("on");
-      setTimeout(() => ok.classList.remove("on"), 2800);
+      const label = btn.querySelector("span");
+      if (!label) return;
+      const avant = label.textContent;
+      label.textContent = btn.dataset.done || "✓";
+      setTimeout(() => (label.textContent = avant), 2200);
     }),
   );
 </script>
