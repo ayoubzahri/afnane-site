@@ -1,7 +1,7 @@
 ---
 title: "Maqraat Afnane – mekteb"
 intro: "Maqraat Afnane je mekteb centra: djeca uče čitati i pamtiti Kur'an, a odrasli muškarci uče u malim grupama."
-action: { label: "Online prijava", href: "#inscription" }
+action: { label: "Prijava: prijavni obrazac (PDF)", href: "/documents/education/inscription-ecole.pdf" }
 ---
 
 ## Za djecu

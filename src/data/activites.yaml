@@ -35,3 +35,12 @@
     en: Circles for sisters and solidarity actions throughout the year.
     bs: Halke za sestre i humanitarne akcije tokom cijele godine.
     lb: Krees fir Schwësteren a Solidaritéitsaktiounen d'ganzt Joer iwwer.
+- id: ramadan
+  icon: heart
+  title: { fr: Repas du Ramadan, ar: موائد إفطار رمضان, en: Ramadan meals, bs: Ramazanski iftari, lb: Ramadan-Iessen }
+  text:
+    fr: Repas de rupture du jeûne (iftar) partagés à la mosquée pendant le mois de Ramadan.
+    ar: موائد إفطار جماعية في المسجد خلال شهر رمضان.
+    en: Shared fast-breaking meals (iftar) at the mosque during the month of Ramadan.
+    bs: Zajednički iftari u džamiji tokom mjeseca ramazana.
+    lb: Gemeinsam Iessen fir de Faaschtebriechen (Iftar) an der Moschee am Mount Ramadan.

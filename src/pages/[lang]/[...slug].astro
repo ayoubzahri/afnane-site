@@ -10,7 +10,7 @@ import DocumentList from "../../components/DocumentList.astro";
 import Icon from "../../components/Icon.astro";
 import PartnerLogos from "../../components/PartnerLogos.astro";
 import Conseil from "../../components/Conseil.astro";
-import InscriptionForm from "../../components/InscriptionForm.astro";
+import LogoMaqraa from "../../components/LogoMaqraa.astro";
 import { activites, allPages, domaines, menu, page, parentOf, photos, reglages, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { asset, mapLinks, pageHref } from "../../lib/links";
@@ -63,7 +63,6 @@ const docsFor: Record<string, string[]> = {
     )}
 
     {cle === "board" && <Conseil locale={locale} />}
-    {cle === "maqraa" && <InscriptionForm locale={locale} />}
     {cle === "domains" && <Tiles items={domaines()} locale={locale} />}
     {cle === "ourActivities" && <Tiles items={activites()} locale={locale} variant="card" />}
     {cle === "documents" && <DocumentList locale={locale} t={t} />}
@@ -80,7 +79,7 @@ const docsFor: Record<string, string[]> = {
       </>
     )}
 
-    {(cle === "prayer" || cle === "jumua") && (
+    {cle === "prayer" && (
       <div class="prayer-full">
         <HorairesPriere locale={locale} t={t} titre={false} />
       </div>
@@ -90,7 +89,7 @@ const docsFor: Record<string, string[]> = {
       <p class="button-row"><a class="btn btn-outline" href={mail(t.nav.school)}><Icon name="mail" size={18} /> {r.email}</a></p>
     )}
     {cle === "maqraa" && (
-      <img class="logo-maqraa logo-maqraa-page" src={asset("images/maqraa-afnane.jpg")} alt="مقرأة أفنان – Maqraat Afnane" width="994" height="1542" loading="lazy" decoding="async" />
+      <LogoMaqraa class="logo-maqraa-page" />
     )}
     {cle === "maqraa" && (
       <p class="button-row">
