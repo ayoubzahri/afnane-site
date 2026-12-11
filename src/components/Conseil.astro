@@ -1,0 +1,23 @@
+---
+// Conseil d'administration : les membres et leur fonction, lus dans src/data/conseil.yaml.
+// Bureau (président à trésorier) en premier, puis les administrateurs.
+import type { Locale } from "../lib/i18n";
+import { conseil, t } from "../lib/data";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = conseil();
+const bureau = c.membres.filter((m) => m.fonction !== "administrateur");
+const admins = c.membres.filter((m) => m.fonction === "administrateur");
+---
+<div class="conseil">
+  <ul class="conseil-bureau" role="list">
+    {bureau.map((m) => (
+      <li><span class="conseil-fonction">{t(c.fonctions[m.fonction], locale)}</span><bdi class="conseil-nom" dir="ltr">{m.nom}</bdi></li>
+    ))}
+  </ul>
+  <div class="conseil-admins">
+    <span class="conseil-fonction">{t(c.fonctions.administrateurs, locale)}</span>
+    <ul role="list">{admins.map((m) => <li><bdi dir="ltr">{m.nom}</bdi></li>)}</ul>
+  </div>
+  <p class="conseil-date">{t(c.designe_le, locale)}</p>
+</div>

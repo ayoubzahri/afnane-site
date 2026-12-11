@@ -1,0 +1,31 @@
+# Conseil d'administration de la Mosquée Afnane, désigné lors de la réunion du 27 novembre 2026
+# (source : PDF « Composition du conseil d'administration » transmis par Asmae).
+# Pour modifier : changer le nom ou l'ordre ci-dessous. "fonction" renvoie à la liste "fonctions".
+designe_le:
+  fr: Désigné lors de la réunion du 27 novembre 2026
+  ar: عُيِّن خلال اجتماع 27 نوفمبر 2026
+  en: Appointed at the meeting of 27 November 2026
+  bs: Imenovan na sastanku 27. novembra 2026.
+  lb: Ernannt op der Versammlung vum 27. November 2026
+
+fonctions:
+  president: { fr: Président, ar: الرئيس, en: President, bs: Predsjednik, lb: President }
+  vice_president: { fr: Vice-président, ar: نائب الرئيس, en: Vice-president, bs: Potpredsjednik, lb: Vizepresident }
+  secretaire: { fr: Secrétaire général, ar: الكاتب العام, en: General secretary, bs: Generalni sekretar, lb: Generalsekretär }
+  secretaire_adjoint: { fr: Secrétaire général adjoint, ar: نائب الكاتب العام, en: Deputy general secretary, bs: Zamjenik generalnog sekretara, lb: Adjoint vum Generalsekretär }
+  tresorier: { fr: Trésorier, ar: أمين المال, en: Treasurer, bs: Blagajnik, lb: Trésorier }
+  administrateur: { fr: Administrateur, ar: عضو المجلس, en: Board member, bs: Član odbora, lb: Verwaltungsrotsmember }
+  administrateurs: { fr: Administrateurs, ar: أعضاء المجلس, en: Board members, bs: Članovi odbora, lb: Verwaltungsrotsmemberen }
+
+membres:
+  - { nom: Mohamed Youyou, fonction: president }
+  - { nom: Mohamed Brik, fonction: vice_president }
+  - { nom: Zakaria Drissi, fonction: secretaire }
+  - { nom: Moussa Ndoye, fonction: secretaire_adjoint }
+  - { nom: Aziz Ait Abderrahman, fonction: tresorier }
+  - { nom: Khalid Fikri, fonction: administrateur }
+  - { nom: Najib Jamil, fonction: administrateur }
+  - { nom: Driss Abouamer, fonction: administrateur }
+  - { nom: Abderrahmane Diallo, fonction: administrateur }
+  - { nom: Nourddine Mchiri, fonction: administrateur }
+  - { nom: Thierno Saad, fonction: administrateur }

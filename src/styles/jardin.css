@@ -333,3 +333,22 @@ html[lang="ar"] .member-banque dt { letter-spacing: 0; font-size: 0.9rem; }
 @media (max-width: 420px) {
   .topbar-hijri { display: none; }
 }
+
+/* ---------- Conseil d'administration (src/data/conseil.yaml) ---------- */
+.conseil-bureau { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); border-block-start: 1px solid var(--ligne); border-inline-start: 1px solid var(--ligne); }
+.conseil-bureau li { display: grid; gap: 0.45rem; align-content: start; padding: 1.5rem 1.4rem; border-block-end: 1px solid var(--ligne); border-inline-end: 1px solid var(--ligne); }
+.conseil-fonction { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--or-texte); }
+html[lang="ar"] .conseil-fonction { font-size: 0.9rem; letter-spacing: 0; }
+.conseil-bureau li > * { justify-self: start; }
+.conseil-nom { font-size: 1.15rem; font-weight: 600; color: var(--texte); }
+.conseil-admins { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 0.6rem 2rem; align-items: baseline; padding: 1.5rem 1.4rem; border: 1px solid var(--ligne); border-block-start: 0; }
+.conseil-admins ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0; color: var(--texte); }
+.conseil-admins li:not(:last-child)::after { content: "·"; margin-inline: 0.8rem; color: var(--or); }
+.conseil-date { margin: 1rem 0 0; font-size: 0.85rem; color: var(--texte-2); }
+@media (max-width: 640px) {
+  .conseil-admins { grid-template-columns: minmax(0, 1fr); }
+  .conseil-bureau { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conseil-bureau li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .conseil-bureau li { padding: 1rem 0.9rem; }
+  .conseil-nom { font-size: 1rem; }
+}

@@ -16,6 +16,7 @@ import { activites, documentById, domaines, photoAlt, faq, reglages, t as tr, te
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { asset, mapLinks, pageHref } from "../../lib/links";
 import { whatsappLink, whatsappQr } from "../../lib/qr";
+import Conseil from "../../components/Conseil.astro";
 
 export function getStaticPaths() {
   return enabledLocales.map((lang) => ({ params: { lang } }));
@@ -132,12 +133,13 @@ const programmes = [
     </div>
   </section>
 
-  <!-- Conseil d'administration : en attente de la liste validée par chaque membre -->
+  <!-- Conseil d'administration : composition lue dans src/data/conseil.yaml -->
   <section class="band band-suite" id="conseil" aria-labelledby="h-conseil">
     <div class="container index-head rv">
       <Unwan id="h-conseil" ar={textes("ar").afnane.boardTitle} locale={locale}>{af.boardTitle}</Unwan>
       <p class="lead">{af.boardText}</p>
     </div>
+    <div class="container rv"><Conseil locale={locale} /></div>
   </section>
 
   <Frise type="cartouche" />
