@@ -112,6 +112,8 @@
 .j-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--champ); color: var(--champ-texte); padding-block: var(--mast-h) clamp(2.5rem, 5vw, 4rem); }
 .j-hero::before { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: 0.025; mix-blend-mode: screen; pointer-events: none; z-index: -1; }
 .j-hero-scene { position: relative; display: grid; justify-items: center; width: 100%; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); padding-block: clamp(1.5rem, 3vw, 2.5rem) 0; border-block-end: 1px solid var(--filet-or); }
+.j-hero-motif { position: absolute; inset: 0; background: var(--motif) center 0 / 96px 96px; opacity: 0.2; pointer-events: none; z-index: -1;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 0%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 0%, #000 35%, transparent 85%); }
 .j-embleme { position: relative; display: block; height: min(52svh, 520px); width: auto; max-width: 100%; overflow: visible; }
 .j-embleme path { fill: none; stroke: var(--or-clair); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .j-hero-verset { position: relative; margin: 1rem 0 clamp(1.2rem, 2.5vw, 2rem); text-align: center; color: var(--or-clair); font-family: var(--police-coran); font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.9; }
