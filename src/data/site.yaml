@@ -29,6 +29,8 @@ liens:
 jumua: "13:00" # toute l'année (heure légale du Luxembourg)
 jumua_ete: "" # vide = même heure toute l'année (Asmae, 10 déc.)
 don_en_ligne: https://pay.sumup.com/r/s/QQM0IP0N
+# Inscriptions en ligne (Maqraat) : adresse qui reçoit les envois. TEST : e-mail d'Asmae, à remplacer par contact@afnane.lu.
+formulaire_email: asmaamkabri@gmail.com
 
 banque:
   titulaire: Centre islamique et culturel de Differdange - Afnane # libellé exact du compte (Asmae, 10 déc.)

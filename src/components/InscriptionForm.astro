@@ -1,0 +1,118 @@
+---
+// Inscription en ligne à la Maqraat Afnane, via FormSubmit (gratuit, sans compte ni Google).
+// - La mosquée reçoit chaque inscription à l'adresse "formulaire_email" de src/data/site.yaml.
+// - L'inscrit reçoit un récapitulatif (_autoresponse, envoyé à son champ "email").
+// - Le premier envoi déclenche un e-mail d'activation de FormSubmit à cette adresse : il faut cliquer « Activate ».
+// Les noms des champs restent en français : ce sont les libellés que la mosquée lit dans l'e-mail.
+import type { Locale } from "../lib/i18n";
+import { inscription, reglages, t } from "../lib/data";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const f = inscription();
+const c = f.champs;
+const r = reglages();
+const L = (v: Record<string, string>) => t(v, locale);
+---
+<section class="inscription" id="inscription" aria-labelledby="h-inscription">
+  <h2 id="h-inscription">{L(f.titre)}</h2>
+  <p class="inscription-intro">{L(f.intro)}</p>
+  <p class="inscription-merci" role="status" hidden>{L(f.merci)}</p>
+
+  <form class="inscription-form" action={`https://formsubmit.co/${r.formulaire_email}`} method="POST" accept-charset="UTF-8">
+    <input type="hidden" name="_subject" value="Nouvelle inscription – Maqraat Afnane" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_autoresponse" value={L(f.recapitulatif)} />
+    <input type="hidden" name="_next" value="" data-next />
+    <input type="hidden" name="Langue" value={locale} />
+    <input type="text" name="_honey" class="inscription-piege" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <fieldset class="inscription-groupe">
+      <legend>{L(f.groupe)}</legend>
+      <label class="choix"><input type="radio" name="Groupe" value="Enfant" checked data-groupe="enfant" /> <span>{L(f.enfant)}</span></label>
+      <label class="choix"><input type="radio" name="Groupe" value="Homme adulte" data-groupe="adulte" /> <span>{L(f.adulte)}</span></label>
+    </fieldset>
+
+    <fieldset data-bloc="enfant">
+      <legend>{L(f.bloc_enfant)}</legend>
+      <div class="grille">
+        <label>{L(c.enfant_nom)}<input name="Enfant – nom et prénom" required autocomplete="off" /></label>
+        <label>{L(c.enfant_nom_ar)}<input name="Enfant – nom en arabe" lang="ar" dir="rtl" /></label>
+        <label>{L(c.naissance_date)}<input type="date" name="Enfant – date de naissance" required /></label>
+        <label>{L(c.naissance_lieu)}<input name="Enfant – lieu de naissance" required /></label>
+        <label>{L(c.taille)}<input type="number" name="Enfant – taille (cm)" min="50" max="220" inputmode="numeric" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-bloc="enfant">
+      <legend>{L(f.bloc_tuteur)}</legend>
+      <div class="choix-ligne" role="radiogroup" aria-label={L(c.relation)}>
+        <span class="choix-titre">{L(c.relation)}</span>
+        <label class="choix"><input type="radio" name="Tuteur – lien" value="Père" required /> <span>{L(c.pere)}</span></label>
+        <label class="choix"><input type="radio" name="Tuteur – lien" value="Mère" /> <span>{L(c.mere)}</span></label>
+        <label class="choix"><input type="radio" name="Tuteur – lien" value="Autre" /> <span>{L(c.autre)}</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-bloc="adulte" disabled hidden>
+      <legend>{L(f.bloc_adulte)}</legend>
+      <div class="grille">
+        <label>{L(c.naissance_date)}<input type="date" name="Date de naissance" required /></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class="sr-only">{L(c.nom)}</legend>
+      <div class="grille">
+        <label>{L(c.nom)}<input name="Nom et prénom" required autocomplete="name" /></label>
+        <label>{L(c.telephone)}<input type="tel" name="Téléphone" required autocomplete="tel" dir="ltr" /></label>
+        <label>{L(c.email)}<input type="email" name="email" required autocomplete="email" dir="ltr" /></label>
+        <label>{L(c.adresse)}<input name="Adresse" required autocomplete="street-address" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-bloc="enfant">
+      <legend>{L(f.bloc_sante)}</legend>
+      <div class="grille">
+        <label>{L(c.sante)}<input name="Santé" /></label>
+        <label>{L(c.urgence)}<input name="Contact d'urgence" required /></label>
+      </div>
+    </fieldset>
+
+    <label class="pleine">{L(c.message)}<textarea name="Remarque" rows="3"></textarea></label>
+
+    <p class="inscription-frais" data-bloc="enfant">{L(f.frais)}</p>
+    <label class="choix accord"><input type="checkbox" name="Accord données" value="Oui" required /> <span>{L(f.accord)}</span></label>
+
+    <button class="btn btn-or" type="submit"><span>{L(f.envoyer)}</span></button>
+    <p class="inscription-note">{L(f.note_envoi)}</p>
+  </form>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".inscription-form");
+  if (form) {
+    // Retour vers cette page après l'envoi, avec le message de remerciement
+    const next = new URL(location.href);
+    next.search = "?merci=1";
+    next.hash = "inscription";
+    form.querySelector<HTMLInputElement>("[data-next]")!.value = next.href;
+    if (new URLSearchParams(location.search).has("merci")) {
+      form.closest(".inscription")!.querySelector<HTMLElement>(".inscription-merci")!.hidden = false;
+    }
+    // Enfant ou Homme adulte : on n'affiche (et n'envoie) que les champs du groupe choisi
+    const blocs = form.querySelectorAll<HTMLElement>("[data-bloc]");
+    const maj = () => {
+      const g = form.querySelector<HTMLInputElement>("[data-groupe]:checked")?.dataset.groupe;
+      blocs.forEach((b) => {
+        const actif = b.dataset.bloc === g;
+        b.hidden = !actif;
+        if (b instanceof HTMLFieldSetElement) b.disabled = !actif;
+      });
+    };
+    const voulu = new URLSearchParams(location.search).get("groupe");
+    const radio = voulu && form.querySelector<HTMLInputElement>(`[data-groupe="${voulu}"]`);
+    if (radio) radio.checked = true;
+    form.querySelectorAll("[data-groupe]").forEach((r) => r.addEventListener("change", maj));
+    maj();
+  }
+</script>

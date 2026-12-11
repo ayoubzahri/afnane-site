@@ -34,6 +34,8 @@ export interface Reglages {
   jumua_ete?: string;
   /** Paiement en ligne (SumUp) pour le bouton « Faire un don » */
   don_en_ligne: string;
+  /** Adresse qui reçoit les inscriptions en ligne (FormSubmit) */
+  formulaire_email: string;
   banque: { titulaire: string; adresse?: string; banque?: string; iban: string; bic: string; reference: string };
   legal: { rcs: string; siege: string; responsable: string; hebergeur: string };
   langues: Partial<Record<Locale, boolean>>;
@@ -100,6 +102,7 @@ export interface Tile {
   text: Translated;
 }
 export interface Conseil { designe_le: Translated; fonctions: Record<string, Translated>; membres: { nom: string; fonction: string }[] }
+export const inscription = () => readYaml<{ champs: Record<string, Translated> } & Record<string, any>>("data/inscription.yaml");
 export const conseil = () => readYaml<Conseil>("data/conseil.yaml");
 export const domaines = () => readYaml<Tile[]>("data/domaines.yaml");
 export const activites = () => readYaml<Tile[]>("data/activites.yaml");

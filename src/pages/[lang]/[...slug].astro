@@ -10,6 +10,7 @@ import DocumentList from "../../components/DocumentList.astro";
 import Icon from "../../components/Icon.astro";
 import PartnerLogos from "../../components/PartnerLogos.astro";
 import Conseil from "../../components/Conseil.astro";
+import InscriptionForm from "../../components/InscriptionForm.astro";
 import { activites, allPages, domaines, menu, page, parentOf, photos, reglages, textes } from "../../lib/data";
 import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { asset, mapLinks, pageHref } from "../../lib/links";
@@ -62,6 +63,7 @@ const docsFor: Record<string, string[]> = {
     )}
 
     {cle === "board" && <Conseil locale={locale} />}
+    {cle === "maqraa" && <InscriptionForm locale={locale} />}
     {cle === "domains" && <Tiles items={domaines()} locale={locale} />}
     {cle === "ourActivities" && <Tiles items={activites()} locale={locale} variant="card" />}
     {cle === "documents" && <DocumentList locale={locale} t={t} />}

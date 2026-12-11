@@ -33,7 +33,6 @@ const links = mapLinks(`${a.rue}, ${a.ville}, ${a.pays}`);
 const wa = whatsappLink();
 const qrWa = await whatsappQr();
 const af = t.afnane;
-const inscriptionEcole = documentById("inscription-ecole");
 const bulletin = documentById("bulletin-adhesion");
 const pad = (n: number) => String(n).padStart(2, "0");
 const photoFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/photos/*.{jpg,jpeg,png,webp}", { eager: true });
@@ -184,7 +183,7 @@ const programmes = [
             <dl class="fiche">
               {p.fiche.map((v: string, j: number) => <div><dt>{k.ficheLabels[j]}</dt><dd>{v}</dd></div>)}
             </dl>
-            <a class="btn btn-sombre" href={i === 0 && inscriptionEcole ? asset(`documents/${inscriptionEcole.file}`) : `mailto:${r.email}?subject=${encodeURIComponent(t.nav.maqraa)}`} type={i === 0 && inscriptionEcole ? "application/pdf" : undefined}><span>{k.signup}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+            <a class="btn btn-sombre" href={`${pageHref(locale, "activites/maqraa")}?groupe=${i === 0 ? "enfant" : "adulte"}#inscription`}><span>{k.signup}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
           </article>
         ))}
       </div>
