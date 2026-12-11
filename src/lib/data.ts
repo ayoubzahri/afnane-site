@@ -99,6 +99,8 @@ export interface Tile {
   title: Translated;
   text: Translated;
 }
+export interface Conseil { designe_le: Translated; fonctions: Record<string, Translated>; membres: { nom: string; fonction: string }[] }
+export const conseil = () => readYaml<Conseil>("data/conseil.yaml");
 export const domaines = () => readYaml<Tile[]>("data/domaines.yaml");
 export const activites = () => readYaml<Tile[]>("data/activites.yaml");
 
