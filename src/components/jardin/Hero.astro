@@ -7,7 +7,7 @@ import type { Locale } from "../../lib/i18n";
 import type { Textes } from "../../lib/data";
 import { pageHref } from "../../lib/links";
 import { embleme } from "./embleme";
-import { afnaneVerset } from "../../lib/coran";
+import { versetAfnaneSvg } from "../../lib/coran-svg";
 import { reglages } from "../../lib/data";
 interface Props { locale: Locale; t: Textes }
 const { locale, t } = Astro.props;
@@ -22,7 +22,7 @@ const arrow = "M5 12h14M13 6l6 6-6 6";
     <svg class="j-embleme" viewBox={embleme.viewBox} role="img" aria-label="أفنان">
       {embleme.pieces.map((d, i) => <path pathLength="1" d={d} fill-rule="evenodd" style={`--d:${(i * 0.06).toFixed(2)}s`} />)}
     </svg>
-    <p class="j-hero-verset" lang="ar" dir="rtl">﴿{afnaneVerset.texte} ۝٤٨﴾<small lang={locale}>{j.versetRef}</small></p>
+    <p class="j-hero-verset" lang="ar" dir="rtl"><span class="verset-svg" set:html={versetAfnaneSvg} /><small lang={locale}>{j.versetRef}</small></p>
   </figure>
   <div class="container j-hero-in">
     <div class="j-hero-texte">

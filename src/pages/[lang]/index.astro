@@ -8,7 +8,7 @@ import Hero from "../../components/jardin/Hero.astro";
 import HorairesPriere from "../../components/jardin/HorairesPriere.astro";
 import Frise from "../../components/jardin/Frise.astro";
 import Unwan from "../../components/jardin/Unwan.astro";
-import { alAlaq } from "../../lib/coran";
+import { alAlaqSvg } from "../../lib/coran-svg";
 import AccessMap from "../../components/AccessMap.astro";
 import Icon from "../../components/Icon.astro";
 import { Image } from "astro:assets";
@@ -194,7 +194,7 @@ const programmes = [
       <aside class="mushaf rv" aria-labelledby="h-verset">
         <div class="mushaf-page" lang="ar" dir="rtl">
           <p class="mushaf-sourate"><span>سُورَةُ العَلَقِ</span></p>
-          <p class="mushaf-texte">{alAlaq.versets.map((v, i) => <><span>{v}</span> <span class="ayah" aria-label={`${i + 1}`}>{"\u06DD" + "١٢٣٤٥"[i]}</span> </>)}</p>
+          <p class="mushaf-texte mushaf-svg">{alAlaqSvg.map((svg) => <span class="verset-svg" set:html={svg} />)}</p>
         </div>
         <div class="mushaf-glose">
           <p class="eye" id="h-verset">{k.verseKicker}</p>
