@@ -1,7 +1,7 @@
 ---
 // Hero : soie noire bord à bord. L'emblème officiel du centre (أفنان en coufique carré) s'écrit trait
-// par trait au centre, et le même emblème, répété en nid d'abeilles, se révèle sur toute la largeur
-// de la page. Aucune photo. Sans animation, tout est en place.
+// par trait au centre, en contour seul (Asmae, 11 déc. : pas de nid d'abeilles ni de logo répété).
+// Aucune photo. Sans animation, tout est en place.
 import type { Locale } from "../../lib/i18n";
 import type { Textes } from "../../lib/data";
 import { pageHref } from "../../lib/links";
@@ -17,7 +17,6 @@ const arrow = "M5 12h14M13 6l6 6-6 6";
 ---
 <section class="j-hero j-champ" aria-labelledby="hero-titre">
   <figure class="j-hero-scene">
-    <div class="j-hero-alveoles" aria-hidden="true"></div>
     <svg class="j-embleme" viewBox={embleme.viewBox} role="img" aria-label="أفنان">
       {embleme.pieces.map((d, i) => <path pathLength="1" d={d} fill-rule="evenodd" style={`--d:${(i * 0.06).toFixed(2)}s`} />)}
     </svg>
