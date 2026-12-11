@@ -109,14 +109,14 @@
 :root[data-theme="nuit"] .j-lumiere::before { opacity: 0.05; }
 
 /* ---------- Hero : l'emblème du centre s'écrit, en contour seul, sans motif répété ---------- */
-.j-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--champ); color: var(--champ-texte); padding-block: var(--mast-h) clamp(2.5rem, 5vw, 4rem); }
+.j-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--champ); color: var(--champ-texte); padding-block: var(--mast-h) clamp(1.5rem, 3svh, 2.5rem); }
 .j-hero::before { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: 0.025; mix-blend-mode: screen; pointer-events: none; z-index: -1; }
-.j-hero-scene { position: relative; display: grid; justify-items: center; width: 100%; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); padding-block: clamp(1.5rem, 3vw, 2.5rem) 0; border-block-end: 1px solid var(--filet-or); }
+.j-hero-scene { position: relative; display: grid; justify-items: center; width: 100%; margin: 0 0 clamp(1rem, 2.2svh, 1.75rem); padding-block: clamp(0.75rem, 2svh, 1.5rem) 0; border-block-end: 1px solid var(--filet-or); }
 .j-hero-motif { position: absolute; inset: 0; background: var(--motif) center 0 / 96px 96px; opacity: 0.2; pointer-events: none; z-index: -1;
   -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 0%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 0%, #000 35%, transparent 85%); }
-.j-embleme { position: relative; display: block; height: min(52svh, 520px); width: auto; max-width: 100%; overflow: visible; }
+.j-embleme { position: relative; display: block; height: clamp(120px, 27svh, 290px); width: auto; max-width: 100%; overflow: visible; }
 .j-embleme path { fill: none; stroke: var(--or-clair); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.j-hero-verset { position: relative; margin: 1rem 0 clamp(1.2rem, 2.5vw, 2rem); text-align: center; color: var(--or-clair); font-family: var(--police-coran); font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.9; }
+.j-hero-verset { position: relative; margin: 0.6rem 0 clamp(0.8rem, 1.8svh, 1.4rem); text-align: center; color: var(--or-clair); font-family: var(--police-coran); font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.9; }
 .j-hero-verset small { display: block; font-family: var(--police-latin); font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.04em; color: var(--gris-pierre); }
 html[lang="ar"] .j-hero-verset small { font-family: var(--police-arabe); font-size: 0.85rem; letter-spacing: 0; }
 .j-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem clamp(3rem, 7vw, 7rem); }
@@ -147,7 +147,7 @@ html[lang="ar"] .j-hero h1 { line-height: 1.45; letter-spacing: 0; }
   .j-hero-in { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .j-hero-actions { align-items: stretch; }
   .j-hero-actions .btn { min-width: 0; }
-  .j-embleme { height: auto; width: min(78vw, 360px); }
+  .j-embleme { height: auto; width: min(44vw, 220px); }
 }
 
 /* ---------- Horaires : widget officiel Mawaqit, sur charbon ---------- */
@@ -320,9 +320,16 @@ html[lang="ar"] .member-banque dt { letter-spacing: 0; font-size: 0.9rem; }
   .topbar-hijri [data-hijri="fr"], .topbar-hijri [data-hijri="fr"] + .sep { display: none; }
   .topbar-inner { flex-wrap: nowrap; gap: 0.6rem; }
   .topbar-hijri { font-size: 0.72rem; white-space: nowrap; }
-  .j-embleme { width: min(46vw, 210px); }
-  .j-hero-scene { padding-block-start: 1rem; margin-bottom: 1.2rem; }
-  .j-hero-verset { margin: 0.5rem 0 1rem; font-size: 1rem; }
-  .j-hero h1 { font-size: 1.75rem; }
-  .j-hero-in { gap: 1.1rem; }
+  .j-embleme { width: auto; height: clamp(96px, 17svh, 150px); }
+  .j-hero-scene { padding-block-start: 0.6rem; margin-bottom: 1rem; }
+  .j-hero-verset { margin: 0.4rem 0 0.7rem; font-size: 0.95rem; line-height: 1.7; }
+  .j-hero h1 { font-size: 1.6rem; margin-bottom: 0.6rem; }
+  .j-hero .eye { margin-bottom: 0.5rem; }
+  .j-hero-in { gap: 1rem; }
+  .j-hero-actions { gap: 0.6rem; }
+}
+
+/* Très petits écrans : la barre du haut tient sur une ligne (téléphone + langues) */
+@media (max-width: 420px) {
+  .topbar-hijri { display: none; }
 }
