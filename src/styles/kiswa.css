@@ -7,6 +7,8 @@
    école · soutenir · réseaux · FAQ · accès · pied de page · pages intérieures · apparitions */
 
 :root {
+  /* Motif islamique : étoiles à 8 branches en pavage étoile-et-croix (public/images/motif-khatam.svg, scripts/motif-khatam.mjs) */
+  --motif: url("../images/motif-khatam.svg");
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* Filigrane : arche du logo, alif et marches du coufique carré */
   --mast-h: 120px;
@@ -489,3 +491,8 @@ html[lang="ar"] .foot-title { letter-spacing: 0; font-size: 0.95rem; font-weight
 .lang-suggest-inner { padding-block: 0.8rem; }
 .lang-suggest .btn-primary { background: var(--or); color: var(--noir); border-color: var(--or); }
 .lang-suggest .btn-link { color: var(--gris-pierre); }
+
+/* Fond islamique discret sur les bandes noires : étoiles à 8 branches, ton sur ton */
+.motif { position: relative; isolation: isolate; }
+.motif::after { content: ""; position: absolute; inset: 0; background: var(--motif) 0 0 / 96px 96px; opacity: 0.08; pointer-events: none; z-index: -1; }
+.page-hero::after { content: ""; position: absolute; inset: 0; background: var(--motif) center 0 / 96px 96px; opacity: 0.1; pointer-events: none; z-index: -1; }
