@@ -352,3 +352,32 @@ html[lang="ar"] .conseil-fonction { font-size: 0.9rem; letter-spacing: 0; }
   .conseil-bureau li { padding: 1rem 0.9rem; }
   .conseil-nom { font-size: 1rem; }
 }
+
+/* ---------- Inscription en ligne Maqraat (InscriptionForm.astro, FormSubmit) ---------- */
+.inscription { margin-block-start: 3.5rem; padding: clamp(1.4rem, 3vw, 2.5rem); border: 1px solid var(--ligne); background: var(--carte, transparent); scroll-margin-top: calc(var(--mast-h, 110px) + 1rem); }
+.inscription h2 { margin: 0 0 0.5rem; }
+.inscription-intro { margin: 0 0 1.5rem; color: var(--texte-2); }
+.inscription-merci { margin: 0 0 1.5rem; padding: 1rem 1.2rem; border-inline-start: 3px solid var(--or); background: rgba(179, 139, 81, 0.12); color: var(--texte); font-weight: 500; }
+.inscription-form { display: grid; gap: 1.4rem; }
+.inscription-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.inscription-form fieldset[hidden], .inscription-form [data-bloc][hidden] { display: none; }
+.inscription-form legend { padding: 0; margin-bottom: 0.8rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--or-texte); }
+html[lang="ar"] .inscription-form legend { font-size: 0.9rem; letter-spacing: 0; }
+.inscription-form .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem 1.4rem; }
+.inscription-form label:not(.choix) { display: grid; gap: 0.4rem; font-size: 0.9rem; color: var(--texte); }
+.inscription-form input:not([type="radio"], [type="checkbox"]), .inscription-form textarea {
+  width: 100%; min-height: 48px; padding: 0.7rem 0.85rem; font: inherit; font-size: 1rem; color: var(--texte);
+  background: var(--fond); border: 1px solid var(--ligne); border-radius: 0; }
+.inscription-form textarea { min-height: 6rem; resize: vertical; }
+.inscription-form input:focus-visible, .inscription-form textarea:focus-visible { outline: 2px solid var(--or); outline-offset: 1px; border-color: var(--or); }
+.inscription-form .choix { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; margin-inline-end: 1.4rem; cursor: pointer; color: var(--texte); }
+.inscription-form .choix input { width: 1.15rem; height: 1.15rem; accent-color: var(--or); flex: none; }
+.inscription-form .choix-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.2rem; }
+.inscription-form .choix-titre { flex-basis: 100%; font-size: 0.9rem; color: var(--texte-2); }
+.inscription-form .accord { align-items: flex-start; margin: 0; }
+.inscription-form .accord input { margin-top: 0.2rem; }
+.inscription-frais { margin: 0; font-size: 0.9rem; color: var(--texte-2); }
+.inscription-form .btn { justify-self: start; min-width: 15rem; justify-content: center; }
+.inscription-note { margin: -0.6rem 0 0; font-size: 0.8rem; color: var(--texte-2); }
+.inscription-piege { position: absolute !important; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 640px) { .inscription-form .btn { justify-self: stretch; min-width: 0; } }

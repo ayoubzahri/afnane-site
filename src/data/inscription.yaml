@@ -1,0 +1,65 @@
+# Formulaire d'inscription en ligne à la Maqraat Afnane (FormSubmit, gratuit, sans compte).
+# Les envois arrivent à l'adresse "formulaire_email" de src/data/site.yaml ; l'inscrit reçoit un récapitulatif.
+# Champs repris de la fiche d'inscription PDF (public/documents/education/inscription-ecole.pdf).
+titre: { fr: "Inscription en ligne", ar: "التسجيل عبر الإنترنت", en: "Register online", bs: "Online prijava", lb: "Online aschreiwen" }
+intro:
+  fr: "Remplissez ce formulaire : la mosquée reçoit votre inscription, et vous recevez un récapitulatif par e-mail."
+  ar: "املؤوا هذه الاستمارة: يتوصّل المسجد بتسجيلكم، وتتوصّلون بملخّص عبر البريد الإلكتروني."
+  en: "Fill in this form: the mosque receives your registration, and you receive a summary by email."
+  bs: "Popunite ovaj obrazac: džamija prima vašu prijavu, a vi dobijate sažetak e-mailom."
+  lb: "Fëllt dëse Formulaire aus: d'Moschee kritt Är Aschreiwung, an Dir kritt e Resumé per E-Mail."
+groupe: { fr: "Groupe", ar: "الفوج", en: "Group", bs: "Grupa", lb: "Grupp" }
+enfant: { fr: "Enfant", ar: "الأطفال", en: "Child", bs: "Dijete", lb: "Kand" }
+adulte: { fr: "Homme adulte", ar: "الرجال البالغون", en: "Adult man", bs: "Odrasli muškarac", lb: "Erwuessene Mann" }
+bloc_enfant: { fr: "L'enfant", ar: "معلومات الطفل", en: "The child", bs: "Dijete", lb: "D'Kand" }
+bloc_tuteur: { fr: "Le parent ou tuteur", ar: "وليّ الأمر", en: "Parent or guardian", bs: "Roditelj ili staratelj", lb: "Elterendeel oder Tuteur" }
+bloc_adulte: { fr: "Vos coordonnées", ar: "معلوماتكم", en: "Your details", bs: "Vaši podaci", lb: "Är Donnéeën" }
+bloc_sante: { fr: "Santé et urgence", ar: "الصحة والطوارئ", en: "Health and emergency", bs: "Zdravlje i hitni slučaj", lb: "Gesondheet an Noutfall" }
+champs:
+  enfant_nom: { fr: "Nom et prénom de l'enfant", ar: "اسم الطفل ولقبه", en: "Child's full name", bs: "Ime i prezime djeteta", lb: "Numm a Virnumm vum Kand" }
+  enfant_nom_ar: { fr: "Nom et prénom en arabe (facultatif)", ar: "الاسم واللقب بالعربية (اختياري)", en: "Name in Arabic (optional)", bs: "Ime na arapskom (neobavezno)", lb: "Numm op Arabesch (fakultativ)" }
+  naissance_date: { fr: "Date de naissance", ar: "تاريخ الازدياد", en: "Date of birth", bs: "Datum rođenja", lb: "Gebuertsdatum" }
+  naissance_lieu: { fr: "Lieu de naissance", ar: "مكان الازدياد", en: "Place of birth", bs: "Mjesto rođenja", lb: "Gebuertsplaz" }
+  taille: { fr: "Taille (cm)", ar: "الطول (سم)", en: "Height (cm)", bs: "Visina (cm)", lb: "Gréisst (cm)" }
+  relation: { fr: "Lien avec l'enfant", ar: "صلة القرابة", en: "Relationship", bs: "Odnos s djetetom", lb: "Relatioun zum Kand" }
+  pere: { fr: "Père", ar: "الأب", en: "Father", bs: "Otac", lb: "Papp" }
+  mere: { fr: "Mère", ar: "الأم", en: "Mother", bs: "Majka", lb: "Mamm" }
+  autre: { fr: "Autre", ar: "آخر", en: "Other", bs: "Drugo", lb: "Aner" }
+  nom: { fr: "Nom et prénom", ar: "الاسم واللقب", en: "Full name", bs: "Ime i prezime", lb: "Numm a Virnumm" }
+  telephone: { fr: "Téléphone", ar: "الهاتف", en: "Phone", bs: "Telefon", lb: "Telefon" }
+  email: { fr: "E-mail (pour recevoir le récapitulatif)", ar: "البريد الإلكتروني (لتلقّي الملخّص)", en: "Email (to receive the summary)", bs: "E-mail (za sažetak)", lb: "E-Mail (fir de Resumé)" }
+  adresse: { fr: "Adresse", ar: "العنوان", en: "Address", bs: "Adresa", lb: "Adress" }
+  sante: { fr: "Problèmes de santé à signaler (sinon, laissez vide)", ar: "مشاكل صحية يجب الإخبار بها (وإلا اتركوا الخانة فارغة)", en: "Health problems to report (leave empty if none)", bs: "Zdravstveni problemi (ostavite prazno ako ih nema)", lb: "Gesondheetsproblemer (eidel loossen, wann et keng gëtt)" }
+  urgence: { fr: "Personne à contacter en cas d'urgence (nom et téléphone)", ar: "شخص يُتّصل به في حالة الطوارئ (الاسم والهاتف)", en: "Emergency contact (name and phone)", bs: "Kontakt za hitne slučajeve (ime i telefon)", lb: "Noutfallkontakt (Numm an Telefon)" }
+  message: { fr: "Remarque (facultatif)", ar: "ملاحظة (اختياري)", en: "Comment (optional)", bs: "Napomena (neobavezno)", lb: "Bemierkung (fakultativ)" }
+frais:
+  fr: "Frais d'inscription pour les enfants : 120 € par an, non remboursables, à régler en début d'année (référence : Ecole coranique)."
+  ar: "رسوم تسجيل الأطفال: 120 يورو في السنة، غير قابلة للاسترجاع، تُدفع في بداية السنة (المرجع: Ecole coranique)."
+  en: "Registration fee for children: €120 per year, non-refundable, payable at the start of the year (reference: Ecole coranique)."
+  bs: "Upisnina za djecu: 120 € godišnje, nepovratna, plaća se na početku godine (referenca: Ecole coranique)."
+  lb: "Aschreiwungsfrais fir Kanner: 120 € d'Joer, net remboursabel, am Ufank vum Joer ze bezuelen (Referenz: Ecole coranique)."
+accord:
+  fr: "J'accepte que ces informations soient utilisées par le centre Afnane uniquement pour gérer cette inscription."
+  ar: "أوافق على استعمال هذه المعلومات من طرف مركز أفنان لتدبير هذا التسجيل فقط."
+  en: "I agree that the Afnane centre uses this information only to handle this registration."
+  bs: "Slažem se da centar Afnane koristi ove podatke samo za ovu prijavu."
+  lb: "Ech sinn d'accord, datt den Zenter Afnane dës Informatiounen nëmme fir dës Aschreiwung benotzt."
+envoyer: { fr: "Envoyer l'inscription", ar: "إرسال التسجيل", en: "Send registration", bs: "Pošalji prijavu", lb: "Aschreiwung schécken" }
+note_envoi:
+  fr: "Après l'envoi, une courte vérification anti-robot peut s'afficher."
+  ar: "بعد الإرسال، قد يظهر تحقّق قصير ضد الروبوتات."
+  en: "After sending, a short anti-robot check may appear."
+  bs: "Nakon slanja može se pojaviti kratka provjera protiv robota."
+  lb: "Nom Schécken kann eng kuerz Anti-Roboter-Kontroll erschéngen."
+merci:
+  fr: "Merci, votre inscription a bien été envoyée. Un récapitulatif vous a été envoyé par e-mail. La Maqraat vous recontactera."
+  ar: "شكرًا، تم إرسال تسجيلكم. أُرسل إليكم ملخّص عبر البريد الإلكتروني، وستتواصل معكم المقرأة."
+  en: "Thank you, your registration has been sent. A summary was emailed to you. The Maqraat will contact you."
+  bs: "Hvala, vaša prijava je poslana. Sažetak vam je poslan e-mailom. Maqraat će vas kontaktirati."
+  lb: "Merci, Är Aschreiwung ass verschéckt. E Resumé gouf Iech per E-Mail geschéckt. D'Maqraat mellt sech bei Iech."
+recapitulatif:
+  fr: "Assalamou alaykoum, nous avons bien reçu votre inscription à la Maqraat Afnane. Voici le récapitulatif. Nous vous recontacterons rapidement, in cha Allah. Centre islamique et culturel Afnane, 41 rue J.F. Kennedy, L-4599 Differdange, +352 691 417 418."
+  ar: "السلام عليكم، توصّلنا بتسجيلكم في مقرأة أفنان. هذا ملخّص التسجيل، وسنتواصل معكم قريبًا إن شاء الله. المركز الإسلامي والثقافي أفنان، 41 شارع J.F. Kennedy، L-4599 ديفردانج، ‎+352 691 417 418."
+  en: "Assalamu alaykum, we have received your registration for the Maqraat Afnane. Here is the summary. We will contact you soon, in sha Allah. Afnane Islamic and Cultural Centre, 41 rue J.F. Kennedy, L-4599 Differdange, +352 691 417 418."
+  bs: "Esselamu alejkum, primili smo vašu prijavu za Maqraat Afnane. Ovo je sažetak. Uskoro ćemo vas kontaktirati, inša'Allah. Islamski i kulturni centar Afnane, 41 rue J.F. Kennedy, L-4599 Differdange, +352 691 417 418."
+  lb: "Assalamu alaykum, mir hunn Är Aschreiwung fir d'Maqraat Afnane kritt. Hei ass de Resumé. Mir mellen eis geschwënn, in sha Allah. Islamesche a kulturellen Zenter Afnane, 41 rue J.F. Kennedy, L-4599 Déifferdeng, +352 691 417 418."
