@@ -115,7 +115,7 @@
 .j-hero-motif { position: absolute; inset: 0; background: var(--motif) center 0 / 96px 96px; opacity: 0.2; pointer-events: none; z-index: -1;
   -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 0%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 0%, #000 35%, transparent 85%); }
 .j-embleme { position: relative; display: block; height: clamp(120px, 27svh, 290px); width: auto; max-width: 100%; overflow: visible; }
-.j-embleme path { fill: none; stroke: var(--or-clair); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.j-embleme path { fill: var(--broderie); stroke: var(--or-clair); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .j-hero-verset { position: relative; margin: 0.6rem 0 clamp(0.8rem, 1.8svh, 1.4rem); text-align: center; color: var(--or-clair); font-family: var(--police-coran); font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.9; }
 .j-hero-verset small { display: block; font-family: var(--police-latin); font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.04em; color: var(--gris-pierre); }
 html[lang="ar"] .j-hero-verset small { font-family: var(--police-arabe); font-size: 0.85rem; letter-spacing: 0; }
@@ -383,3 +383,12 @@ html[lang="ar"] .inscription-form legend { font-size: 0.9rem; letter-spacing: 0;
 .inscription-note { margin: -0.6rem 0 0; font-size: 0.8rem; color: var(--texte-2); }
 .inscription-piege { position: absolute !important; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 640px) { .inscription-form .btn { justify-self: stretch; min-width: 0; } }
+
+/* Versets en SVG (scripts/verset-svg.py, police KFGQPC HAFS) : même rendu que quran.com sur tous les appareils */
+.verset-svg { display: inline-block; line-height: 0; }
+.verset-svg svg { display: block; height: 100%; width: auto; }
+.j-hero-verset .verset-svg { height: clamp(2.1rem, 3vw, 2.8rem); margin-inline: auto; }
+.mushaf-svg { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.2rem 0.9rem; }
+.mushaf-svg .verset-svg { height: clamp(2.6rem, 3.6vw, 3.4rem); max-width: 100%; }
+.mushaf-svg .verset-svg svg { max-width: 100%; }
+@media (max-width: 640px) { .j-hero-verset .verset-svg { height: 2.1rem; } .mushaf-svg .verset-svg { height: 2.3rem; } }
