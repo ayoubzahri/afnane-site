@@ -17,7 +17,6 @@ principal:
     adresse: mosquee
     sous_pages:
       - { cle: prayer, adresse: mosquee/horaires }
-      - { cle: jumua, adresse: mosquee/jumua }
       - { cle: services, adresse: mosquee/services, masquee: true }
   - cle: activities
     adresse: activites

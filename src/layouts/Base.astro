@@ -57,8 +57,10 @@ const jsonLd = current ? null : [
     <meta name="theme-color" content="#0F0E0C" />
     <!-- Thème jour par défaut ; le thème nuit choisi par le visiteur est retenu (avant l'affichage, sans flash). -->
     <script is:inline>try{if(localStorage.getItem("afnane-theme")==="nuit"){document.documentElement.dataset.theme="nuit"}}catch(e){}</script>
-    <link rel="icon" href={asset("images/logo.png")} />
-    <link rel="apple-touch-icon" href={asset("images/logo.png")} />
+    <link rel="icon" href={asset("favicon.ico")} sizes="48x48" />
+    <link rel="icon" href={asset("favicon-32.png")} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />
+    <link rel="manifest" href={asset("site.webmanifest")} />
     <link rel="canonical" href={url} />
     {enabledLocales.map((l) => <link rel="alternate" hreflang={l} href={`${r.domaine}/${l}/${suffix}`} />)}
     <link rel="alternate" hreflang="x-default" href={`${r.domaine}/fr/${suffix}`} />

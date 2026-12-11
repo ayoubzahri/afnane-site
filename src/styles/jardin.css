@@ -195,7 +195,6 @@ html[lang="ar"] .mushaf-glose cite { letter-spacing: 0; font-size: 0.9rem; }
 
 /* Accès : la carte comme un dessin à l'encre, dans un cadre doré */
 .plan { border: 1px solid var(--or); outline: 1px solid var(--ligne); outline-offset: 6px; }
-.access-map .leaflet-tile-pane { filter: grayscale(1) sepia(0.55) contrast(1.25) brightness(0.98) saturate(0.7); }
 
 /* Pied de page : colophon */
 .colophon-branche { display: block; width: 100%; height: 60px; margin-bottom: 2.4rem; color: var(--or); }
@@ -295,7 +294,10 @@ html[lang="ar"] .member-banque dt { letter-spacing: 0; font-size: 0.9rem; }
 .sepa { align-self: start; }
 .titulaire-adresse { display: block; margin-top: 0.25rem; font-size: 0.85em; font-weight: 400; opacity: 0.75; }
 /* Logo officiel de la Maqraat Afnane, tel quel (aucun filtre) */
-.logo-maqraa { display: block; width: 120px; height: auto; margin: 0 0 1.2rem; }
+.logo-maqraa { display: block; width: 120px; margin: 0 0 1.2rem; }
+.logo-maqraa img { display: block; width: 100%; height: auto; }
+.logo-maqraa-nuit, :root[data-theme="nuit"] .logo-maqraa-jour { display: none !important; }
+:root[data-theme="nuit"] .logo-maqraa-nuit { display: block !important; }
 .logo-maqraa-page { width: min(220px, 60%); margin: 2rem 0; }
 .edu-lead { display: flex; align-items: center; gap: 1.5rem; }
 .edu-lead .logo-maqraa { flex: none; width: 110px; margin: 0; }

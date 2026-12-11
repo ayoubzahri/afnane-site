@@ -1,0 +1,12 @@
+---
+// Logo officiel Maqraat Afnane, fond transparent (scripts/maqraa-logo.py) :
+// couleurs d'origine en thème jour, version toute blanche en thème nuit.
+import { asset } from "../lib/links";
+interface Props { class?: string }
+const { class: cls = "" } = Astro.props;
+const alt = "مقرأة أفنان – Maqraat Afnane";
+---
+<span class={`logo-maqraa ${cls}`}>
+  <img class="logo-maqraa-jour" src={asset("images/maqraa-afnane.png")} alt={alt} width="480" height="740" loading="lazy" decoding="async" />
+  <img class="logo-maqraa-nuit" src={asset("images/maqraa-afnane-blanc.png")} alt={alt} width="480" height="740" loading="lazy" decoding="async" />
+</span>

@@ -1,7 +1,7 @@
 ---
 title: "Maqraat Afnane – école coranique"
 intro: "La Maqraat Afnane est l'école coranique du centre : les enfants y apprennent à lire et mémoriser le Coran, et les hommes adultes y récitent en petits groupes."
-action: { label: "S'inscrire en ligne", href: "#inscription" }
+action: { label: "S'inscrire : fiche d'inscription (PDF)", href: "/documents/education/inscription-ecole.pdf" }
 ---
 
 ## Pour les enfants

@@ -17,6 +17,7 @@ import { enabledLocales, languages, type Locale } from "../../lib/i18n";
 import { asset, mapLinks, pageHref } from "../../lib/links";
 import { whatsappLink, whatsappQr } from "../../lib/qr";
 import Conseil from "../../components/Conseil.astro";
+import LogoMaqraa from "../../components/LogoMaqraa.astro";
 
 export function getStaticPaths() {
   return enabledLocales.map((lang) => ({ params: { lang } }));
@@ -34,6 +35,7 @@ const wa = whatsappLink();
 const qrWa = await whatsappQr();
 const af = t.afnane;
 const bulletin = documentById("bulletin-adhesion");
+const inscriptionEcole = documentById("inscription-ecole");
 const pad = (n: number) => String(n).padStart(2, "0");
 const photoFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/photos/*.{jpg,jpeg,png,webp}", { eager: true });
 const photo = (name: string) => Object.entries(photoFiles).find(([p]) => p.endsWith(`/${name}`))?.[1].default;
@@ -47,6 +49,7 @@ const glyphs: Record<string, string> = {
   solidarite: "M6 42V22a10 10 0 0 1 20 0v20M22 42V22a10 10 0 0 1 20 0v20M3 42h42",
   integration: "M18 42V18a11 11 0 0 1 22 0v24M3 31h21M18 25l6 6-6 6M3 42h42",
   dialogue: "M4 38V20a8 8 0 0 1 16 0v18zM28 38V20a8 8 0 0 1 16 0v18zM22 26h4M22 32h4",
+  ramadan: "M27 6a11 11 0 1 0 9 17A9 9 0 0 1 27 6zM6 32h36M10 32a14 9 0 0 0 28 0M18 42h12",
 };
 const romans = ["I", "II", "III", "IV", "V", "VI"];
 const arrow = "M5 12h14M13 6l6 6-6 6";
@@ -172,7 +175,7 @@ const programmes = [
     <div class="container">
       <div class="index-head rv">
         <Unwan id="h-edu" ar={arH.education.title} locale={locale}>{h.education.title}</Unwan>
-        <div class="edu-lead"><img class="logo-maqraa" src={asset("images/maqraa-afnane.jpg")} alt="مقرأة أفنان – Maqraat Afnane" width="994" height="1542" loading="lazy" decoding="async" /><p class="lead">{k.educationLead}</p></div>
+        <div class="edu-lead"><LogoMaqraa /><p class="lead">{k.educationLead}</p></div>
       </div>
       <div class="ecole">
         {ecolePhoto && <figure class="ecole-photo rv"><Image src={ecolePhoto} alt={photoAlt(t, ecolePhoto)} widths={[480, 800]} sizes="(max-width: 1000px) 100vw, 30vw" loading="lazy" /></figure>}
@@ -183,7 +186,7 @@ const programmes = [
             <dl class="fiche">
               {p.fiche.map((v: string, j: number) => <div><dt>{k.ficheLabels[j]}</dt><dd>{v}</dd></div>)}
             </dl>
-            <a class="btn btn-sombre" href={`${pageHref(locale, "activites/maqraa")}?groupe=${i === 0 ? "enfant" : "adulte"}#inscription`}><span>{k.signup}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
+            <a class="btn btn-sombre" href={i === 0 && inscriptionEcole ? asset(`documents/${inscriptionEcole.file}`) : `mailto:${r.email}?subject=${encodeURIComponent(t.nav.maqraa)}`} type={i === 0 && inscriptionEcole ? "application/pdf" : undefined}><span>{k.signup}</span><svg class="flip-rtl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d={arrow} /></svg></a>
           </article>
         ))}
       </div>
